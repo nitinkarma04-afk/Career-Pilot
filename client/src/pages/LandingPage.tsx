@@ -1,496 +1,1078 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Sparkles, 
-  ArrowRight, 
-  Play, 
-  CheckCircle2, 
-  FileText, 
-  Target, 
-  Map, 
-  Code2, 
-  Mic, 
-  Bot, 
-  ClipboardCheck, 
-  Lightbulb, 
-  TrendingUp, 
-  Rocket, 
-  Smile, 
-  Trophy, 
-  Star,
-  Sun,
-  Moon,
-  Hexagon,
-  Twitter,
-  Linkedin,
+import {
+  ArrowRight,
+  ArrowUp,
+  CheckCircle2,
+  FileText,
+  Target,
+  Map,
+  Code2,
+  Mic,
+  Bot,
+  Sparkles,
+  UploadCloud,
+  ChevronDown,
+  ShieldCheck,
+  Cpu,
+  Layers,
+  GraduationCap,
+  Unlock,
   Github,
-  MessageSquare
+  Linkedin,
+  Twitter,
+  Plus,
+  Database,
+  Cloud,
+  Brain,
+  LogIn,
+  Menu,
+  X,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Tilt3DCard } from '../components/landing/Tilt3DCard';
+import { RevealSection } from '../components/landing/RevealSection';
+
+const CareerPilotLogo: React.FC = () => (
+  <div className="flex items-center gap-2.5 group">
+    <div className="relative w-9 h-9 rounded-xl bg-[#111113] border border-emerald-500/35 flex items-center justify-center shadow-[0_0_22px_-4px_rgba(16,185,129,0.5)] group-hover:border-emerald-400/70 transition-all duration-300">
+      {/* Custom Geometric Compass / Arrow-Wing SVG */}
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="w-5 h-5"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M12 2.5L20 19.5L12 15.5L4 19.5L12 2.5Z"
+          stroke="#10B981"
+          strokeWidth="1.65"
+          strokeLinejoin="round"
+          fill="rgba(16, 185, 129, 0.14)"
+        />
+        <path
+          d="M12 7L15.2 14.5L12 12.8L8.8 14.5L12 7Z"
+          fill="#34D399"
+        />
+      </svg>
+    </div>
+    <span className="font-display font-bold text-lg tracking-tight text-[#FAFAFA]">
+      CareerPilot{' '}
+      <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+        AI
+      </span>
+    </span>
+  </div>
+);
+
+const PLATFORM_MENU = [
+  {
+    icon: FileText,
+    title: 'Resume Intelligence',
+    desc: 'ATS scoring & keyword match',
+    href: '#resume-ai',
+  },
+  {
+    icon: Target,
+    title: 'Skill Gap Matrix',
+    desc: 'Role-specific gap detection',
+    href: '#features',
+  },
+  {
+    icon: Map,
+    title: 'Adaptive AI Roadmap',
+    desc: 'Weekly auto-unlocking plan',
+    href: '#features',
+  },
+  {
+    icon: Code2,
+    title: 'DSA & Mock Interviews',
+    desc: 'Practice & AI evaluation',
+    href: '#features',
+  },
+];
+
+const CAREER_TRACKS = [
+  {
+    icon: Layers,
+    title: 'Full-Stack MERN',
+    subtitle: 'ATS + Skill Matrix + 3-Week Plan',
+  },
+  {
+    icon: Code2,
+    title: 'Java & TCS NQT Prep',
+    subtitle: 'DSA Practice + Core Java',
+  },
+  {
+    icon: Cpu,
+    title: 'Backend Engineer',
+    subtitle: 'Node.js, SQL, Docker, System Design',
+  },
+  {
+    icon: Sparkles,
+    title: 'Frontend Developer',
+    subtitle: 'React, TypeScript, UI Architecture',
+  },
+  {
+    icon: Database,
+    title: 'Data Analyst',
+    subtitle: 'Python, SQL, Analytics Roadmap',
+  },
+  {
+    icon: Mic,
+    title: 'Mock Interview AI',
+    subtitle: 'Live Feedback & Readiness Score',
+  },
+  {
+    icon: Cloud,
+    title: 'DevOps & Cloud',
+    subtitle: 'Docker, CI/CD, AWS, Linux',
+  },
+  {
+    icon: Brain,
+    title: 'ML & AI Engineer',
+    subtitle: 'Python, RAG, Deep Learning',
+  },
+];
+
+const FEATURES = [
+  {
+    icon: FileText,
+    title: 'Resume Intelligence',
+    desc: 'AI-powered resume parsing, ATS scoring, and job description matching with actionable rewrite tips.',
+  },
+  {
+    icon: Target,
+    title: 'Skill Gap Analysis',
+    desc: 'Compare your current proficiency against live role requirements to pinpoint high-priority gaps.',
+  },
+  {
+    icon: Map,
+    title: 'Personalized Roadmap',
+    desc: 'Get a structured 3-week AI roadmap tailored to your target role that unlocks as you progress.',
+  },
+  {
+    icon: Code2,
+    title: 'DSA Practice',
+    desc: 'Curated coding problems, topic-wise assessments, and automated weak-topic feedback loops.',
+  },
+  {
+    icon: Mic,
+    title: 'Mock Interview',
+    desc: 'Role-specific technical and behavioral mock interviews with structured scoring and feedback.',
+  },
+  {
+    icon: Bot,
+    title: 'AI Career Mentor',
+    desc: 'Context-aware career guidance available 24/7 to answer doubts and keep your prep on track.',
+  },
+];
+
+const STEPS = [
+  {
+    num: '01',
+    icon: UploadCloud,
+    title: 'Upload Resume',
+    desc: 'Parse skills & get instant ATS feedback.',
+    previewType: 'ats' as const,
+  },
+  {
+    num: '02',
+    icon: Target,
+    title: 'Spot Skill Gaps',
+    desc: 'Compare your profile against your target role.',
+    previewType: 'skills' as const,
+  },
+  {
+    num: '03',
+    icon: Map,
+    title: 'Follow AI Roadmap',
+    desc: 'Complete weekly tasks & auto-unlock milestones.',
+    previewType: 'roadmap' as const,
+  },
+  {
+    num: '04',
+    icon: Mic,
+    title: 'Crack Interviews',
+    desc: 'Practice DSA & AI mock interviews with confidence.',
+    previewType: 'interview' as const,
+  },
+];
+
+const HIGHLIGHTS = [
+  {
+    icon: Cpu,
+    title: 'Live Gemini AI',
+    desc: 'Real-time personalized roadmaps',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Instant ATS Scoring',
+    desc: 'Role-specific resume feedback',
+  },
+  {
+    icon: Layers,
+    title: 'Adaptive Skill Matrix',
+    desc: 'Dynamic role-to-skill gap tracking',
+  },
+  {
+    icon: GraduationCap,
+    title: '100% Free for Students',
+    desc: 'Built for campus placement prep',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Is CareerPilot AI free for students?',
+    a: 'Yes. CareerPilot AI is built for engineering students preparing for internships and campus placements, with full access to resume analysis, skill gap tracking, DSA practice, and AI roadmaps at zero cost.',
+  },
+  {
+    q: 'Which tech roles are supported for Skill Gap & Roadmaps?',
+    a: 'You can target Software Development Engineer, Full Stack / MERN Developer, Frontend Developer, Backend Developer, Java Developer, Data Analyst, Data Scientist, DevOps Engineer, Machine Learning Engineer, or any custom role.',
+  },
+  {
+    q: 'How does the AI Roadmap adapt to my progress?',
+    a: 'Your 3-week roadmap starts at 0% and is tailored to your target role, current skills, high-priority gaps, and weak DSA topics. Completing all tasks in a week automatically unlocks the next week.',
+  },
+  {
+    q: 'Do I need a resume to get started?',
+    a: 'No. You can complete onboarding in under two minutes by selecting your target role and skills, then upload your resume anytime for ATS scoring and deeper keyword matching.',
+  },
+  {
+    q: 'How is my Career Readiness Score calculated?',
+    a: 'Your 0–100 Career Readiness Score blends your Resume ATS score (20%), Skill Match (30%), DSA Performance (20%), Mock Interview score (20%), and Roadmap Completion (10%) so you always know what moves the needle next.',
+  },
+];
 
 export const LandingPage: React.FC = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [platformOpen, setPlatformOpen] = useState<boolean>(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
+  const [metricsMounted, setMetricsMounted] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  useEffect(() => {
+    const mountTimer = window.setTimeout(() => {
+      setMetricsMounted(true);
+    }, 80);
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setPlatformOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPlatformOpen(false);
+    };
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 420);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEsc);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.clearTimeout(mountTimer);
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEsc);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isDark = theme === 'dark';
-
   return (
-    <div className={`min-h-screen transition-colors duration-300 font-sans selection:bg-brand-500 selection:text-white ${
-      isDark ? 'bg-[#070a12] text-slate-100' : 'bg-slate-50 text-slate-900'
-    }`}>
-      
+    <div
+      className="landing-page overflow-x-hidden w-full min-h-screen bg-[#09090B] text-zinc-100 font-sans selection:bg-emerald-500 selection:text-zinc-950 relative"
+      style={{
+        backgroundImage:
+          'radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      }}
+    >
       {/* ========================================================= */}
-      {/* TOP NAVBAR */}
+      {/* A. INDUSTRY-GRADE RESPONSIVE NAVBAR */}
       {/* ========================================================= */}
-      <nav className={`border-b fixed top-0 w-full z-50 transition-colors backdrop-blur-xl ${
-        isDark ? 'border-slate-800/80 bg-[#070a12]/80' : 'border-slate-200 bg-white/80'
-      }`}>
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 via-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
-              <Hexagon className="w-5 h-5 text-white fill-white/20" />
-            </div>
-            <span className={`font-extrabold text-xl tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-              CareerPilot <span className="text-brand-500">AI</span>
-            </span>
+      <nav className="sticky top-0 w-full z-50 backdrop-blur-md bg-[#09090B]/80 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+          {/* Left: Custom Logo */}
+          <Link to="/" className="flex-shrink-0" onClick={() => setMobileMenuOpen(false)}>
+            <CareerPilotLogo />
           </Link>
 
-          {/* Nav Links */}
-          <div className={`hidden md:flex items-center gap-8 text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-            <a href="#features" className="hover:text-brand-500 transition-colors">Features</a>
-            <a href="#how-it-works" className="hover:text-brand-500 transition-colors">How It Works</a>
-            <a href="#mentor" className="hover:text-brand-500 transition-colors">AI Mentor</a>
-            <a href="#pricing" className="hover:text-brand-500 transition-colors">Pricing</a>
-            <a href="#about" className="hover:text-brand-500 transition-colors">About</a>
+          {/* Center: Floating Glass Pill Nav (Desktop >= lg) */}
+          <div className="hidden lg:flex items-center bg-white/[0.03] border border-white/10 rounded-full px-2 py-1 gap-1">
+            {/* Platform Dropdown */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={() => setPlatformOpen(true)}
+              onMouseLeave={() => setPlatformOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setPlatformOpen((prev) => !prev)}
+                aria-expanded={platformOpen}
+                className="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05] transition-colors"
+              >
+                <span>Platform</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    platformOpen ? 'rotate-180 text-emerald-400' : ''
+                  }`}
+                />
+              </button>
+
+              {platformOpen && (
+                <div className="absolute left-0 top-full pt-2 w-[440px] z-50">
+                  <div className="p-3 rounded-2xl bg-[#111113]/95 backdrop-blur-xl border border-white/10 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)] grid grid-cols-2 gap-2">
+                    {PLATFORM_MENU.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <a
+                          key={item.title}
+                          href={item.href}
+                          onClick={() => setPlatformOpen(false)}
+                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/[0.04] border border-transparent hover:border-emerald-500/30 transition-all group/item"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 group-hover/item:border-emerald-400/50">
+                            <Icon className="w-4 h-4 text-emerald-400" />
+                          </div>
+                          <div>
+                            <div className="text-xs font-semibold text-[#FAFAFA]">
+                              {item.title}
+                            </div>
+                            <div className="text-[11px] text-[#A1A1AA] mt-0.5">
+                              {item.desc}
+                            </div>
+                          </div>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <a
+              href="#features"
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05] transition-colors"
+            >
+              Features
+            </a>
+            <a
+              href="#how-it-works"
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05] transition-colors"
+            >
+              How It Works
+            </a>
+            <a
+              href="#roles-marquee"
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05] transition-colors"
+            >
+              Career Tracks
+            </a>
+            <a
+              href="#faq"
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05] transition-colors"
+            >
+              FAQ
+            </a>
           </div>
 
-          {/* Actions: Theme Toggle + Login + Get Started */}
-          <div className="flex items-center gap-3">
-            {/* Dark/Light Mode Theme Switcher */}
-            <button
-              onClick={toggleTheme}
-              title={`Switch to ${isDark ? 'Light' : 'Dark'} Mode`}
-              className={`p-2 rounded-xl border transition-all ${
-                isDark 
-                  ? 'bg-slate-900 border-slate-800 text-amber-400 hover:bg-slate-800' 
-                  : 'bg-slate-100 border-slate-300 text-indigo-600 hover:bg-slate-200'
-              }`}
-            >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
+          {/* Right: Desktop Auth Actions */}
+          <div className="hidden lg:flex items-center gap-2.5">
             <Link
               to="/login"
-              className={`text-xs font-bold px-3.5 py-2 hover:text-brand-500 transition-colors ${
-                isDark ? 'text-slate-300' : 'text-slate-700'
-              }`}
+              className="px-4 py-2 rounded-lg border border-white/15 bg-white/[0.04] text-zinc-100 hover:bg-white/[0.08] hover:border-emerald-500/40 transition-all duration-300 inline-flex items-center gap-1.5 text-xs font-medium"
             >
+              <LogIn className="w-3.5 h-3.5 text-emerald-400" />
               Log in
             </Link>
 
             <Link
               to="/register"
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 text-white text-xs font-bold shadow-md shadow-brand-600/30 hover:opacity-95 transition-opacity"
+              className="group relative overflow-hidden px-4 py-2 rounded-lg bg-gradient-to-r from-[#10B981] to-[#34D399] text-zinc-950 text-xs font-semibold inline-flex items-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_24px_-6px_rgba(16,185,129,0.65)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_32px_-4px_rgba(16,185,129,0.85)] hover:brightness-110 transition-all duration-300"
             >
-              Get Started Free
+              <span>Get Started Free</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Link>
           </div>
+
+          {/* Mobile/Tablet Hamburger Button (< lg) */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden p-2 rounded-lg border border-white/15 bg-white/[0.04] text-zinc-200 hover:border-emerald-500/40 hover:text-white transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
+
+        {/* Mobile / Tablet Frosted-Glass Drawer (< lg) */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-white/10 bg-[#09090B]/95 backdrop-blur-xl px-4 sm:px-6 py-5 space-y-4">
+            <div className="flex flex-col space-y-1">
+              {[
+                { label: 'Features', href: '#features' },
+                { label: 'How It Works', href: '#how-it-works' },
+                { label: 'Career Tracks', href: '#roles-marquee' },
+                { label: 'Resume AI', href: '#resume-ai' },
+                { label: 'FAQ', href: '#faq' },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:text-[#FAFAFA] hover:bg-white/[0.05] transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl border border-white/15 bg-white/[0.04] text-zinc-100 hover:bg-white/[0.08] hover:border-emerald-500/40 transition-all inline-flex items-center justify-center gap-1.5 text-xs font-medium"
+              >
+                <LogIn className="w-3.5 h-3.5 text-emerald-400" />
+                Log in
+              </Link>
+              <Link
+                to="/register"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full sm:w-auto flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#34D399] text-zinc-950 text-xs font-semibold inline-flex items-center justify-center gap-1.5 shadow-[0_0_24px_-6px_rgba(16,185,129,0.65)]"
+              >
+                Get Started Free <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* ========================================================= */}
-      {/* SECTION 1: HERO SECTION */}
+      {/* B. HERO SECTION WITH INTERACTIVE 3D DASHBOARD PREVIEW */}
       {/* ========================================================= */}
-      <section className="pt-32 pb-20 px-6 relative overflow-hidden">
-        {/* Glow Effects */}
-        <div className="absolute top-20 left-1/4 w-[400px] h-[400px] bg-brand-500/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute top-40 right-10 w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <section className="pt-14 sm:pt-20 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div
+          className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[520px] pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 72%)',
+          }}
+        />
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-          {/* Hero Left Content (5 Cols) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[11px] font-bold ${
-              isDark ? 'bg-brand-500/10 border-brand-500/20 text-brand-300' : 'bg-brand-50 border-brand-200 text-brand-700'
-            }`}>
-              <Sparkles className="w-3.5 h-3.5 text-brand-500" />
-              <span>AI-POWERED CAREER INTELLIGENCE</span>
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center relative z-10">
+          {/* Hero Left Column */}
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 text-[11px] font-medium text-zinc-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+              <span>AI-Powered Placement Copilot</span>
             </div>
 
-            <h1 className={`text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] ${
-              isDark ? 'text-white' : 'text-slate-900'
-            }`}>
-              From Career Confusion to{' '}
-              <span className="bg-gradient-to-r from-brand-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent">
-                Career Readiness.
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-[#FAFAFA]">
+              From Placement Confusion to{' '}
+              <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+                Placement Ready.
               </span>
             </h1>
 
-            <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-              CareerPilot AI analyzes your skills, identifies gaps, builds personalized roadmaps and helps you practice, evaluate and grow—continuously.
+            <p className="text-sm sm:text-base leading-relaxed text-[#A1A1AA] max-w-lg">
+              Get instant ATS scoring, pinpoint role-specific skill gaps, and follow a live AI roadmap that adapts as you practice DSA and mock interviews.
             </p>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <Link
                 to="/register"
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-brand-600/30 hover:scale-[1.02] transition-all"
+                className="group px-5 py-3 rounded-xl bg-gradient-to-r from-[#10B981] to-[#34D399] text-zinc-950 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_30px_-8px_rgba(16,185,129,0.65)] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_0_36px_-4px_rgba(16,185,129,0.85)] hover:brightness-110 transition-all duration-300"
               >
-                Start Your Career Journey <ArrowRight className="w-4 h-4" />
+                Start Your Career Journey{' '}
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
 
-              <Link
-                to="/login"
-                className={`px-5 py-3 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all ${
-                  isDark 
-                    ? 'bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800' 
-                    : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'
-                }`}
+              <a
+                href="#how-it-works"
+                className="px-5 py-3 rounded-xl bg-zinc-900/70 border border-white/10 text-zinc-200 hover:border-emerald-500/40 hover:text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center transition-all duration-300"
               >
-                <Play className="w-3.5 h-3.5 fill-current" /> Explore CareerPilot
-              </Link>
+                See How It Works
+              </a>
             </div>
 
-            {/* Feature Bullets */}
-            <div className={`flex flex-wrap items-center gap-4 text-[11px] font-semibold pt-4 ${
-              isDark ? 'text-slate-400' : 'text-slate-500'
-            }`}>
-              <span className="flex items-center gap-1.5">⚙ AI-Powered</span>
-              <span className="flex items-center gap-1.5">📜 Personalized Roadmaps</span>
-              <span className="flex items-center gap-1.5">🔄 Continuous Growth</span>
+            {/* Micro-Trust Line */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-[#A1A1AA]">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Free for Students
+              </span>
+              <span className="text-zinc-700 hidden sm:inline">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Instant ATS Score
+              </span>
+              <span className="text-zinc-700 hidden sm:inline">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Live AI Roadmaps
+              </span>
             </div>
           </div>
 
-          {/* Hero Right Mockup Preview (7 Cols) */}
-          <div className="lg:col-span-7 relative">
-            <div className={`p-4 rounded-3xl border shadow-2xl transition-all ${
-              isDark 
-                ? 'bg-slate-900/90 border-slate-800 shadow-black/80' 
-                : 'bg-slate-900 border-slate-800 shadow-2xl'
-            }`}>
-              {/* Window Controls Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800/80 px-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                </div>
-                <span className="text-[10px] text-slate-500 font-mono">Dashboard — Abhay Kumar (SDE Aspirant)</span>
+          {/* Hero Right Column: Auto-Levitating 3D Dashboard + Border Beam + Floor Shadow */}
+          <div className="hero-float-wrapper relative py-4 sm:py-6">
+            {/* Soft 3D Emerald Floor Shadow */}
+            <div
+              aria-hidden="true"
+              className="animate-floor-shadow pointer-events-none mx-auto absolute -bottom-5 left-1/2 -translate-x-1/2 w-[82%] h-10 rounded-full blur-2xl"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.28) 0%, rgba(0, 0, 0, 0.7) 55%, transparent 80%)',
+              }}
+            />
+
+            <div className="animate-float-hero relative">
+              {/* Floating 3D Badge 1: Top-Right */}
+              <div
+                style={{ transform: 'translateZ(34px)' }}
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111113]/95 backdrop-blur-md border border-emerald-500/40 shadow-[0_14px_32px_-8px_rgba(16,185,129,0.45)] absolute top-2 right-2 lg:-top-4 lg:right-4 z-30 animate-float-slow"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-[11px] font-semibold text-[#FAFAFA]">ATS Score: 88%</span>
               </div>
 
-              {/* Inner Dashboard Layout Preview */}
-              <div className="grid grid-cols-12 gap-3 mt-3">
-                {/* Mini Sidebar Preview (3 cols) */}
-                <div className="col-span-3 p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-white mb-2">
-                    <Hexagon className="w-3.5 h-3.5 text-brand-400" /> Dashboard
-                  </div>
-                  <div className="space-y-1 text-[10px] text-slate-400 font-medium">
-                    <div className="p-1.5 rounded bg-brand-600 text-white font-semibold">Dashboard</div>
-                    <div className="p-1.5 rounded hover:bg-slate-900">Profile</div>
-                    <div className="p-1.5 rounded hover:bg-slate-900">Resume</div>
-                    <div className="p-1.5 rounded hover:bg-slate-900">Skills</div>
-                    <div className="p-1.5 rounded hover:bg-slate-900">Roadmap</div>
-                    <div className="p-1.5 rounded hover:bg-slate-900">DSA Practice</div>
-                  </div>
-                </div>
-
-                {/* Main Dashboard Preview (9 cols) */}
-                <div className="col-span-9 space-y-3">
-                  <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 flex items-center justify-between">
-                    <div>
-                      <h4 className="text-xs font-bold text-white">Welcome back, Alex! 👋</h4>
-                      <p className="text-[10px] text-slate-400">Here's your career overview for today.</p>
-                    </div>
-                  </div>
-
-                  {/* 4 Rings Row */}
-                  <div className="grid grid-cols-4 gap-2">
-                    <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
-                      <div className="w-8 h-8 rounded-full border-2 border-emerald-500 text-[10px] font-bold text-white flex items-center justify-center mx-auto">72</div>
-                      <span className="text-[8px] text-emerald-400 font-bold block mt-1">Readiness</span>
-                    </div>
-                    <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
-                      <div className="w-8 h-8 rounded-full border-2 border-sky-500 text-[10px] font-bold text-white flex items-center justify-center mx-auto">76</div>
-                      <span className="text-[8px] text-sky-400 font-bold block mt-1">Resume</span>
-                    </div>
-                    <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
-                      <div className="w-8 h-8 rounded-full border-2 border-purple-500 text-[10px] font-bold text-white flex items-center justify-center mx-auto">78</div>
-                      <span className="text-[8px] text-purple-400 font-bold block mt-1">Skill Match</span>
-                    </div>
-                    <div className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
-                      <div className="w-8 h-8 rounded-full border-2 border-amber-500 text-[10px] font-bold text-white flex items-center justify-center mx-auto">72</div>
-                      <span className="text-[8px] text-amber-400 font-bold block mt-1">Interview</span>
-                    </div>
-                  </div>
-
-                  {/* 2 Subcards */}
-                  <div className="grid grid-cols-2 gap-2">
-                    <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80">
-                      <span className="text-[9px] font-bold text-slate-300 block mb-1">Top Skill Gaps</span>
-                      <div className="space-y-1 text-[9px]">
-                        <div className="flex justify-between text-slate-400"><span>DP</span><span className="text-rose-400 font-bold">High</span></div>
-                        <div className="flex justify-between text-slate-400"><span>SQL</span><span className="text-rose-400 font-bold">High</span></div>
-                      </div>
-                    </div>
-                    <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80">
-                      <span className="text-[9px] font-bold text-slate-300 block mb-1">Current Roadmap</span>
-                      <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-1">
-                        <div className="bg-brand-500 h-full w-[45%]" />
-                      </div>
-                      <span className="text-[8px] text-brand-400 font-semibold">45% Completed</span>
-                    </div>
-                  </div>
-                </div>
+              {/* Floating 3D Badge 2: Bottom-Left */}
+              <div
+                style={{ transform: 'translateZ(34px)' }}
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111113]/95 backdrop-blur-md border border-white/15 shadow-[0_14px_32px_-8px_rgba(0,0,0,0.85)] absolute bottom-2 left-2 lg:-bottom-4 lg:left-4 z-30 animate-float-slow-delayed"
+              >
+                <Unlock className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-[11px] font-semibold text-[#FAFAFA]">Week 2 Unlocked</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               </div>
+
+              {/* Floating 3D Badge 3: Lower-Right Edge */}
+              <div
+                style={{ transform: 'translateZ(28px)' }}
+                className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111113]/95 backdrop-blur-md border border-emerald-500/30 shadow-[0_14px_30px_-8px_rgba(16,185,129,0.35)] absolute bottom-10 -right-3 z-30 animate-float-badge-3"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[11px] font-semibold text-[#FAFAFA]">AI Roadmap: Live</span>
+              </div>
+
+              <Tilt3DCard
+                maxTilt={6}
+                className="relative p-[1px] rounded-2xl overflow-hidden shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]"
+              >
+                {/* Animated Emerald Border Beam */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden"
+                >
+                  <div
+                    className="animate-border-beam absolute top-1/2 left-1/2 w-[180%] aspect-square"
+                    style={{
+                      background:
+                        'conic-gradient(from 0deg, transparent 0deg 275deg, rgba(16, 185, 129, 0.75) 315deg, rgba(52, 211, 153, 0.95) 345deg, transparent 360deg)',
+                    }}
+                  />
+                </div>
+
+                {/* Inner Obsidian Dashboard Frame */}
+                <div className="relative p-3 sm:p-4 rounded-[15px] bg-[#111113]/95 backdrop-blur-md border border-white/10">
+                  {/* Window Controls Header */}
+                  <div className="flex items-center justify-between pb-3 border-b border-white/10 px-1 sm:px-2 gap-2">
+                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                    </div>
+                    <span className="text-[10px] sm:text-[11px] text-zinc-400 font-mono truncate">
+                      Dashboard — Nitin Sharma (SDE Aspirant)
+                    </span>
+                  </div>
+
+                  {/* Inner Dashboard Layout Preview */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 mt-3">
+                    <div className="hidden sm:block sm:col-span-3 p-2.5 rounded-xl bg-[#09090B] border border-white/10 space-y-2">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#FAFAFA] mb-2">
+                        <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>CareerPilot</span>
+                      </div>
+                      <div className="space-y-1 text-[10px] text-zinc-400 font-medium">
+                        <div className="p-1.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
+                          Dashboard
+                        </div>
+                        <div className="p-1.5 rounded-md">Profile</div>
+                        <div className="p-1.5 rounded-md">Resume AI</div>
+                        <div className="p-1.5 rounded-md">Skill Gaps</div>
+                        <div className="p-1.5 rounded-md">Roadmap</div>
+                        <div className="p-1.5 rounded-md">DSA Practice</div>
+                      </div>
+                    </div>
+
+                    <div className="col-span-1 sm:col-span-9 space-y-3">
+                      <div className="p-3 rounded-xl bg-[#09090B] border border-white/10 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <h4 className="text-xs font-semibold text-[#FAFAFA] truncate">
+                            Welcome back, Nitin
+                          </h4>
+                          <p className="text-[10px] text-[#A1A1AA] truncate">
+                            Target Role: Software Development Engineer
+                          </p>
+                        </div>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-medium text-emerald-400 flex-shrink-0">
+                          On Track
+                        </span>
+                      </div>
+
+                      {/* Animated Circular Score Rings */}
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {[
+                          { label: 'Readiness', val: 78, stroke: '#10B981' },
+                          { label: 'Resume', val: 88, stroke: '#34D399' },
+                          { label: 'Skill Match', val: 74, stroke: '#10B981' },
+                          { label: 'Interview', val: 72, stroke: '#2DD4BF' },
+                        ].map((metric) => {
+                          const radius = 16;
+                          const circumference = 2 * Math.PI * radius;
+                          const targetOffset = circumference - (metric.val / 100) * circumference;
+                          return (
+                            <div
+                              key={metric.label}
+                              className="p-2.5 rounded-xl bg-[#09090B] border border-white/10 text-center"
+                            >
+                              <div className="relative w-10 h-10 mx-auto flex items-center justify-center">
+                                <svg className="w-10 h-10 -rotate-90" viewBox="0 0 40 40">
+                                  <circle
+                                    cx="20"
+                                    cy="20"
+                                    r={radius}
+                                    fill="none"
+                                    stroke="rgba(255,255,255,0.08)"
+                                    strokeWidth="2.5"
+                                  />
+                                  <circle
+                                    cx="20"
+                                    cy="20"
+                                    r={radius}
+                                    fill="none"
+                                    stroke={metric.stroke}
+                                    strokeWidth="2.5"
+                                    strokeLinecap="round"
+                                    strokeDasharray={circumference}
+                                    strokeDashoffset={metricsMounted ? targetOffset : circumference}
+                                    className="transition-all duration-1000 ease-out"
+                                  />
+                                </svg>
+                                <span className="absolute text-[11px] font-bold text-[#FAFAFA]">
+                                  {metric.val}
+                                </span>
+                              </div>
+                              <span className="text-[9px] text-[#A1A1AA] font-medium block mt-1.5">
+                                {metric.label}
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div className="p-2.5 rounded-xl bg-[#09090B] border border-white/10">
+                          <span className="text-[10px] font-semibold text-zinc-200 block mb-1.5">
+                            Priority Skill Gaps
+                          </span>
+                          <div className="space-y-1 text-[10px]">
+                            <div className="flex justify-between text-[#A1A1AA]">
+                              <span>System Design</span>
+                              <span className="text-amber-400 font-medium">High</span>
+                            </div>
+                            <div className="flex justify-between text-[#A1A1AA]">
+                              <span>Docker</span>
+                              <span className="text-emerald-400 font-medium">In Progress</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-2.5 rounded-xl bg-[#09090B] border border-white/10">
+                          <span className="text-[10px] font-semibold text-zinc-200 block mb-1.5">
+                            AI Roadmap Progress
+                          </span>
+                          <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden mb-1.5">
+                            <div
+                              style={{ width: metricsMounted ? '58%' : '0%' }}
+                              className="bg-gradient-to-r from-[#10B981] to-[#34D399] h-full transition-all duration-1000 ease-out"
+                            />
+                          </div>
+                          <span className="text-[10px] text-emerald-400 font-medium">
+                            Week 2 • 58% Completed
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Tilt3DCard>
             </div>
           </div>
         </div>
       </section>
 
       {/* ========================================================= */}
-      {/* SECTION 2: FEATURES GRID */}
+      {/* C. MOVING CAREER TRACKS MARQUEE (#roles-marquee) */}
       {/* ========================================================= */}
-      <section id="features" className={`py-20 px-6 transition-colors border-t ${
-        isDark ? 'bg-slate-950/60 border-slate-800/80' : 'bg-slate-100/70 border-slate-200'
-      }`}>
-        <div className="max-w-7xl mx-auto">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+      <section
+        id="roles-marquee"
+        className="py-10 bg-zinc-950/70 scroll-mt-24 overflow-hidden"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex items-center justify-between">
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
+            Role-Tailored Career Tracks
+          </span>
+          <span className="text-[11px] text-[#A1A1AA] hidden sm:inline">
+            Hover any track to pause
+          </span>
+        </div>
+
+        <div className="relative marquee-container overflow-hidden">
+          {/* Left & Right Edge Fade Masks */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#09090B] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#09090B] to-transparent z-10" />
+
+          <div className="marquee-track gap-4 py-1">
+            {[...CAREER_TRACKS, ...CAREER_TRACKS].map((track, idx) => {
+              const Icon = track.icon;
+              return (
+                <div
+                  key={`${track.title}-${idx}`}
+                  style={{ '--beam-delay': `${(idx % 4) * 1.5}s` } as React.CSSProperties}
+                  className="emerald-rim-card min-w-[260px] sm:min-w-[300px] flex-shrink-0 p-4 rounded-2xl bg-[#111113]/85 backdrop-blur-md border border-white/10 hover:border-emerald-500/45 transition-all duration-300 flex items-center gap-3.5"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[#FAFAFA] truncate">
+                      {track.title}
+                    </div>
+                    <div className="text-[11px] text-[#A1A1AA] truncate mt-0.5">
+                      {track.subtitle}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* D. AUTHENTIC PRODUCT HIGHLIGHTS STRIP */}
+      {/* ========================================================= */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+      <section className="py-10 px-4 sm:px-6 lg:px-8 bg-zinc-950/60">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {HIGHLIGHTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="flex items-start gap-3.5 p-3 rounded-xl border border-transparent hover:border-white/10 transition-colors"
+              >
+                <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                  <Icon className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-semibold text-[#FAFAFA]">{item.title}</h3>
+                  <p className="text-xs text-[#A1A1AA] mt-0.5">{item.desc}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ========================================================= */}
+      {/* E. FEATURES BENTO GRID WITH 3D TILT (#features) */}
+      {/* ========================================================= */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+      <section id="features" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <RevealSection className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold text-brand-500 uppercase tracking-widest block mb-2">
-              ONE PLATFORM. YOUR ENTIRE CAREER JOURNEY.
+            <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-widest block mb-2">
+              Platform Capabilities
             </span>
-            <h2 className={`text-3xl sm:text-4xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA]">
               Everything You Need to Succeed
             </h2>
+            <p className="text-sm text-[#A1A1AA] mt-3">
+              A unified workspace connecting resume diagnostics, skill gap tracking, DSA practice, and AI mentorship.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                icon: FileText,
-                title: 'Resume Intelligence',
-                desc: 'AI-powered resume analysis, ATS scoring and JD matching with smart suggestions.',
-                colorBg: 'bg-purple-500/10 text-purple-400'
-              },
-              {
-                icon: Target,
-                title: 'Skill Gap Analysis',
-                desc: 'Identify your weak areas and get priority skills to focus on.',
-                colorBg: 'bg-rose-500/10 text-rose-400'
-              },
-              {
-                icon: Map,
-                title: 'Personalized Roadmap',
-                desc: 'Get a step-by-step roadmap that adapts to your progress and goals.',
-                colorBg: 'bg-emerald-500/10 text-emerald-400'
-              },
-              {
-                icon: Code2,
-                title: 'DSA Practice',
-                desc: 'Curated problems, topic-wise practice and performance tracking.',
-                colorBg: 'bg-sky-500/10 text-sky-400'
-              },
-              {
-                icon: Mic,
-                title: 'Mock Interview',
-                desc: 'AI-powered mock interviews with detailed feedback and improvement tips.',
-                colorBg: 'bg-amber-500/10 text-amber-400'
-              },
-              {
-                icon: Bot,
-                title: 'AI Career Mentor',
-                desc: 'Your personal AI mentor available 24/7 to guide your career journey.',
-                colorBg: 'bg-purple-500/10 text-purple-400'
-              }
-            ].map((feat) => {
+            {FEATURES.map((feat, idx) => {
               const Icon = feat.icon;
               return (
                 <div
                   key={feat.title}
-                  className={`p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
-                    isDark 
-                      ? 'bg-slate-900/80 border-slate-800/80 hover:border-slate-700' 
-                      : 'bg-white border-slate-200 shadow-md hover:shadow-lg'
-                  }`}
+                  style={{ '--beam-delay': `${(idx % 3) * 1.5}s` } as React.CSSProperties}
+                  className="emerald-rim-card rounded-2xl overflow-hidden"
                 >
-                  <div className={`w-12 h-12 rounded-2xl ${feat.colorBg} flex items-center justify-center mb-5`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className={`text-base font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    {feat.title}
-                  </h3>
-                  <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                    {feat.desc}
-                  </p>
+                  <Tilt3DCard
+                    maxTilt={7}
+                    className="h-full p-6 rounded-2xl bg-zinc-900/60 backdrop-blur-md border border-white/10 hover:border-emerald-500/40 transition-colors"
+                  >
+                    <div
+                      style={{ transform: 'translateZ(20px)' }}
+                      className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5"
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-base font-semibold tracking-tight text-[#FAFAFA] mb-2">
+                      {feat.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#A1A1AA]">
+                      {feat.desc}
+                    </p>
+                  </Tilt3DCard>
                 </div>
               );
             })}
           </div>
-        </div>
+        </RevealSection>
       </section>
 
       {/* ========================================================= */}
-      {/* SECTION 3: HOW IT WORKS (Continuous Journey of Growth) */}
+      {/* F. HOW IT WORKS — INTERACTIVE 3D CARD SHOWCASE (#how-it-works) */}
       {/* ========================================================= */}
-      <section id="how-it-works" className="py-20 px-6 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold text-brand-500 uppercase tracking-widest block mb-2">
-              HOW CAREERPILOT WORKS
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+      <section
+        id="how-it-works"
+        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-zinc-950/40 scroll-mt-24"
+      >
+        <RevealSection className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-widest block mb-2">
+              How It Works
             </span>
-            <h2 className={`text-3xl sm:text-4xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-              A Continuous Journey of Growth
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA]">
+              Four Steps to Interview Readiness
             </h2>
+            <p className="text-sm text-[#A1A1AA] mt-3">
+              Every module feeds directly into your readiness score and adapts your next milestone automatically.
+            </p>
           </div>
 
-          {/* 6 Step Nodes Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 relative">
-            {[
-              { num: '01', title: 'Analyze', desc: 'We analyze your resume, skills, experience and target role.', icon: ClipboardCheck, iconBg: 'bg-sky-500/10 text-sky-400' },
-              { num: '02', title: 'Identify', desc: 'Identify skill gaps and areas that need improvement.', icon: Target, iconBg: 'bg-rose-500/10 text-rose-400' },
-              { num: '03', title: 'Recommend', desc: 'Get personalized roadmap and learning recommendations.', icon: Lightbulb, iconBg: 'bg-amber-500/10 text-amber-400' },
-              { num: '04', title: 'Practice', desc: 'Practice DSA, complete tasks and build your skills.', icon: Code2, iconBg: 'bg-purple-500/10 text-purple-400' },
-              { num: '05', title: 'Evaluate', desc: 'Take assessments and mock interviews to evaluate yourself.', icon: TrendingUp, iconBg: 'bg-indigo-500/10 text-indigo-400' },
-              { num: '06', title: 'Adapt', desc: 'Roadmap updates automatically based on your performance.', icon: Rocket, iconBg: 'bg-emerald-500/10 text-emerald-400' },
-            ].map((step) => {
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 group/steps">
+            <div className="hidden lg:block absolute top-14 left-[12%] right-[12%] h-px bg-white/10 pointer-events-none overflow-hidden">
+              <div className="w-full h-full bg-gradient-to-r from-emerald-500/20 via-emerald-400/50 to-emerald-500/20 opacity-60 group-hover/steps:opacity-100 transition-opacity duration-500" />
+              <div className="animate-connector-pulse absolute top-0 left-0 h-full w-1/3 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
+            </div>
+
+            {STEPS.map((step, idx) => {
               const Icon = step.icon;
               return (
                 <div
                   key={step.num}
-                  className={`p-4 rounded-2xl border text-center flex flex-col justify-between items-center transition-all ${
-                    isDark 
-                      ? 'bg-slate-900/80 border-slate-800/80 hover:border-slate-700' 
-                      : 'bg-white border-slate-200 shadow-sm hover:shadow-md'
-                  }`}
+                  style={{ '--beam-delay': `${idx * 1.4}s` } as React.CSSProperties}
+                  className="emerald-rim-card rounded-2xl overflow-hidden"
                 >
-                  <div className={`w-12 h-12 rounded-full ${step.iconBg} flex items-center justify-center mb-3`}>
-                    <Icon className="w-6 h-6" />
+                  <Tilt3DCard
+                    maxTilt={8}
+                    className="h-full p-5 rounded-2xl bg-[#111113]/90 backdrop-blur-md border border-white/10 hover:border-emerald-500/45 flex flex-col justify-between gap-5"
+                  >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div
+                        style={{ transform: 'translateZ(20px)' }}
+                        className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shadow-[0_0_18px_-4px_rgba(16,185,129,0.45)]"
+                      >
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span
+                        style={{ transform: 'translateZ(20px)' }}
+                        className="px-2.5 py-1 rounded-full bg-[#09090B] border border-emerald-500/30 text-[11px] font-bold text-emerald-400 font-mono"
+                      >
+                        {step.num}
+                      </span>
+                    </div>
+
+                    <h3 className="text-base font-semibold tracking-tight text-[#FAFAFA] mb-1.5">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs leading-relaxed text-[#A1A1AA]">
+                      {step.desc}
+                    </p>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 text-[10px] font-bold mb-1">
-                    {step.num}
-                  </span>
-                  <h4 className={`text-xs font-bold mb-1.5 ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    {step.title}
-                  </h4>
-                  <p className={`text-[10px] leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-                    {step.desc}
-                  </p>
+
+                  <div className="p-3 rounded-xl bg-[#09090B] border border-white/10">
+                    {step.previewType === 'ats' && (
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-[10px]">
+                          <span className="text-zinc-400">ATS Score</span>
+                          <span className="text-emerald-400 font-semibold">88%</span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                          <div className="h-full w-[88%] bg-gradient-to-r from-[#10B981] to-[#34D399]" />
+                        </div>
+                      </div>
+                    )}
+
+                    {step.previewType === 'skills' && (
+                      <div className="flex flex-wrap gap-1.5">
+                        <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-medium">
+                          React ✓
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-medium">
+                          + Docker
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[10px] font-medium">
+                          + SQL
+                        </span>
+                      </div>
+                    )}
+
+                    {step.previewType === 'roadmap' && (
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-[10px]">
+                          <span className="text-zinc-300 font-medium flex items-center gap-1">
+                            <Unlock className="w-3 h-3 text-emerald-400" /> Week 2 Unlocked
+                          </span>
+                          <span className="text-emerald-400 font-semibold">58%</span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                          <div className="h-full w-[58%] bg-gradient-to-r from-[#10B981] to-[#34D399]" />
+                        </div>
+                      </div>
+                    )}
+
+                    {step.previewType === 'interview' && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] text-zinc-400">Mock Score</span>
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-400">
+                          84 / 100
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </Tilt3DCard>
                 </div>
               );
             })}
           </div>
-
-          {/* Highlight pill banner */}
-          <div className="mt-8 text-center">
-            <div className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border text-xs font-semibold ${
-              isDark ? 'bg-purple-500/10 border-purple-500/20 text-purple-300' : 'bg-purple-50 border-purple-200 text-purple-700'
-            }`}>
-              <Sparkles className="w-4 h-4 text-purple-500" />
-              <span>Your career plan evolves as your performance changes.</span>
-            </div>
-          </div>
-        </div>
+        </RevealSection>
       </section>
 
       {/* ========================================================= */}
-      {/* SECTION 4: RESUME INTELLIGENCE SPOTLIGHT */}
+      {/* G. RESUME INTELLIGENCE SHOWCASE (#resume-ai) */}
       {/* ========================================================= */}
-      <section className={`py-20 px-6 border-t ${
-        isDark ? 'bg-slate-950/60 border-slate-800/80' : 'bg-slate-100/70 border-slate-200'
-      }`}>
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column (5 Cols) */}
-          <div className="lg:col-span-5 space-y-5">
-            <span className="text-xs font-bold text-brand-500 uppercase tracking-widest block">
-              RESUME INTELLIGENCE
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+      <section id="resume-ai" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-24">
+        <RevealSection className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <div className="space-y-5">
+            <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-widest block">
+              Resume Intelligence
             </span>
-            <h2 className={`text-3xl sm:text-4xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA]">
               Your Resume, Analyzed by AI
             </h2>
-            <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-              Get detailed analysis, ATS score, keyword match and improvement suggestions to make your resume stand out.
+            <p className="text-sm leading-relaxed text-[#A1A1AA]">
+              Get an objective ATS score, keyword coverage breakdown, and tailored bullet-point improvements before you apply.
             </p>
 
-            <div className="space-y-2.5 pt-2 text-xs font-semibold">
-              <div className="flex items-center gap-2 text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" /> <span>ATS Score & Resume Quality</span>
-              </div>
-              <div className="flex items-center gap-2 text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" /> <span>Job Description Matching</span>
-              </div>
-              <div className="flex items-center gap-2 text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" /> <span>Missing Skills Detection</span>
-              </div>
-              <div className="flex items-center gap-2 text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" /> <span>Actionable Improvement Tips</span>
-              </div>
-              <div className="flex items-center gap-2 text-emerald-400">
-                <CheckCircle2 className="w-4 h-4" /> <span>AI Resume Generator</span>
-              </div>
+            <div className="space-y-3 pt-1 text-xs sm:text-sm font-medium text-zinc-200">
+              {[
+                'ATS Score & Formatting Diagnostics',
+                'Target Job Description Keyword Match',
+                'Missing Technical Skills Detection',
+                'Actionable Bullet-Point Rewrites',
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <span>{item}</span>
+                </div>
+              ))}
             </div>
 
             <div className="pt-4">
               <Link
                 to="/resume"
-                className="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 text-white font-bold text-xs inline-flex items-center gap-2 shadow-lg shadow-brand-600/30"
+                className="px-5 py-3 rounded-xl bg-gradient-to-r from-[#10B981] to-[#34D399] text-zinc-950 font-semibold text-xs sm:text-sm inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_24px_-6px_rgba(16,185,129,0.55)] hover:brightness-110 transition-all duration-300"
               >
-                Analyze My Resume 📤
+                <UploadCloud className="w-4 h-4" />
+                Analyze My Resume
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Resume Analysis Mockup Card (7 Cols) */}
-          <div className="lg:col-span-7">
-            <div className={`p-6 rounded-3xl border shadow-xl ${
-              isDark ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
+          <div>
+            <div
+              style={{ '--beam-delay': '1.2s' } as React.CSSProperties}
+              className="emerald-rim-card p-4 sm:p-6 rounded-2xl bg-zinc-900/60 backdrop-blur-md border border-white/10 hover:border-emerald-500/35 transition-colors overflow-hidden"
+            >
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-                {/* Left Mini Document (5 cols) */}
-                <div className="sm:col-span-5 p-3 rounded-xl bg-slate-950 border border-slate-800 text-[9px] text-slate-400 space-y-2">
-                  <div className="font-bold text-white text-xs">Abhay Kumar</div>
-                  <div className="text-brand-400">Software Developer</div>
-                  <p className="line-clamp-4 leading-normal">
-                    Computer Science graduate with experience in React, Node.js, and SQL. Looking for an entry-level SDE role to build scalable web applications.
+                <div className="sm:col-span-5 p-4 rounded-xl bg-[#09090B] border border-white/10 text-[10px] text-[#A1A1AA] space-y-2.5">
+                  <div>
+                    <div className="font-semibold text-[#FAFAFA] text-xs">
+                      Nitin Sharma
+                    </div>
+                    <div className="text-emerald-400 font-medium">
+                      Software Development Engineer
+                    </div>
+                  </div>
+                  <p className="leading-relaxed">
+                    Computer Science undergraduate experienced in React, Node.js, TypeScript, and SQL. Focused on building reliable full-stack systems.
                   </p>
-                  <div className="border-t border-slate-800 pt-2 space-y-1">
-                    <span className="font-bold text-slate-300 block">Projects</span>
-                    <p className="line-clamp-2">E-commerce Platform: Built with React & Node</p>
+                  <div className="border-t border-white/10 pt-2.5 space-y-1">
+                    <span className="font-semibold text-zinc-200 block">
+                      Key Projects
+                    </span>
+                    <p>
+                      CloudTask API: Built RESTful services with Node.js, Redis caching, and PostgreSQL.
+                    </p>
                   </div>
                 </div>
 
-                {/* Right Analysis Details (7 cols) */}
-                <div className="sm:col-span-7 space-y-4">
-                  {/* ATS Ring & Status */}
-                  <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                <div className="sm:col-span-7 space-y-3.5">
+                  <div className="p-3.5 rounded-xl bg-[#09090B] border border-white/10 flex items-center justify-between gap-3">
                     <div>
-                      <span className="text-[10px] text-slate-400 font-bold block">ATS Score</span>
-                      <span className="text-xs font-bold text-emerald-400">Your resume is good but has room for improvement.</span>
+                      <span className="text-[10px] text-[#A1A1AA] font-medium uppercase tracking-wider block">
+                        ATS Readiness Score
+                      </span>
+                      <span className="text-xs font-semibold text-emerald-400 mt-0.5 block">
+                        Strong foundation — add cloud metrics to reach 90+
+                      </span>
                     </div>
-                    <div className="w-12 h-12 rounded-full border-4 border-emerald-500 text-xs font-extrabold text-white flex items-center justify-center flex-shrink-0">
-                      76
-                    </div>
-                  </div>
-
-                  {/* Matched Skills Bar */}
-                  <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <div className="flex justify-between text-xs font-semibold mb-1">
-                      <span className="text-slate-300">Matched Skills</span>
-                      <span className="text-brand-400 font-bold">18 / 25 <span className="text-[10px] text-slate-400">(72%)</span></span>
-                    </div>
-                    <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                      <div className="bg-brand-500 h-full w-[72%]" />
+                    <div className="w-12 h-12 rounded-full border-2 border-emerald-400 text-xs font-bold text-[#FAFAFA] flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_-6px_rgba(16,185,129,0.6)]">
+                      88
                     </div>
                   </div>
 
-                  {/* Missing Skills Pill Tags */}
-                  <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                    <span className="text-[10px] font-bold text-slate-400 block mb-2">Missing Skills</span>
+                  <div className="p-3.5 rounded-xl bg-[#09090B] border border-white/10">
+                    <div className="flex justify-between text-xs font-medium mb-2">
+                      <span className="text-zinc-200">Matched Role Keywords</span>
+                      <span className="text-emerald-400 font-semibold">
+                        19 / 24 <span className="text-[10px] text-[#A1A1AA]">(79%)</span>
+                      </span>
+                    </div>
+                    <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                      <div className="bg-gradient-to-r from-[#10B981] to-[#34D399] h-full w-[79%]" />
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-[#09090B] border border-white/10">
+                    <span className="text-[10px] font-semibold text-[#A1A1AA] uppercase tracking-wider block mb-2">
+                      Recommended Keywords to Add
+                    </span>
                     <div className="flex flex-wrap gap-1.5">
-                      {['SQL', 'Docker', 'System Design', 'AWS', 'Kubernetes'].map(skill => (
-                        <span key={skill} className="px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 text-rose-400 text-[10px] font-semibold">
-                          {skill}
+                      {['Docker', 'System Design', 'CI/CD', 'AWS'].map((skill) => (
+                        <span
+                          key={skill}
+                          className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[10px] font-medium"
+                        >
+                          + {skill}
                         </span>
                       ))}
                     </div>
@@ -499,212 +1081,303 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
+        </RevealSection>
       </section>
 
       {/* ========================================================= */}
-      {/* SECTION 5: STATS BANNER */}
+      {/* H. UPGRADED 2-COLUMN SAAS FAQ SECTION (#faq) */}
       {/* ========================================================= */}
-      <section className={`py-12 px-6 border-y ${
-        isDark ? 'bg-slate-900/60 border-slate-800/80' : 'bg-slate-900 text-white border-slate-800'
-      }`}>
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div>
-            <div className="text-3xl font-extrabold text-white flex items-center justify-center gap-2">
-              <Smile className="w-6 h-6 text-purple-400" /> 10K+
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+      <section
+        id="faq"
+        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-zinc-950/40 scroll-mt-24"
+      >
+        <RevealSection className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Sticky on desktop only */}
+          <div className="lg:sticky lg:top-28 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-semibold text-emerald-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              Got Questions?
             </div>
-            <p className="text-xs text-slate-400 font-semibold mt-1">Active Learners</p>
-          </div>
 
-          <div>
-            <div className="text-3xl font-extrabold text-white flex items-center justify-center gap-2">
-              <TrendingUp className="w-6 h-6 text-sky-400" /> 95%
-            </div>
-            <p className="text-xs text-slate-400 font-semibold mt-1">Satisfaction Rate</p>
-          </div>
-
-          <div>
-            <div className="text-3xl font-extrabold text-white flex items-center justify-center gap-2">
-              <Trophy className="w-6 h-6 text-amber-400" /> 500K+
-            </div>
-            <p className="text-xs text-slate-400 font-semibold mt-1">Problems Solved</p>
-          </div>
-
-          <div>
-            <div className="text-3xl font-extrabold text-white flex items-center justify-center gap-2">
-              <Rocket className="w-6 h-6 text-emerald-400" /> 85%
-            </div>
-            <p className="text-xs text-slate-400 font-semibold mt-1">Career Growth Rate</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* SECTION 6: TESTIMONIALS */}
-      {/* ========================================================= */}
-      <section className="py-20 px-6 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-bold text-brand-500 uppercase tracking-widest block mb-2">
-              TRUSTED BY LEARNERS
-            </span>
-            <h2 className={`text-3xl sm:text-4xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-              Loved by Students Like You
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                name: 'Rohit Sharma',
-                role: 'B.Tech CSE, 3rd Year',
-                quote: 'CareerPilot AI helped me identify my weak areas and the roadmap kept me consistent. I cracked my SDE internship!',
-                avatarBg: 'bg-emerald-500'
-              },
-              {
-                name: 'Sneha Patil',
-                role: 'B.Tech IT, 4th Year',
-                quote: 'The AI mentor feels like a real coach. It understands my progress and tells me exactly what to do next.',
-                avatarBg: 'bg-purple-500'
-              },
-              {
-                name: 'Aman Verma',
-                role: 'B.Tech ECE, Final Year',
-                quote: 'From resume analysis to mock interviews, everything in one platform. Super helpful!',
-                avatarBg: 'bg-sky-500'
-              }
-            ].map((testi) => (
-              <div
-                key={testi.name}
-                className={`p-6 rounded-2xl border flex flex-col justify-between transition-all ${
-                  isDark 
-                    ? 'bg-slate-900/80 border-slate-800/80 hover:border-slate-700' 
-                    : 'bg-white border-slate-200 shadow-md hover:shadow-lg'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-amber-400 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-                  <p className={`text-xs leading-relaxed italic ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
-                    "{testi.quote}"
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-6">
-                  <div className={`w-9 h-9 rounded-full ${testi.avatarBg} text-white font-bold text-xs flex items-center justify-center shadow`}>
-                    {testi.name.charAt(0)}
-                  </div>
-                  <div>
-                    <h4 className={`text-xs font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                      {testi.name}
-                    </h4>
-                    <p className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                      {testi.role}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================= */}
-      {/* SECTION 7: CTA BANNER */}
-      {/* ========================================================= */}
-      <section className="py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="p-10 rounded-3xl bg-gradient-to-r from-brand-600 via-purple-600 to-indigo-600 text-white relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="max-w-xl space-y-3 relative z-10">
-              <h2 className="text-3xl font-extrabold tracking-tight">Ready to Transform Your Career?</h2>
-              <p className="text-xs sm:text-sm text-purple-100 leading-relaxed">
-                Join thousands of students who are already on their path to career success with CareerPilot AI.
+            <div className="space-y-3">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#FAFAFA]">
+                Everything You Need to Know
+              </h2>
+              <p className="text-sm text-[#A1A1AA] leading-relaxed">
+                Clear answers on how CareerPilot AI evaluates your resume, tracks skill gaps, and builds your placement roadmap.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 relative z-10 flex-shrink-0">
+            <div
+              style={{ '--beam-delay': '0.8s' } as React.CSSProperties}
+              className="emerald-rim-card p-5 rounded-2xl bg-[#111113]/90 border border-white/10 hover:border-emerald-500/35 transition-colors space-y-3 overflow-hidden"
+            >
+              <div className="text-sm font-semibold text-[#FAFAFA]">
+                Still unsure?
+              </div>
+              <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                Jump in with a free student account and see your personalized skill gap and ATS readiness in under two minutes.
+              </p>
               <Link
                 to="/register"
-                className="px-6 py-3 rounded-xl bg-white text-brand-700 font-bold text-xs shadow-lg hover:bg-slate-100 transition-all flex items-center gap-1.5"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#34D399] text-zinc-950 font-semibold text-xs hover:brightness-110 transition-all duration-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_24px_-6px_rgba(16,185,129,0.5)]"
+              >
+                Try CareerPilot Free <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Accordion Cards */}
+          <div className="space-y-3">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={item.q}
+                  style={{ '--beam-delay': `${(idx % 3) * 1.6}s` } as React.CSSProperties}
+                  className={`emerald-rim-card rounded-xl bg-[#111113]/90 border transition-all duration-200 overflow-hidden ${
+                    isOpen
+                      ? 'border-emerald-500/40 border-l-2 border-l-emerald-400 shadow-[0_0_28px_-12px_rgba(16,185,129,0.3)]'
+                      : 'border-white/10 hover:border-white/20'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full px-5 py-4 flex items-center justify-between text-left gap-4"
+                  >
+                    <span className="text-sm font-semibold text-[#FAFAFA]">
+                      {item.q}
+                    </span>
+                    <span
+                      className={`w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'rotate-45 bg-emerald-500/20' : ''
+                      }`}
+                    >
+                      <Plus className="w-4 h-4 text-emerald-400" />
+                    </span>
+                  </button>
+
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-4 pt-1 text-xs sm:text-sm leading-relaxed text-[#A1A1AA]">
+                        {item.a}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </RevealSection>
+      </section>
+
+      {/* ========================================================= */}
+      {/* I. FINAL CTA BANNER */}
+      {/* ========================================================= */}
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <RevealSection className="max-w-5xl mx-auto">
+          <div
+            style={{ '--beam-delay': '0.5s' } as React.CSSProperties}
+            className="emerald-rim-card p-8 sm:p-12 rounded-2xl bg-[#111113] border border-white/10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8"
+          >
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(circle at 80% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 60%)',
+              }}
+            />
+
+            <div className="max-w-xl space-y-2.5 relative z-10 text-center md:text-left">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" /> Start Today
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FAFAFA]">
+                Ready to Build Your Career Readiness?
+              </h2>
+              <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                Create your free account, analyze your resume, and get a personalized 3-week AI roadmap in minutes.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 relative z-10 flex-shrink-0">
+              <Link
+                to="/register"
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#10B981] to-[#34D399] text-zinc-950 font-semibold text-xs sm:text-sm inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_28px_-6px_rgba(16,185,129,0.65)] hover:brightness-110 transition-all duration-300"
               >
                 Get Started Free <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/login"
-                className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-all"
+                className="px-5 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-zinc-200 hover:border-emerald-500/40 hover:text-white font-medium text-xs sm:text-sm transition-all duration-300"
               >
-                Explore Features
+                Log in
+              </Link>
+            </div>
+          </div>
+        </RevealSection>
+      </section>
+
+      {/* ========================================================= */}
+      {/* J. INDUSTRY-LEVEL 4-COLUMN SAAS FOOTER */}
+      {/* ========================================================= */}
+      <footer className="border-t border-white/10 pt-14 pb-8 px-4 sm:px-6 lg:px-8 bg-[#09090B]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-white/10">
+          <div className="space-y-4">
+            <Link to="/" className="inline-block">
+              <CareerPilotLogo />
+            </Link>
+            <p className="text-xs sm:text-sm text-[#A1A1AA] max-w-sm leading-relaxed">
+              Helping engineering students bridge skill gaps, optimize resumes, and master interviews with adaptive AI guidance.
+            </p>
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-emerald-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                All Systems Operational
+              </span>
+
+              <div className="flex items-center gap-2.5 text-[#A1A1AA]">
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="p-1.5 rounded-lg border border-white/10 hover:border-emerald-500/40 hover:text-[#FAFAFA] transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-1.5 rounded-lg border border-white/10 hover:border-emerald-500/40 hover:text-[#FAFAFA] transition-colors"
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://x.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="X"
+                  className="p-1.5 rounded-lg border border-white/10 hover:border-emerald-500/40 hover:text-[#FAFAFA] transition-colors"
+                >
+                  <Twitter className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#FAFAFA]">
+              Platform
+            </h4>
+            <ul className="space-y-2.5 text-xs text-[#A1A1AA]">
+              <li>
+                <a href="#features" className="hover:text-emerald-400 transition-colors">
+                  Features
+                </a>
+              </li>
+              <li>
+                <a href="#resume-ai" className="hover:text-emerald-400 transition-colors">
+                  Resume AI
+                </a>
+              </li>
+              <li>
+                <a href="#roles-marquee" className="hover:text-emerald-400 transition-colors">
+                  Career Tracks
+                </a>
+              </li>
+              <li>
+                <a href="#features" className="hover:text-emerald-400 transition-colors">
+                  AI Roadmap
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#FAFAFA]">
+              How It Works
+            </h4>
+            <ul className="space-y-2.5 text-xs text-[#A1A1AA]">
+              <li>
+                <a href="#how-it-works" className="hover:text-emerald-400 transition-colors">
+                  4-Step Workflow
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:text-emerald-400 transition-colors">
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <Link to="/register" className="hover:text-emerald-400 transition-colors">
+                  Get Started Free
+                </Link>
+              </li>
+              <li>
+                <Link to="/login" className="hover:text-emerald-400 transition-colors">
+                  Student Login
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="p-4 rounded-2xl bg-[#111113]/90 border border-white/10 hover:border-emerald-500/35 transition-colors space-y-3">
+              <div className="text-xs font-semibold text-[#FAFAFA]">
+                Ready to check your ATS score?
+              </div>
+              <p className="text-[11px] text-[#A1A1AA] leading-relaxed">
+                Upload your resume or start onboarding to generate your personalized career plan.
+              </p>
+              <Link
+                to="/register"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#34D399] text-zinc-950 font-semibold text-xs inline-flex items-center justify-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] hover:brightness-110 transition-all duration-300"
+              >
+                Launch CareerPilot <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 8: FOOTER */}
-      {/* ========================================================= */}
-      <footer className={`border-t py-12 px-6 transition-colors ${
-        isDark ? 'bg-slate-950 border-slate-800/80 text-slate-400' : 'bg-slate-900 text-slate-400 border-slate-800'
-      }`}>
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
-          {/* Logo Column */}
-          <div className="col-span-2 space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center">
-                <Hexagon className="w-4 h-4 text-white fill-white/20" />
-              </div>
-              <span className="font-extrabold text-lg text-white">CareerPilot AI</span>
-            </div>
-            <p className="text-xs text-slate-400 max-w-xs leading-relaxed">
-              From Career Confusion to Career Readiness.
-            </p>
-            <div className="flex items-center gap-3 text-slate-400">
-              <a href="#" className="hover:text-white transition"><Twitter className="w-4 h-4" /></a>
-              <a href="#" className="hover:text-white transition"><Linkedin className="w-4 h-4" /></a>
-              <a href="#" className="hover:text-white transition"><Github className="w-4 h-4" /></a>
-              <a href="#" className="hover:text-white transition"><MessageSquare className="w-4 h-4" /></a>
-            </div>
+        <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <div className="flex flex-wrap items-center gap-3">
+            <span>© 2026 CareerPilot AI</span>
+            <span className="text-zinc-700">•</span>
+            <span>Built for Engineering Placements</span>
           </div>
-
-          {/* Links Columns */}
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Product</h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#features" className="hover:text-white transition">Features</a></li>
-              <li><a href="#roadmap" className="hover:text-white transition">Roadmap</a></li>
-              <li><a href="#mentor" className="hover:text-white transition">AI Mentor</a></li>
-              <li><a href="#pricing" className="hover:text-white transition">Pricing</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Resources</h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#" className="hover:text-white transition">Blog</a></li>
-              <li><a href="#" className="hover:text-white transition">Guides</a></li>
-              <li><a href="#" className="hover:text-white transition">FAQ</a></li>
-              <li><a href="#" className="hover:text-white transition">Documentation</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Company</h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#" className="hover:text-white transition">About Us</a></li>
-              <li><a href="#" className="hover:text-white transition">Contact</a></li>
-              <li><a href="#" className="hover:text-white transition">Careers</a></li>
-              <li><a href="#" className="hover:text-white transition">Privacy Policy</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto border-t border-slate-800/80 pt-6 text-center text-xs text-slate-500">
-          © 2026 CareerPilot AI. All rights reserved.
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-medium text-emerald-300">
+            <Sparkles className="w-3 h-3 text-emerald-400" />
+            Powered by Google Gemini AI
+          </span>
         </div>
       </footer>
+
+      {/* ========================================================= */}
+      {/* K. FLOATING SCROLL-TO-TOP EMERALD GLASS BUTTON */}
+      {/* ========================================================= */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+        className={`fixed bottom-6 right-6 z-40 p-3 rounded-xl bg-[#111113]/90 backdrop-blur-md border border-emerald-500/35 text-emerald-400 shadow-[0_10px_30px_-8px_rgba(16,185,129,0.45)] hover:border-emerald-400 hover:bg-emerald-500/15 transition-all duration-300 ${
+          showScrollTop
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}
+      >
+        <ArrowUp className="w-4 h-4" />
+      </button>
     </div>
   );
 };
