@@ -14,6 +14,7 @@ export const SkillGapPage: React.FC = () => {
   const [company, setCompany] = useState('InnovateTech');
   const [jobTitle, setJobTitle] = useState('Software Development Engineer');
   const [analyzing, setAnalyzing] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     fetchData();
@@ -40,23 +41,38 @@ export const SkillGapPage: React.FC = () => {
 
   const handleRunAnalysis = async () => {
     setAnalyzing(true);
+    setErrorMsg('');
     try {
-      // Save job description first
-      await api.post('/jobs', {
-        company,
-        jobTitle,
-        description: jobDescriptionText,
-        requiredSkills: ['React', 'JavaScript', 'SQL', 'DSA'],
-        preferredSkills: ['Docker', 'TypeScript', 'System Design']
-      });
+      // Save job description only when description text is provided
+      if (jobDescriptionText.trim()) {
+        const jobRes = await api.post('/jobs', {
+          company,
+          jobTitle,
+          description: jobDescriptionText.trim(),
+          requiredSkills: ['React', 'JavaScript', 'SQL', 'DSA'],
+          preferredSkills: ['Docker', 'TypeScript', 'System Design']
+        });
+        if (jobRes.data?.job) {
+          setJob(jobRes.data.job);
+        }
+      }
 
       // Run skill gap engine
       const res = await api.post('/skills/analyze');
-      if (res.data.success) {
-        setSkillGap(res.data.skillGap);
+      const updatedGap = res.data?.skillGap;
+
+      if (
+        updatedGap &&
+        Array.isArray(updatedGap.gapItems) &&
+        Array.isArray(updatedGap.highPriorityGaps)
+      ) {
+        setSkillGap({ ...updatedGap });
+      } else {
+        await fetchData();
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Skill gap analysis failed:', err);
+      setErrorMsg(err.response?.data?.message || 'Skill gap analysis failed. Please try again.');
     } finally {
       setAnalyzing(false);
     }
@@ -81,7 +97,10 @@ export const SkillGapPage: React.FC = () => {
                 className="gradient-button px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-brand-500/20"
               >
                 {analyzing ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Analyzing...</span>
+                  </>
                 ) : (
                   <><Sparkles className="w-4 h-4" /> Run Skill-Gap Engine</>
                 )}
@@ -120,6 +139,13 @@ export const SkillGapPage: React.FC = () => {
                 className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-brand-400"
               />
             </div>
+
+            {errorMsg && (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 flex-shrink-0" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
           </div>
 
           {/* Analysis Results */}

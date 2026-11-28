@@ -1,23 +1,47 @@
 const Roadmap = require('../models/Roadmap');
 const SkillGap = require('../models/SkillGap');
 const StudentProfile = require('../models/StudentProfile');
-const { generateDefaultRoadmap } = require('../services/roadmapService');
+const DSAAssessment = require('../models/DSAAssessment');
+const { generatePersonalizedRoadmap } = require('../services/roadmapService');
 
+const ALLOWED_TASK_STATUSES = ['pending', 'in_progress', 'completed'];
+
+/**
+ * Fetch student profile, skill gaps, and latest DSA weak topics for roadmap generation.
+ *
+ * @param {string} userId - Authenticated user's ObjectId
+ * @returns {Promise<{ targetRole: string, studentSkills: Array, highPriorityGaps: Array<string>, dsaWeakTopics: Array<string> }>}
+ */
+const getStudentRoadmapContext = async (userId) => {
+  const [profile, skillGap, latestDsa] = await Promise.all([
+    StudentProfile.findOne({ userId }),
+    SkillGap.findOne({ userId }),
+    DSAAssessment.findOne({ userId }).sort({ createdAt: -1 }),
+  ]);
+
+  return {
+    targetRole: profile?.targetRole || 'Software Development Engineer',
+    studentSkills: profile?.skills || [],
+    highPriorityGaps: skillGap?.highPriorityGaps || [],
+    dsaWeakTopics: latestDsa?.weakTopics || [],
+  };
+};
+
+/**
+ * Retrieve the user's roadmap, generating and persisting a personalized one if none exists.
+ */
 const getRoadmap = async (req, res, next) => {
   try {
     let roadmap = await Roadmap.findOne({ userId: req.user.userId });
     if (!roadmap) {
-      const profile = await StudentProfile.findOne({ userId: req.user.userId });
-      const skillGap = await SkillGap.findOne({ userId: req.user.userId });
-      const targetRole = profile ? profile.targetRole : 'Software Development Engineer';
-      const highGaps = skillGap ? skillGap.highPriorityGaps : ['SQL', 'Docker'];
+      const context = await getStudentRoadmapContext(req.user.userId);
+      const generated = await generatePersonalizedRoadmap(context);
 
-      const defaultData = generateDefaultRoadmap(targetRole, highGaps);
       roadmap = await Roadmap.create({
         userId: req.user.userId,
-        targetRole,
-        overallProgress: defaultData.overallProgress,
-        weeks: defaultData.weeks
+        targetRole: context.targetRole,
+        overallProgress: 0,
+        weeks: generated.weeks,
       });
     }
     res.json({ success: true, roadmap });
@@ -26,29 +50,67 @@ const getRoadmap = async (req, res, next) => {
   }
 };
 
+/**
+ * Update a single task's status, auto-unlock subsequent weeks on completion, and recalculate progress.
+ */
 const updateTaskStatus = async (req, res, next) => {
   try {
     const { taskId, status } = req.body;
+
+    if (!taskId || typeof taskId !== 'string' || !ALLOWED_TASK_STATUSES.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid taskId and status (pending, in_progress, completed) are required',
+      });
+    }
+
     const roadmap = await Roadmap.findOne({ userId: req.user.userId });
     if (!roadmap) {
       return res.status(404).json({ success: false, message: 'Roadmap not found' });
     }
 
+    let taskFound = false;
     let totalTasks = 0;
     let completedTasks = 0;
 
-    roadmap.weeks.forEach(week => {
-      week.tasks.forEach(task => {
+    for (let i = 0; i < roadmap.weeks.length; i += 1) {
+      const week = roadmap.weeks[i];
+
+      for (let j = 0; j < week.tasks.length; j += 1) {
+        const task = week.tasks[j];
         if (task.taskId === taskId) {
+          taskFound = true;
           task.status = status;
-          task.completionPercentage = status === 'completed' ? 100 : (status === 'in_progress' ? 50 : 0);
+          task.completionPercentage =
+            status === 'completed' ? 100 : status === 'in_progress' ? 50 : 0;
         }
         totalTasks += 1;
         if (task.status === 'completed') {
           completedTasks += 1;
         }
-      });
-    });
+      }
+    }
+
+    if (!taskFound) {
+      return res.status(404).json({ success: false, message: 'Task not found' });
+    }
+
+    // Update week statuses and auto-unlock the next week when all tasks in a week are completed
+    for (let i = 0; i < roadmap.weeks.length; i += 1) {
+      const week = roadmap.weeks[i];
+      const allTasksCompleted =
+        week.tasks.length > 0 && week.tasks.every((task) => task.status === 'completed');
+
+      if (allTasksCompleted) {
+        week.status = 'completed';
+        const nextWeek = roadmap.weeks[i + 1];
+        if (nextWeek && nextWeek.status === 'locked') {
+          nextWeek.status = 'in_progress';
+        }
+      } else if (week.status === 'completed') {
+        week.status = 'in_progress';
+      }
+    }
 
     roadmap.overallProgress = Math.round((completedTasks / Math.max(1, totalTasks)) * 100);
     await roadmap.save();
@@ -59,22 +121,22 @@ const updateTaskStatus = async (req, res, next) => {
   }
 };
 
+/**
+ * Regenerate and persist a fresh AI-personalized roadmap for the authenticated user.
+ */
 const generateRoadmap = async (req, res, next) => {
   try {
-    const profile = await StudentProfile.findOne({ userId: req.user.userId });
-    const skillGap = await SkillGap.findOne({ userId: req.user.userId });
-    const targetRole = profile ? profile.targetRole : 'Software Development Engineer';
-    const highGaps = skillGap ? skillGap.highPriorityGaps : ['SQL', 'Docker'];
+    const context = await getStudentRoadmapContext(req.user.userId);
+    const generated = await generatePersonalizedRoadmap(context);
 
-    const newRoadmapData = generateDefaultRoadmap(targetRole, highGaps);
     const roadmap = await Roadmap.findOneAndUpdate(
       { userId: req.user.userId },
       {
         $set: {
-          targetRole,
+          targetRole: context.targetRole,
           overallProgress: 0,
-          weeks: newRoadmapData.weeks
-        }
+          weeks: generated.weeks,
+        },
       },
       { new: true, upsert: true }
     );
@@ -88,5 +150,5 @@ const generateRoadmap = async (req, res, next) => {
 module.exports = {
   getRoadmap,
   updateTaskStatus,
-  generateRoadmap
+  generateRoadmap,
 };

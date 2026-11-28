@@ -64,7 +64,20 @@ export interface StudentProfile {
   userId: string | User;
   educationStatus?: string;
   qualification?: string;
-  education?: string;
+  education?:
+    | string
+    | {
+        qualification?: string;
+        degree?: string;
+        specialization?: string;
+        institution?: string;
+        currentYear?: string;
+        startYear?: string;
+        graduationYear?: string;
+        grade?: string;
+        gradeScale?: string;
+        coursework?: string[];
+      };
   college?: string;
   institution?: string;
   degree?: string;

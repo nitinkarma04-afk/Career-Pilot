@@ -216,9 +216,9 @@
 ## Phase 2: Dynamic Career Engine (Days 3 – 6)
 **Focus:** Replace hardcoded logic with live Gemini AI and real user progress tracking.
 
-- [ ] **Day 3:** Upgrade `roadmapService.js` to generate dynamic, role-specific roadmaps using live Gemini AI (`llmClient.generateJSON`).
-- [ ] **Day 4:** Connect `roadmapController.js` and `RoadmapPage.tsx` so new users start at 0% progress with real MongoDB persistence on task completion.
-- [ ] **Day 5:** Enhance `skillGapService.js` to support dynamic target job roles instead of static default arrays.
+- [x] **Day 3:** Upgrade `roadmapService.js` to generate dynamic, role-specific roadmaps using live Gemini AI (`llmClient.generateJSON`).
+- [x] **Day 4:** Connect `roadmapController.js` and `RoadmapPage.tsx` so new users start at 0% progress with real MongoDB persistence on task completion.
+- [x] **Day 5:** Enhance `skillGapService.js` to support dynamic target job roles instead of static default arrays.
 - [ ] **Day 6:** End-to-end testing of Onboarding → Resume Analysis → Skill Gap → Dynamic Roadmap flow.
 
 ---

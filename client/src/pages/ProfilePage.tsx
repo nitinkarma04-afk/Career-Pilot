@@ -62,13 +62,19 @@ export const ProfilePage: React.FC = () => {
       setExperienceLevel(profile.experienceLevel || profile.experience || '');
       setBio(profile.bio || '');
 
+      const eduObj =
+        typeof profile.education === 'object' && profile.education !== null
+          ? profile.education
+          : undefined;
+      const eduStr = typeof profile.education === 'string' ? profile.education : '';
+
       setEducationStatus(profile.educationStatus || '');
-      setQualification(profile.qualification || profile.education || '');
-      setDegree(profile.degree || '');
-      setInstitution(profile.institution || profile.college || '');
-      setCurrentYear(profile.currentYear || '');
-      setGraduationYear(profile.graduationYear || '');
-      setGrade(profile.grade || '');
+      setQualification(profile.qualification || eduObj?.qualification || eduStr || '');
+      setDegree(profile.degree || eduObj?.degree || eduStr || '');
+      setInstitution(profile.institution || profile.college || eduObj?.institution || '');
+      setCurrentYear(profile.currentYear || eduObj?.currentYear || '');
+      setGraduationYear(profile.graduationYear || eduObj?.graduationYear || '');
+      setGrade(profile.grade || eduObj?.grade || '');
 
       if (profile.skills && Array.isArray(profile.skills)) {
         setSkills(profile.skills);
@@ -92,6 +98,11 @@ export const ProfilePage: React.FC = () => {
     setErrorMsg('');
 
     try {
+      const existingEducation =
+        typeof profile?.education === 'object' && profile?.education !== null
+          ? profile.education
+          : {};
+
       await api.put('/profile', {
         targetRole,
         careerGoals: {
@@ -102,7 +113,15 @@ export const ProfilePage: React.FC = () => {
         bio,
         educationStatus,
         qualification,
-        education: qualification,
+        education: {
+          ...existingEducation,
+          qualification,
+          degree,
+          institution,
+          currentYear,
+          graduationYear,
+          grade
+        },
         degree,
         institution,
         college: institution,
