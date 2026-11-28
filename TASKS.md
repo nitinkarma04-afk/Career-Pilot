@@ -209,7 +209,7 @@
 - [x] **Day 1 (Setup):** Migrate to personal MongoDB Atlas, clean Git history, and push to personal GitHub repository.
 - [x] **Day 1 (Audit Part 1):** Verify Auth, Onboarding, Live Gemini Resume Analyzer, and audit `llmClient.js`, `skillGapService.js`, and `roadmapService.js`.
 - [x] **Day 1 (Audit Part 2):** Audit remaining modules (`dsaController.js`, `youtubeService.js`, `mentorController.js`, `interviewController.js`, `ragController.js`) to finalize the Real vs. Dummy matrix.
-- [ ] **Day 2:** Freeze MongoDB schemas and API contracts for all upgrades; clean up unused mock fallbacks where necessary.
+- [x] **Day 2:** Freeze MongoDB schemas and API contracts for all upgrades; clean up unused mock fallbacks where necessary.
 
 ---
 
