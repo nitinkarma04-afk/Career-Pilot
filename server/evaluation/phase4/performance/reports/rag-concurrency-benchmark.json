@@ -1,0 +1,487 @@
+{
+  "benchmark": "Milestone 8.5.5 — End-to-End RAG Concurrency & Throughput Benchmark",
+  "generatedAt": "2026-11-12T02:48:35.831Z",
+  "totalDurationMs": 241,
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-12T02:48:35.592Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 1192
+  },
+  "executionMode": "OFFLINE_SIMULATED_PIPELINE",
+  "modeDescription": {
+    "ModeA": "OFFLINE_SIMULATED_PIPELINE — Production executeRAGPipeline() with in-memory stubs and deterministic corpus.",
+    "ModeB": "Live MongoDB — NOT_RUN (MongoDB daemon port 27017 offline).",
+    "ModeC": "Live Qdrant — NOT_RUN (Qdrant service port 6333 offline).",
+    "ModeD": "Live Gemini — NOT_RUN (Network sandboxed).",
+    "ModeE": "Live Integrated RAG — NOT_RUN (Requires live services)."
+  },
+  "concurrencyTiers": [
+    {
+      "concurrencyLevel": 1,
+      "executionMode": "OFFLINE_SIMULATED_PIPELINE",
+      "requestCount": 100,
+      "totalWallTimeMs": 71.15,
+      "throughput": {
+        "completedPerSec": 1405.49,
+        "successfulPerSec": 1405.49,
+        "failedPerSec": 0
+      },
+      "reliability": {
+        "totalRequests": 100,
+        "completedRequests": 100,
+        "successfulRequests": 100,
+        "failedRequests": 0,
+        "timedOutRequests": 0,
+        "rejectedRequests": 0,
+        "successRatePct": 100,
+        "failureRatePct": 0,
+        "retryCount": 0
+      },
+      "latencyStats": {
+        "sampleCount": 100,
+        "minMs": 0.406,
+        "maxMs": 4.5462,
+        "meanMs": 0.7025,
+        "medianMs": 0.5123,
+        "p50Ms": 0.5123,
+        "p95Ms": 1.601,
+        "p99Ms": 2.3114,
+        "isP99Reliable": true,
+        "stdDevMs": 0.5348,
+        "coldStartMs": null,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "stageBreakdown": {
+        "embedding": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 4,
+          "meanMs": 0.11,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1.03,
+          "isP99Reliable": true,
+          "stdDevMs": 0.4668,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "qdrantSearch": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.45,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.4975,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "mongoFetch": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.03,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.1706,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "generation": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.04,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 0,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.196,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        }
+      },
+      "memory": {
+        "heapUsedBeforeMb": 27.7,
+        "heapUsedAfterMb": 36.31,
+        "growthMb": 8.61
+      }
+    },
+    {
+      "concurrencyLevel": 2,
+      "executionMode": "OFFLINE_SIMULATED_PIPELINE",
+      "requestCount": 100,
+      "totalWallTimeMs": 35.29,
+      "throughput": {
+        "completedPerSec": 2833.63,
+        "successfulPerSec": 2833.63,
+        "failedPerSec": 0
+      },
+      "reliability": {
+        "totalRequests": 100,
+        "completedRequests": 100,
+        "successfulRequests": 100,
+        "failedRequests": 0,
+        "timedOutRequests": 0,
+        "rejectedRequests": 0,
+        "successRatePct": 100,
+        "failureRatePct": 0,
+        "retryCount": 0
+      },
+      "latencyStats": {
+        "sampleCount": 100,
+        "minMs": 0.519,
+        "maxMs": 4.0783,
+        "meanMs": 0.6892,
+        "medianMs": 0.5997,
+        "p50Ms": 0.5997,
+        "p95Ms": 0.7952,
+        "p99Ms": 4.0251,
+        "isP99Reliable": true,
+        "stdDevMs": 0.4864,
+        "coldStartMs": null,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "stageBreakdown": {
+        "embedding": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.06,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2375,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "qdrantSearch": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.36,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.48,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "mongoFetch": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.06,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2375,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "generation": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 3,
+          "meanMs": 0.1,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 3,
+          "isP99Reliable": true,
+          "stdDevMs": 0.4583,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        }
+      },
+      "memory": {
+        "heapUsedBeforeMb": 37.55,
+        "heapUsedAfterMb": 33.8,
+        "growthMb": -3.75
+      }
+    },
+    {
+      "concurrencyLevel": 5,
+      "executionMode": "OFFLINE_SIMULATED_PIPELINE",
+      "requestCount": 100,
+      "totalWallTimeMs": 36.74,
+      "throughput": {
+        "completedPerSec": 2722.11,
+        "successfulPerSec": 2722.11,
+        "failedPerSec": 0
+      },
+      "reliability": {
+        "totalRequests": 100,
+        "completedRequests": 100,
+        "successfulRequests": 100,
+        "failedRequests": 0,
+        "timedOutRequests": 0,
+        "rejectedRequests": 0,
+        "successRatePct": 100,
+        "failureRatePct": 0,
+        "retryCount": 0
+      },
+      "latencyStats": {
+        "sampleCount": 100,
+        "minMs": 1.215,
+        "maxMs": 4.4835,
+        "meanMs": 1.7735,
+        "medianMs": 1.7237,
+        "p50Ms": 1.7237,
+        "p95Ms": 2.176,
+        "p99Ms": 4.4586,
+        "isP99Reliable": true,
+        "stdDevMs": 0.6522,
+        "coldStartMs": null,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "stageBreakdown": {
+        "embedding": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.07,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2551,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "qdrantSearch": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 4,
+          "meanMs": 1.09,
+          "medianMs": 1,
+          "p50Ms": 1,
+          "p95Ms": 1.15,
+          "p99Ms": 4,
+          "isP99Reliable": true,
+          "stdDevMs": 0.7084,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "mongoFetch": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.06,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2375,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "generation": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.09,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2862,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        }
+      },
+      "memory": {
+        "heapUsedBeforeMb": 35.03,
+        "heapUsedAfterMb": 30.55,
+        "growthMb": -4.48
+      }
+    },
+    {
+      "concurrencyLevel": 10,
+      "executionMode": "OFFLINE_SIMULATED_PIPELINE",
+      "requestCount": 100,
+      "totalWallTimeMs": 38.43,
+      "throughput": {
+        "completedPerSec": 2602.31,
+        "successfulPerSec": 2602.31,
+        "failedPerSec": 0
+      },
+      "reliability": {
+        "totalRequests": 100,
+        "completedRequests": 100,
+        "successfulRequests": 100,
+        "failedRequests": 0,
+        "timedOutRequests": 0,
+        "rejectedRequests": 0,
+        "successRatePct": 100,
+        "failureRatePct": 0,
+        "retryCount": 0
+      },
+      "latencyStats": {
+        "sampleCount": 100,
+        "minMs": 2.6116,
+        "maxMs": 6.861,
+        "meanMs": 3.6851,
+        "medianMs": 3.0523,
+        "p50Ms": 3.0523,
+        "p95Ms": 6.6518,
+        "p99Ms": 6.7682,
+        "isP99Reliable": true,
+        "stdDevMs": 1.2443,
+        "coldStartMs": null,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "stageBreakdown": {
+        "embedding": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.09,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2862,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "qdrantSearch": {
+          "sampleCount": 100,
+          "minMs": 2,
+          "maxMs": 3,
+          "meanMs": 2.3,
+          "medianMs": 2,
+          "p50Ms": 2,
+          "p95Ms": 3,
+          "p99Ms": 3,
+          "isP99Reliable": true,
+          "stdDevMs": 0.4583,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "mongoFetch": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 1,
+          "meanMs": 0.11,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 1,
+          "isP99Reliable": true,
+          "stdDevMs": 0.3129,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "generation": {
+          "sampleCount": 100,
+          "minMs": 0,
+          "maxMs": 3,
+          "meanMs": 0.33,
+          "medianMs": 0,
+          "p50Ms": 0,
+          "p95Ms": 1,
+          "p99Ms": 3,
+          "isP99Reliable": true,
+          "stdDevMs": 0.679,
+          "coldStartMs": null,
+          "warmupCount": 0,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        }
+      },
+      "memory": {
+        "heapUsedBeforeMb": 31.73,
+        "heapUsedAfterMb": 27.49,
+        "growthMb": -4.24
+      }
+    }
+  ],
+  "liveServiceStatus": {
+    "modeB_liveMongoDB": {
+      "status": "NOT_RUN",
+      "reason": "MongoDB port 27017 is unreachable in offline sandboxed benchmark environment. Live database query latency is NOT inferred from in-memory stubs."
+    },
+    "modeC_liveQdrant": {
+      "status": "NOT_RUN",
+      "reason": "Qdrant port 6333 is unreachable in offline sandboxed benchmark environment. Live HNSW index traversal latency is NOT inferred from in-memory point matching."
+    },
+    "modeD_liveGemini": {
+      "status": "NOT_RUN",
+      "reason": "Google Gemini Cloud API access is disabled in the sandboxed evaluation environment. Live API generation latency is NOT inferred from mock generation."
+    },
+    "modeE_liveIntegratedRAG": {
+      "status": "NOT_RUN",
+      "reason": "Full live RAG pipeline requires concurrent availability of MongoDB, Qdrant cluster, and Gemini Cloud API. All live modes safely marked NOT_RUN."
+    }
+  },
+  "resourceUtilization": {
+    "initialHeapMb": 26.08,
+    "peakHeapMb": 36.31,
+    "finalHeapMb": 27.63,
+    "rssMemoryMb": 94.8,
+    "totalHeapGrowthMb": 1.55
+  },
+  "summary": {
+    "tiersEvaluated": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "totalRequestsExecuted": 400,
+    "allRequestsSuccessful": true,
+    "minThroughputReqPerSec": 1405.49,
+    "maxThroughputReqPerSec": 2833.63,
+    "scalingEfficiency": {
+      "c1Throughput": 1405.49,
+      "c10Throughput": 2602.31
+    }
+  }
+}

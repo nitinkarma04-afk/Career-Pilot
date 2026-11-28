@@ -1,0 +1,546 @@
+{
+  "benchmark": "Milestone 8.5.4 — Context Construction Benchmark",
+  "generatedAt": "2026-11-12T02:33:03.941Z",
+  "totalDurationMs": 27,
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-12T02:33:03.915Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 1313
+  },
+  "modeDescription": {
+    "A": "Offline — in-memory synthetic chunk fixtures. buildRAGContext() is synchronous and requires no external services."
+  },
+  "productionConstants": {
+    "DEFAULT_MAX_CONTEXT_CHARS": 12000,
+    "dedupeKeyPattern": "${documentId}:${chunkIndex}:${text.slice(0,100)}",
+    "sourceIdPattern": "SOURCE_${index}",
+    "blockFormat": "[SOURCE_X] (File: filename, Chunk #N, Page: N)\nContent:\n{text}"
+  },
+  "scenarios": [
+    {
+      "scenarioId": "CTX-01",
+      "label": "Short context — 3 chunks, ~1,050 chars total",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 3,
+      "outputSourceCount": 3,
+      "outputContextLength": 1265,
+      "outputTotalChars": 1251,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 10.5,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 1,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0065,
+        "maxMs": 0.1109,
+        "meanMs": 0.0118,
+        "medianMs": 0.0104,
+        "p50Ms": 0.0104,
+        "p95Ms": 0.0184,
+        "p99Ms": 0.0228,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0105,
+        "coldStartMs": 1,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "<2000",
+        "expectedSources": 3
+      },
+      "verification": {
+        "scenarioId": "CTX-01",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=1265, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=1251, expectedJoinedLength=1265, contextText.length=1265"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=3, sources.length=3"
+          },
+          {
+            "check": "SOURCE identifiers are sequential (SOURCE_1, SOURCE_2, ...)",
+            "pass": true,
+            "details": "First 3: SOURCE_1, SOURCE_2, SOURCE_3"
+          }
+        ]
+      }
+    },
+    {
+      "scenarioId": "CTX-02",
+      "label": "Medium context — 10 chunks, ~5,000 chars total",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 10,
+      "outputSourceCount": 10,
+      "outputContextLength": 5736,
+      "outputTotalChars": 5673,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 47.8,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0206,
+        "maxMs": 0.0455,
+        "meanMs": 0.028,
+        "medianMs": 0.0272,
+        "p50Ms": 0.0272,
+        "p95Ms": 0.0361,
+        "p99Ms": 0.0384,
+        "isP99Reliable": true,
+        "stdDevMs": 0.005,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "4000-7000",
+        "expectedSources": 10
+      },
+      "verification": {
+        "scenarioId": "CTX-02",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=5736, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=5673, expectedJoinedLength=5736, contextText.length=5736"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=10, sources.length=10"
+          },
+          {
+            "check": "SOURCE identifiers are sequential (SOURCE_1, SOURCE_2, ...)",
+            "pass": true,
+            "details": "First 3: SOURCE_1, SOURCE_2, SOURCE_3"
+          }
+        ]
+      }
+    },
+    {
+      "scenarioId": "CTX-03",
+      "label": "Near-budget context — 12 chunks, ~11,520 chars total",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 12,
+      "outputSourceCount": 11,
+      "outputContextLength": 11364,
+      "outputTotalChars": 11294,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 94.7,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0227,
+        "maxMs": 0.9094,
+        "meanMs": 0.0356,
+        "medianMs": 0.0232,
+        "p50Ms": 0.0232,
+        "p95Ms": 0.0427,
+        "p99Ms": 0.0669,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0881,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "10000-12000",
+        "expectedSources": 12
+      },
+      "verification": {
+        "scenarioId": "CTX-03",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=11364, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=11294, expectedJoinedLength=11364, contextText.length=11364"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=11, sources.length=11"
+          },
+          {
+            "check": "SOURCE identifiers are sequential (SOURCE_1, SOURCE_2, ...)",
+            "pass": true,
+            "details": "First 3: SOURCE_1, SOURCE_2, SOURCE_3"
+          }
+        ]
+      }
+    },
+    {
+      "scenarioId": "CTX-04",
+      "label": "Over-budget context — 20 chunks, truncated to ≤12,000 chars",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 20,
+      "outputSourceCount": 13,
+      "outputContextLength": 11367,
+      "outputTotalChars": 11283,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 94.7,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0259,
+        "maxMs": 0.142,
+        "meanMs": 0.0353,
+        "medianMs": 0.0283,
+        "p50Ms": 0.0283,
+        "p95Ms": 0.0558,
+        "p99Ms": 0.0925,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0153,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "<=12000",
+        "expectedSources": "<20",
+        "budgetEnforced": true
+      },
+      "verification": {
+        "scenarioId": "CTX-04",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=11367, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=11283, expectedJoinedLength=11367, contextText.length=11367"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=13, sources.length=13"
+          },
+          {
+            "check": "SOURCE identifiers are sequential (SOURCE_1, SOURCE_2, ...)",
+            "pass": true,
+            "details": "First 3: SOURCE_1, SOURCE_2, SOURCE_3"
+          },
+          {
+            "check": "Over-budget: fewer than 20 sources returned",
+            "pass": true,
+            "details": "sources.length=13 (expected <20 due to 12,000 char budget)"
+          }
+        ]
+      }
+    },
+    {
+      "scenarioId": "CTX-05",
+      "label": "Multi-document — 10 chunks from 5 documents",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 10,
+      "outputSourceCount": 10,
+      "outputContextLength": 5686,
+      "outputTotalChars": 5623,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 47.4,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0209,
+        "maxMs": 0.1007,
+        "meanMs": 0.0316,
+        "medianMs": 0.0288,
+        "p50Ms": 0.0288,
+        "p95Ms": 0.0534,
+        "p99Ms": 0.0601,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0117,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "4000-7000",
+        "expectedSources": 10,
+        "expectedDocuments": 5
+      },
+      "verification": {
+        "scenarioId": "CTX-05",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=5686, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=5623, expectedJoinedLength=5686, contextText.length=5686"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=10, sources.length=10"
+          },
+          {
+            "check": "SOURCE identifiers are sequential (SOURCE_1, SOURCE_2, ...)",
+            "pass": true,
+            "details": "First 3: SOURCE_1, SOURCE_2, SOURCE_3"
+          }
+        ]
+      }
+    },
+    {
+      "scenarioId": "CTX-06",
+      "label": "Duplicate deduplication — 10 chunks, 5 unique",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 10,
+      "outputSourceCount": 5,
+      "outputContextLength": 2863,
+      "outputTotalChars": 2835,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 23.9,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0159,
+        "maxMs": 0.0385,
+        "meanMs": 0.02,
+        "medianMs": 0.0171,
+        "p50Ms": 0.0171,
+        "p95Ms": 0.0292,
+        "p99Ms": 0.0349,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0046,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "<4000",
+        "expectedSources": 5,
+        "deduplicationExpected": true
+      },
+      "verification": {
+        "scenarioId": "CTX-06",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=2863, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=2835, expectedJoinedLength=2863, contextText.length=2863"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=5, sources.length=5"
+          },
+          {
+            "check": "SOURCE identifiers are sequential (SOURCE_1, SOURCE_2, ...)",
+            "pass": true,
+            "details": "First 3: SOURCE_1, SOURCE_2, SOURCE_3"
+          },
+          {
+            "check": "Deduplication: exactly 5 sources from 10 input chunks (5 unique)",
+            "pass": true,
+            "details": "sources.length=5 (expected 5 after deduplication)"
+          }
+        ]
+      }
+    },
+    {
+      "scenarioId": "CTX-07",
+      "label": "Empty evidence — 0 chunks",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 0,
+      "outputSourceCount": 0,
+      "outputContextLength": 0,
+      "outputTotalChars": 0,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 0,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0005,
+        "maxMs": 0.0091,
+        "meanMs": 0.0007,
+        "medianMs": 0.0006,
+        "p50Ms": 0.0006,
+        "p95Ms": 0.0009,
+        "p99Ms": 0.0013,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0008,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "0",
+        "expectedSources": 0,
+        "emptyExpected": true
+      },
+      "verification": {
+        "scenarioId": "CTX-07",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=0, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=0, expectedJoinedLength=0, contextText.length=0"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=0, sources.length=0"
+          },
+          {
+            "check": "Empty evidence: contextText is empty string",
+            "pass": true,
+            "details": "contextText=\"\""
+          },
+          {
+            "check": "Empty evidence: 0 sources",
+            "pass": true,
+            "details": "sources.length=0"
+          }
+        ]
+      }
+    },
+    {
+      "scenarioId": "CTX-08",
+      "label": "Long individual chunks — 3 chunks, ~4,000 chars each",
+      "mode": "A — Offline (in-memory fixture)",
+      "inputChunkCount": 3,
+      "outputSourceCount": 2,
+      "outputContextLength": 8141,
+      "outputTotalChars": 8134,
+      "budgetLimit": 12000,
+      "budgetUtilizationPct": 67.8,
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0058,
+        "maxMs": 0.6559,
+        "meanMs": 0.0151,
+        "medianMs": 0.0068,
+        "p50Ms": 0.0068,
+        "p95Ms": 0.0155,
+        "p99Ms": 0.0242,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0645,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "metadata": {
+        "expectedContextLength": "<=12000",
+        "expectedSources": "<=3",
+        "mayTruncate": true
+      },
+      "verification": {
+        "scenarioId": "CTX-08",
+        "allPassed": true,
+        "checks": [
+          {
+            "check": "Context length within budget",
+            "pass": true,
+            "details": "contextText.length=8141, budget=12000"
+          },
+          {
+            "check": "totalChars consistent with contextText",
+            "pass": true,
+            "details": "totalChars=8134, expectedJoinedLength=8141, contextText.length=8141"
+          },
+          {
+            "check": "sourceMap and sources array sizes match",
+            "pass": true,
+            "details": "sourceMap.size=2, sources.length=2"
+          },
+          {
+            "check": "SOURCE identifiers are sequential (SOURCE_1, SOURCE_2, ...)",
+            "pass": true,
+            "details": "First 3: SOURCE_1, SOURCE_2"
+          },
+          {
+            "check": "Long chunks: at least 1 source included (always include first chunk)",
+            "pass": true,
+            "details": "sources.length=2"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "totalScenarios": 8,
+    "allVerificationsPassed": true,
+    "failedScenarios": [],
+    "minMeanMs": 0.0007,
+    "maxMeanMs": 0.0356,
+    "budgetEnforcementVerified": true,
+    "deduplicationVerified": true,
+    "emptyInputVerified": true
+  }
+}

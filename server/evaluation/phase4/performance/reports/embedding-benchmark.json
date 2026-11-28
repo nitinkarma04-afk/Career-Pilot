@@ -1,0 +1,362 @@
+{
+  "benchmarkTitle": "CareerPilot AI Embedding Throughput Benchmark",
+  "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+  "generatedAt": "2026-11-09T02:45:53.881Z",
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-09T02:45:53.504Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 793
+  },
+  "productionConfiguration": {
+    "embeddingModel": "gemini-embedding-2",
+    "embeddingDimensions": 768,
+    "embeddingFormatVersion": "asymmetric-qa-v1",
+    "targetRolePrefix": "title: ... | text: ..."
+  },
+  "totalScenarios": 6,
+  "totalSuiteDurationMs": 369.3,
+  "scenarios": [
+    {
+      "scenarioId": "EMB-01",
+      "scenarioName": "Single Chunk Embedding",
+      "chunkCount": 1,
+      "totalInputCharacters": 1191,
+      "iterations": 100,
+      "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "isMockEmbedding": true,
+      "batchImplementationType": "Native in-memory mock mapper (Mock Mode) / Bounded concurrent pool (concurrency=5 in Live Mode)",
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0281,
+        "maxMs": 59.9485,
+        "meanMs": 0.7522,
+        "medianMs": 0.049,
+        "p50Ms": 0.049,
+        "p95Ms": 0.6919,
+        "p99Ms": 2.1273,
+        "isP99Reliable": true,
+        "stdDevMs": 5.9549,
+        "coldStartMs": 2.9258,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "meanPerVectorMs": 0.7522,
+      "throughputVectorsPerSec": 1322,
+      "throughputCharsPerSec": 1575047,
+      "qualityAudit": {
+        "totalVectorsGenerated": 100,
+        "validVectorsCount": 100,
+        "failedVectorsCount": 0,
+        "vectorIntegrityPassRate": 100,
+        "expectedDimensions": 768,
+        "embeddingModel": "gemini-embedding-2",
+        "embeddingFormatVersion": "asymmetric-qa-v1"
+      },
+      "totalExecutionDurationMs": 75.62,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 2.101,
+        "rssDeltaMb": 1.574
+      }
+    },
+    {
+      "scenarioId": "EMB-02",
+      "scenarioName": "Micro-Batch (5 Chunks)",
+      "chunkCount": 5,
+      "totalInputCharacters": 5955,
+      "iterations": 100,
+      "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "isMockEmbedding": true,
+      "batchImplementationType": "Native in-memory mock mapper (Mock Mode) / Bounded concurrent pool (concurrency=5 in Live Mode)",
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0989,
+        "maxMs": 0.4849,
+        "meanMs": 0.1838,
+        "medianMs": 0.1706,
+        "p50Ms": 0.1706,
+        "p95Ms": 0.2622,
+        "p99Ms": 0.301,
+        "isP99Reliable": true,
+        "stdDevMs": 0.056,
+        "coldStartMs": 0.547,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "meanPerVectorMs": 0.0368,
+      "throughputVectorsPerSec": 27077,
+      "throughputCharsPerSec": 32249155,
+      "qualityAudit": {
+        "totalVectorsGenerated": 500,
+        "validVectorsCount": 500,
+        "failedVectorsCount": 0,
+        "vectorIntegrityPassRate": 100,
+        "expectedDimensions": 768,
+        "embeddingModel": "gemini-embedding-2",
+        "embeddingFormatVersion": "asymmetric-qa-v1"
+      },
+      "totalExecutionDurationMs": 18.47,
+      "resourceUsage": {
+        "cpuPercent": 20.98,
+        "totalCpuMs": 31,
+        "heapUsedDeltaMb": 4.485,
+        "rssDeltaMb": 6.98
+      }
+    },
+    {
+      "scenarioId": "EMB-03",
+      "scenarioName": "Small Batch (10 Chunks)",
+      "chunkCount": 10,
+      "totalInputCharacters": 11910,
+      "iterations": 100,
+      "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "isMockEmbedding": true,
+      "batchImplementationType": "Native in-memory mock mapper (Mock Mode) / Bounded concurrent pool (concurrency=5 in Live Mode)",
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.1888,
+        "maxMs": 0.7788,
+        "meanMs": 0.2956,
+        "medianMs": 0.2551,
+        "p50Ms": 0.2551,
+        "p95Ms": 0.6063,
+        "p99Ms": 0.7199,
+        "isP99Reliable": true,
+        "stdDevMs": 0.1226,
+        "coldStartMs": 0.4013,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "meanPerVectorMs": 0.0296,
+      "throughputVectorsPerSec": 33701,
+      "throughputCharsPerSec": 40138175,
+      "qualityAudit": {
+        "totalVectorsGenerated": 1000,
+        "validVectorsCount": 1000,
+        "failedVectorsCount": 0,
+        "vectorIntegrityPassRate": 100,
+        "expectedDimensions": 768,
+        "embeddingModel": "gemini-embedding-2",
+        "embeddingFormatVersion": "asymmetric-qa-v1"
+      },
+      "totalExecutionDurationMs": 29.67,
+      "resourceUsage": {
+        "cpuPercent": 13.06,
+        "totalCpuMs": 31,
+        "heapUsedDeltaMb": -6.994,
+        "rssDeltaMb": 0.371
+      }
+    },
+    {
+      "scenarioId": "EMB-04",
+      "scenarioName": "Medium Batch (25 Chunks)",
+      "chunkCount": 25,
+      "totalInputCharacters": 29775,
+      "iterations": 50,
+      "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "isMockEmbedding": true,
+      "batchImplementationType": "Native in-memory mock mapper (Mock Mode) / Bounded concurrent pool (concurrency=5 in Live Mode)",
+      "stats": {
+        "sampleCount": 50,
+        "minMs": 0.4595,
+        "maxMs": 1.5913,
+        "meanMs": 0.7476,
+        "medianMs": 0.706,
+        "p50Ms": 0.706,
+        "p95Ms": 1.2551,
+        "p99Ms": 1.4743,
+        "isP99Reliable": false,
+        "stdDevMs": 0.2459,
+        "coldStartMs": 0.5923,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+      },
+      "meanPerVectorMs": 0.0299,
+      "throughputVectorsPerSec": 33371,
+      "throughputCharsPerSec": 39744620,
+      "qualityAudit": {
+        "totalVectorsGenerated": 1250,
+        "validVectorsCount": 1250,
+        "failedVectorsCount": 0,
+        "vectorIntegrityPassRate": 100,
+        "expectedDimensions": 768,
+        "embeddingModel": "gemini-embedding-2",
+        "embeddingFormatVersion": "asymmetric-qa-v1"
+      },
+      "totalExecutionDurationMs": 37.46,
+      "resourceUsage": {
+        "cpuPercent": 10.68,
+        "totalCpuMs": 32,
+        "heapUsedDeltaMb": -0.792,
+        "rssDeltaMb": 0.129
+      }
+    },
+    {
+      "scenarioId": "EMB-05",
+      "scenarioName": "Production Batch (50 Chunks)",
+      "chunkCount": 50,
+      "totalInputCharacters": 59550,
+      "iterations": 50,
+      "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "isMockEmbedding": true,
+      "batchImplementationType": "Native in-memory mock mapper (Mock Mode) / Bounded concurrent pool (concurrency=5 in Live Mode)",
+      "stats": {
+        "sampleCount": 50,
+        "minMs": 0.9471,
+        "maxMs": 2.9259,
+        "meanMs": 1.3279,
+        "medianMs": 1.2509,
+        "p50Ms": 1.2509,
+        "p95Ms": 1.9173,
+        "p99Ms": 2.7001,
+        "isP99Reliable": false,
+        "stdDevMs": 0.3684,
+        "coldStartMs": 1.1812,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+      },
+      "meanPerVectorMs": 0.0266,
+      "throughputVectorsPerSec": 37589,
+      "throughputCharsPerSec": 44768714,
+      "qualityAudit": {
+        "totalVectorsGenerated": 2500,
+        "validVectorsCount": 2500,
+        "failedVectorsCount": 0,
+        "vectorIntegrityPassRate": 100,
+        "expectedDimensions": 768,
+        "embeddingModel": "gemini-embedding-2",
+        "embeddingFormatVersion": "asymmetric-qa-v1"
+      },
+      "totalExecutionDurationMs": 66.51,
+      "resourceUsage": {
+        "cpuPercent": 17.48,
+        "totalCpuMs": 93,
+        "heapUsedDeltaMb": 0.246,
+        "rssDeltaMb": 0.125
+      }
+    },
+    {
+      "scenarioId": "EMB-06",
+      "scenarioName": "Stress Batch (100 Chunks)",
+      "chunkCount": 100,
+      "totalInputCharacters": 119100,
+      "iterations": 30,
+      "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "isMockEmbedding": true,
+      "batchImplementationType": "Native in-memory mock mapper (Mock Mode) / Bounded concurrent pool (concurrency=5 in Live Mode)",
+      "stats": {
+        "sampleCount": 30,
+        "minMs": 1.8113,
+        "maxMs": 4.8046,
+        "meanMs": 2.7391,
+        "medianMs": 2.5902,
+        "p50Ms": 2.5902,
+        "p95Ms": 4.2355,
+        "p99Ms": 4.6635,
+        "isP99Reliable": false,
+        "stdDevMs": 0.7635,
+        "coldStartMs": 1.6743,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=30 < 100)"
+      },
+      "meanPerVectorMs": 0.0274,
+      "throughputVectorsPerSec": 36465,
+      "throughputCharsPerSec": 43429430,
+      "qualityAudit": {
+        "totalVectorsGenerated": 3000,
+        "validVectorsCount": 3000,
+        "failedVectorsCount": 0,
+        "vectorIntegrityPassRate": 100,
+        "expectedDimensions": 768,
+        "embeddingModel": "gemini-embedding-2",
+        "embeddingFormatVersion": "asymmetric-qa-v1"
+      },
+      "totalExecutionDurationMs": 82.27,
+      "resourceUsage": {
+        "cpuPercent": 11.85,
+        "totalCpuMs": 78,
+        "heapUsedDeltaMb": -1.026,
+        "rssDeltaMb": 16.258
+      }
+    }
+  ],
+  "liveModeBenchmark": {
+    "benchmarkTitle": "CareerPilot AI Live Gemini Embedding Benchmark",
+    "executionMode": "LIVE_GEMINI",
+    "status": "NOT_RUN",
+    "generatedAt": "2026-11-09T02:45:54.012Z",
+    "environment": {
+      "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "timestamp": "2026-11-09T02:45:53.881Z",
+      "nodeVersion": "v22.19.0",
+      "v8Version": "12.4.254.21-node.29",
+      "platform": "win32",
+      "osType": "Windows_NT",
+      "osRelease": "10.0.26300",
+      "architecture": "x64",
+      "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+      "cpuCores": 8,
+      "cpuSpeedMhz": 1896,
+      "totalSystemMemoryMb": 8068,
+      "freeSystemMemoryMb": 801
+    },
+    "notRunReason": "Gemini API connectivity probe failed: GeminiNetworkError — Network connectivity failure connecting to Gemini API.",
+    "errorCategory": "NETWORK_ERROR",
+    "safeguardNotice": "Live Gemini embedding was marked NOT_RUN because the external API is unreachable or disabled. Mock execution was NOT substituted as live performance.",
+    "scenarios": [
+      {
+        "scenarioId": "EMB-01",
+        "scenarioName": "Single Chunk Embedding",
+        "chunkCount": 1,
+        "status": "NOT_RUN",
+        "reason": "Gemini API connectivity probe failed: GeminiNetworkError — Network connectivity failure connecting to Gemini API."
+      },
+      {
+        "scenarioId": "EMB-02",
+        "scenarioName": "Micro-Batch (5 Chunks)",
+        "chunkCount": 5,
+        "status": "NOT_RUN",
+        "reason": "Gemini API connectivity probe failed: GeminiNetworkError — Network connectivity failure connecting to Gemini API."
+      },
+      {
+        "scenarioId": "EMB-03",
+        "scenarioName": "Small Batch (10 Chunks)",
+        "chunkCount": 10,
+        "status": "NOT_RUN",
+        "reason": "Gemini API connectivity probe failed: GeminiNetworkError — Network connectivity failure connecting to Gemini API."
+      },
+      {
+        "scenarioId": "EMB-04",
+        "scenarioName": "Medium Batch (25 Chunks)",
+        "chunkCount": 25,
+        "status": "NOT_RUN",
+        "reason": "Gemini API connectivity probe failed: GeminiNetworkError — Network connectivity failure connecting to Gemini API."
+      },
+      {
+        "scenarioId": "EMB-05",
+        "scenarioName": "Production Batch (50 Chunks)",
+        "chunkCount": 50,
+        "status": "NOT_RUN",
+        "reason": "Gemini API connectivity probe failed: GeminiNetworkError — Network connectivity failure connecting to Gemini API."
+      },
+      {
+        "scenarioId": "EMB-06",
+        "scenarioName": "Stress Batch (100 Chunks)",
+        "chunkCount": 100,
+        "status": "NOT_RUN",
+        "reason": "Gemini API connectivity probe failed: GeminiNetworkError — Network connectivity failure connecting to Gemini API."
+      }
+    ]
+  }
+}

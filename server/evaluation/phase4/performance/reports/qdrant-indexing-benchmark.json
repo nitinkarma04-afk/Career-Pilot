@@ -1,0 +1,280 @@
+{
+  "benchmarkTitle": "CareerPilot AI Qdrant Point Preparation Benchmark",
+  "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+  "generatedAt": "2026-11-09T02:45:55.238Z",
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-09T02:45:55.109Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 803
+  },
+  "pointIdSpecification": "RFC-4122 v4 UUID deterministically hashed from MongoDB ObjectId via MD5",
+  "totalScenarios": 6,
+  "totalSuiteDurationMs": 128.79,
+  "scenarios": [
+    {
+      "scenarioId": "QDR-PREP-01",
+      "scenarioName": "1-Point Payload Serialization",
+      "pointCount": 1,
+      "iterations": 100,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.008,
+        "maxMs": 0.2598,
+        "meanMs": 0.0152,
+        "medianMs": 0.0091,
+        "p50Ms": 0.0091,
+        "p95Ms": 0.0264,
+        "p99Ms": 0.145,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0293,
+        "coldStartMs": 4.1996,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "meanPerPointMs": 0.0152,
+      "throughputPointsPerSec": 63710,
+      "totalPointsSerialized": 100,
+      "totalExecutionDurationMs": 1.57,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 0.17,
+        "rssDeltaMb": 0.031
+      }
+    },
+    {
+      "scenarioId": "QDR-PREP-02",
+      "scenarioName": "5-Point Batch Serialization",
+      "pointCount": 5,
+      "iterations": 100,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.034,
+        "maxMs": 0.1057,
+        "meanMs": 0.0384,
+        "medianMs": 0.0354,
+        "p50Ms": 0.0354,
+        "p95Ms": 0.0518,
+        "p99Ms": 0.0626,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0087,
+        "coldStartMs": 0.0653,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "meanPerPointMs": 0.0077,
+      "throughputPointsPerSec": 128584,
+      "totalPointsSerialized": 500,
+      "totalExecutionDurationMs": 3.89,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 0.558,
+        "rssDeltaMb": 0.109
+      }
+    },
+    {
+      "scenarioId": "QDR-PREP-03",
+      "scenarioName": "10-Point Batch Serialization",
+      "pointCount": 10,
+      "iterations": 100,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0628,
+        "maxMs": 0.1594,
+        "meanMs": 0.0759,
+        "medianMs": 0.0701,
+        "p50Ms": 0.0701,
+        "p95Ms": 0.1085,
+        "p99Ms": 0.1557,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0178,
+        "coldStartMs": 0.0823,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "meanPerPointMs": 0.0076,
+      "throughputPointsPerSec": 131079,
+      "totalPointsSerialized": 1000,
+      "totalExecutionDurationMs": 7.63,
+      "resourceUsage": {
+        "cpuPercent": 26.22,
+        "totalCpuMs": 16,
+        "heapUsedDeltaMb": 1.081,
+        "rssDeltaMb": 0.535
+      }
+    },
+    {
+      "scenarioId": "QDR-PREP-04",
+      "scenarioName": "25-Point Batch Serialization",
+      "pointCount": 25,
+      "iterations": 50,
+      "stats": {
+        "sampleCount": 50,
+        "minMs": 0.1388,
+        "maxMs": 0.9137,
+        "meanMs": 0.182,
+        "medianMs": 0.1542,
+        "p50Ms": 0.1542,
+        "p95Ms": 0.2916,
+        "p99Ms": 0.6276,
+        "isP99Reliable": false,
+        "stdDevMs": 0.1119,
+        "coldStartMs": 0.1923,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+      },
+      "meanPerPointMs": 0.0073,
+      "throughputPointsPerSec": 137013,
+      "totalPointsSerialized": 1250,
+      "totalExecutionDurationMs": 9.12,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 1.343,
+        "rssDeltaMb": 0.465
+      }
+    },
+    {
+      "scenarioId": "QDR-PREP-05",
+      "scenarioName": "50-Point Batch Serialization",
+      "pointCount": 50,
+      "iterations": 50,
+      "stats": {
+        "sampleCount": 50,
+        "minMs": 0.1571,
+        "maxMs": 0.8757,
+        "meanMs": 0.3123,
+        "medianMs": 0.2591,
+        "p50Ms": 0.2591,
+        "p95Ms": 0.686,
+        "p99Ms": 0.8457,
+        "isP99Reliable": false,
+        "stdDevMs": 0.1736,
+        "coldStartMs": 1.5368,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+      },
+      "meanPerPointMs": 0.0062,
+      "throughputPointsPerSec": 159752,
+      "totalPointsSerialized": 2500,
+      "totalExecutionDurationMs": 15.65,
+      "resourceUsage": {
+        "cpuPercent": 12.78,
+        "totalCpuMs": 16,
+        "heapUsedDeltaMb": 2.475,
+        "rssDeltaMb": -0.242
+      }
+    },
+    {
+      "scenarioId": "QDR-PREP-06",
+      "scenarioName": "100-Point Batch Serialization",
+      "pointCount": 100,
+      "iterations": 30,
+      "stats": {
+        "sampleCount": 30,
+        "minMs": 0.3732,
+        "maxMs": 2.728,
+        "meanMs": 0.6979,
+        "medianMs": 0.5883,
+        "p50Ms": 0.5883,
+        "p95Ms": 1.3995,
+        "p99Ms": 2.4209,
+        "isP99Reliable": false,
+        "stdDevMs": 0.4454,
+        "coldStartMs": 0.4252,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=30 < 100)"
+      },
+      "meanPerPointMs": 0.007,
+      "throughputPointsPerSec": 142982,
+      "totalPointsSerialized": 3000,
+      "totalExecutionDurationMs": 20.98,
+      "resourceUsage": {
+        "cpuPercent": 8.94,
+        "totalCpuMs": 15,
+        "heapUsedDeltaMb": 2.82,
+        "rssDeltaMb": 1.48
+      }
+    }
+  ],
+  "liveQdrantBenchmark": {
+    "benchmarkTitle": "CareerPilot AI Live Qdrant Vector Indexing Benchmark",
+    "executionMode": "LIVE_QDRANT",
+    "status": "NOT_RUN",
+    "generatedAt": "2026-11-09T02:45:55.262Z",
+    "environment": {
+      "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+      "timestamp": "2026-11-09T02:45:55.238Z",
+      "nodeVersion": "v22.19.0",
+      "v8Version": "12.4.254.21-node.29",
+      "platform": "win32",
+      "osType": "Windows_NT",
+      "osRelease": "10.0.26300",
+      "architecture": "x64",
+      "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+      "cpuCores": 8,
+      "cpuSpeedMhz": 1896,
+      "totalSystemMemoryMb": 8068,
+      "freeSystemMemoryMb": 795
+    },
+    "qdrantUrl": "http://localhost:6333",
+    "notRunReason": "Qdrant vector database is unreachable at http://localhost:6333: fetch failed",
+    "safeguardNotice": "Live Qdrant indexing was marked NOT_RUN because the service is offline. Mock client latency was NOT substituted as live performance.",
+    "isolationNotice": "If live Qdrant were reachable, a temporary isolated collection (careerpilot_benchmark_isolated_${timestamp}) would be created and deleted after testing. Production collection (careerpilot_knowledge_base) would never be modified.",
+    "scenarios": [
+      {
+        "scenarioId": "QDR-PREP-01",
+        "scenarioName": "1-Point Payload Serialization",
+        "pointCount": 1,
+        "status": "NOT_RUN",
+        "reason": "Qdrant offline at http://localhost:6333"
+      },
+      {
+        "scenarioId": "QDR-PREP-02",
+        "scenarioName": "5-Point Batch Serialization",
+        "pointCount": 5,
+        "status": "NOT_RUN",
+        "reason": "Qdrant offline at http://localhost:6333"
+      },
+      {
+        "scenarioId": "QDR-PREP-03",
+        "scenarioName": "10-Point Batch Serialization",
+        "pointCount": 10,
+        "status": "NOT_RUN",
+        "reason": "Qdrant offline at http://localhost:6333"
+      },
+      {
+        "scenarioId": "QDR-PREP-04",
+        "scenarioName": "25-Point Batch Serialization",
+        "pointCount": 25,
+        "status": "NOT_RUN",
+        "reason": "Qdrant offline at http://localhost:6333"
+      },
+      {
+        "scenarioId": "QDR-PREP-05",
+        "scenarioName": "50-Point Batch Serialization",
+        "pointCount": 50,
+        "status": "NOT_RUN",
+        "reason": "Qdrant offline at http://localhost:6333"
+      },
+      {
+        "scenarioId": "QDR-PREP-06",
+        "scenarioName": "100-Point Batch Serialization",
+        "pointCount": 100,
+        "status": "NOT_RUN",
+        "reason": "Qdrant offline at http://localhost:6333"
+      }
+    ]
+  }
+}

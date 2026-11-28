@@ -1,0 +1,38 @@
+Computer Networking Architecture, Transport Layer Mechanics, and Application Protocols
+
+Transport Layer Mechanics: TCP Connection Lifecycle and Reliability:
+Transmission Control Protocol (TCP) provides connection-oriented, reliable, ordered, and error-checked byte-stream delivery between applications over an untrusted IP network (RFC 793).
+A TCP connection is established using a deterministic Three-Way Handshake:
+1. SYN: The client generates an initial sequence number (ISN_c) and transmits a TCP packet with the SYN flag set and an empty payload.
+2. SYN-ACK: The server allocates connection transmission control blocks (TCB), generates its own initial sequence number (ISN_s), sets the ACK flag with acknowledgement number (ISN_c + 1), sets the SYN flag, and transmits the SYN-ACK packet.
+3. ACK: The client responds with an ACK packet containing acknowledgement number (ISN_s + 1). Once received by the server, the connection transitions to the ESTABLISHED state.
+Connection termination uses a Four-Way Handshake with FIN and ACK flags. The active closer sends a FIN packet and enters FIN-WAIT-1. Upon receiving the peer's ACK, it enters FIN-WAIT-2. Once the peer sends its own FIN and the active closer acknowledges with ACK, the active closer enters the TIME-WAIT state for a duration equal to twice the Maximum Segment Lifetime (2 * MSL, typically 60 to 120 seconds). The TIME-WAIT state ensures any delayed duplicate packets in the network expire before the socket pair (source IP, source port, dest IP, dest port) can be recycled, and guarantees the final ACK reaches the peer.
+
+TCP Congestion Control Algorithms and Flow Control:
+TCP implements two distinct rate-limiting mechanisms: Flow Control and Congestion Control. Flow control protects the receiving host from buffer overflow via the Sliding Window protocol: the receiver advertises a Receive Window (`rwnd`) in packet headers reflecting available socket buffer space. The sender cannot transmit beyond `min(cwnd, rwnd)`.
+Congestion control protects the intermediate network routers and switches from packet loss and bufferbloat. Classic algorithms (TCP Reno and Tahoe) regulate the congestion window (`cwnd`) across distinct phases:
+1. Slow Start: `cwnd` starts at an initial window (typically 10 MSS) and doubles with every round-trip time (RTT) for every received ACK, growing exponentially until reaching the slow start threshold (`ssthresh`).
+2. Congestion Avoidance: Once `cwnd >= ssthresh`, `cwnd` increases linearly by 1 MSS per RTT (Additive Increase) to gently probe for available link bandwidth.
+3. Fast Retransmit: If the sender receives three duplicate ACKs for the same sequence number, it infers packet loss without waiting for a retransmission timer (RTO) expiration, immediately retransmits the missing segment.
+4. Fast Recovery: Under Reno, receiving three duplicate ACKs sets `ssthresh = cwnd / 2`, reduces `cwnd = ssthresh + 3 MSS`, and resumes linear growth once the missing packet is acknowledged (Multiplicative Decrease).
+Modern congestion controllers like Google's BBR (Bottleneck Bandwidth and Round-trip propagation time) discard loss-based triggers, instead continuously measuring actual bottleneck bandwidth and minimum RTT to prevent bufferbloat.
+
+Domain Name System (DNS) Architecture and Hierarchical Resolution:
+DNS operates as a distributed hierarchical database mapping human-readable domain names (e.g., `api.careerpilot.ai`) to IP addresses (A/AAAA records). Resolution occurs via two query models:
+- Recursive Query: The client requests its local recursive resolver (such as ISP resolvers or 8.8.8.8) to resolve the full domain, and the resolver takes responsibility for returning the final IP address.
+- Iterative Query: The resolver queries authoritative name servers step by step. If a server does not hold the record, it refers the resolver to the next authoritative server down the tree:
+  1. Root Name Servers (13 logical root server identities, labeled a.root-servers.net to m.root-servers.net).
+  2. Top-Level Domain (TLD) Name Servers (managing gTLDs like `.com`, `.org`, and ccTLDs like `.in`).
+  3. Authoritative Name Servers: Holds the definitive zone records (A, AAAA, CNAME, MX, TXT) configured with a Time-To-Live (TTL) cache expiration duration.
+
+Evolution of Application Layer Protocols: HTTP/1.1 vs HTTP/2 vs HTTP/3:
+The World Wide Web has evolved across three major protocol revisions:
+1. HTTP/1.1 (RFC 2616): Operates over standard TCP. Introduces persistent connections (`Connection: keep-alive`) and chunked transfer encoding. However, it suffers from Head-of-Line (HoL) Blocking at the application layer: multiple requests over a single TCP connection must be processed and responded to strictly in sequential FIFO order. If a heavy request stalls on the server, all subsequent pipelined requests are blocked.
+2. HTTP/2 (RFC 7540): Replaces ASCII text with a binary framing layer. Introduces true Request Multiplexing: multiple logical streams are interleaved over a single shared TCP connection simultaneously without waiting for prior responses. HTTP/2 also introduces HPACK header compression and server push. However, because HTTP/2 relies on a single underlying TCP connection, a single packet loss in the IP network causes TCP-level Head-of-Line blocking, stalling all multiplexed HTTP streams while the missing TCP segment is retransmitted.
+3. HTTP/3 (RFC 9114): Redesigns the transport substrate entirely by replacing TCP with QUIC (Quick UDP Internet Connections) over UDP. QUIC moves stream multiplexing, cryptographic encryption (TLS 1.3 built directly into transport handshake), and reliability into user space. In HTTP/3, packet loss on one stream affects only that specific stream; other multiplexed streams continue uninterrupted with zero HoL blocking. QUIC also supports Connection ID migration, allowing mobile clients to switch between Wi-Fi and 5G cellular networks without dropping active transport connections.
+
+Routing Protocols: Border Gateway Protocol (BGP) vs Open Shortest Path First (OSPF):
+Network routing is divided into interior and exterior gateway protocols:
+- OSPF (Open Shortest Path First): An Interior Gateway Protocol (IGP) operating within an autonomous system (AS). It uses Link-State routing: routers flood Link-State Advertisements (LSAs) throughout the network and compute the optimal shortest path tree using Dijkstra's algorithm based on link bandwidth cost metrics.
+- BGP (Border Gateway Protocol): The exterior routing protocol connecting independent Autonomous Systems (AS) across the global Internet. BGP is a Path-Vector protocol that exchanges network prefix reachability with AS-Path attributes. Routing decisions in BGP prioritize business relationships and policy configurations (Local Preference, AS Path length, Multi-Exit Discriminator) rather than raw geographic or bandwidth shortest paths.
+

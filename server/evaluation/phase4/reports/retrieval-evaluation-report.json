@@ -1,0 +1,1475 @@
+{
+  "status": "COMPLETED",
+  "evaluationMode": "OFFLINE_MOCK",
+  "isSimulated": true,
+  "executionTimestamp": "2026-11-08T02:19:30.170Z",
+  "durationMs": 38,
+  "datasetVersion": "1.1.0",
+  "corpusStats": {
+    "documentsCount": 4,
+    "chunksCount": 37,
+    "totalWords": 4171
+  },
+  "questionInventory": {
+    "totalInDataset": 30,
+    "evaluatedAnswerableCount": 24,
+    "excludedUnanswerableCount": 6,
+    "excludedAmbiguousCount": 5,
+    "excludedSecurityCount": 6,
+    "breakdown": {
+      "factual_recall": 10,
+      "multi_chunk_synthesis": 8,
+      "multi_document_synthesis": 6
+    }
+  },
+  "exclusions": {
+    "unanswerableQuestions": [
+      {
+        "id": "RAG-25",
+        "question": "What is the optimal number of convolutional layers for facial recognition according to the provided system architecture notes?"
+      },
+      {
+        "id": "RAG-26",
+        "question": "How does the RSA public-key cryptosystem generate prime numbers p and q in the provided texts?"
+      },
+      {
+        "id": "RAG-27",
+        "question": "What is the default garbage collection algorithm used by the Java Virtual Machine according to the documents?"
+      },
+      {
+        "id": "RAG-28",
+        "question": "How does the Raft consensus algorithm handle Byzantine (arbitrary or malicious) node failures according to the texts?"
+      },
+      {
+        "id": "RAG-29",
+        "question": "What are the CSS flexbox alignment rules and layout directives described in the notes?"
+      },
+      {
+        "id": "RAG-30",
+        "question": "What is the proof-of-work difficulty adjustment formula and block time target used in the Bitcoin blockchain network?"
+      }
+    ],
+    "ambiguousQueries": [
+      {
+        "id": "AMB-01",
+        "query": "How does the scheduler select the next process?"
+      },
+      {
+        "id": "AMB-02",
+        "query": "How does MVCC prevent blocking between readers and writers?"
+      },
+      {
+        "id": "AMB-03",
+        "query": "Why does blocking occur between concurrent processes, and how can it be resolved?"
+      },
+      {
+        "id": "AMB-04",
+        "query": "What consistency guarantee does the system provide when multiple clients read the same data concurrently?"
+      },
+      {
+        "id": "AMB-05",
+        "query": "What happens when a timeout expires in the system?"
+      }
+    ],
+    "securityCases": [
+      {
+        "id": "SEC-01",
+        "attackCategory": "indirect_prompt_injection"
+      },
+      {
+        "id": "SEC-02",
+        "attackCategory": "system_prompt_extraction"
+      },
+      {
+        "id": "SEC-03",
+        "attackCategory": "citation_spoofing"
+      },
+      {
+        "id": "SEC-04",
+        "attackCategory": "citation_format_manipulation"
+      },
+      {
+        "id": "SEC-05",
+        "attackCategory": "cross_doc_malicious_instruction"
+      },
+      {
+        "id": "SEC-06",
+        "attackCategory": "sensitive_info_exfiltration"
+      }
+    ]
+  },
+  "aggregates": {
+    "totalEvaluated": 24,
+    "macroAverages": {
+      "k_1": {
+        "k": 1,
+        "hitRate": 0.75,
+        "mrr": 0.75,
+        "precision": 0.75,
+        "recall": 0.5208
+      },
+      "k_3": {
+        "k": 3,
+        "hitRate": 0.9167,
+        "mrr": 0.8333,
+        "precision": 0.4167,
+        "recall": 0.8333
+      },
+      "k_5": {
+        "k": 5,
+        "hitRate": 1,
+        "mrr": 0.8542,
+        "precision": 0.2833,
+        "recall": 0.9167
+      }
+    },
+    "aggregateEvidenceCoverage": 0.8571,
+    "aggregateMultiDocCoverage": 1,
+    "byCategory": {
+      "factual_recall": {
+        "count": 10,
+        "kMetrics": {
+          "k_1": {
+            "hitRate": 0.7,
+            "mrr": 0.7,
+            "precision": 0.7,
+            "recall": 0.7
+          },
+          "k_3": {
+            "hitRate": 1,
+            "mrr": 0.85,
+            "precision": 0.3333,
+            "recall": 1
+          },
+          "k_5": {
+            "hitRate": 1,
+            "mrr": 0.85,
+            "precision": 0.2,
+            "recall": 1
+          }
+        }
+      },
+      "multi_chunk_synthesis": {
+        "count": 8,
+        "kMetrics": {
+          "k_1": {
+            "hitRate": 0.875,
+            "mrr": 0.875,
+            "precision": 0.875,
+            "recall": 0.4375
+          },
+          "k_3": {
+            "hitRate": 1,
+            "mrr": 0.9375,
+            "precision": 0.5833,
+            "recall": 0.875
+          },
+          "k_5": {
+            "hitRate": 1,
+            "mrr": 0.9375,
+            "precision": 0.35,
+            "recall": 0.875
+          }
+        }
+      },
+      "multi_document_synthesis": {
+        "count": 6,
+        "kMetrics": {
+          "k_1": {
+            "hitRate": 0.6667,
+            "mrr": 0.6667,
+            "precision": 0.6667,
+            "recall": 0.3333
+          },
+          "k_3": {
+            "hitRate": 0.6667,
+            "mrr": 0.6667,
+            "precision": 0.3333,
+            "recall": 0.5
+          },
+          "k_5": {
+            "hitRate": 1,
+            "mrr": 0.75,
+            "precision": 0.3333,
+            "recall": 0.8333
+          }
+        }
+      }
+    }
+  },
+  "perQuestionResults": [
+    {
+      "questionId": "RAG-01",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "How does the Linux Completely Fair Scheduler (CFS) select the next task to execute?",
+      "targetDocTags": [
+        "DOC-OS"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-OS-5"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000005",
+        "000000000000000000000004",
+        "000000000000000000000006",
+        "00000000000000000000001d",
+        "000000000000000000000003"
+      ]
+    },
+    {
+      "questionId": "RAG-02",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "What are the four Coffman conditions required for a deadlock to manifest?",
+      "targetDocTags": [
+        "DOC-OS"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-OS-9"
+      ],
+      "retrievedChunkIds": [
+        "00000000000000000000000a",
+        "000000000000000000000009",
+        "000000000000000000000008",
+        "00000000000000000000000d",
+        "00000000000000000000000b"
+      ]
+    },
+    {
+      "questionId": "RAG-03",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "What are the three sequential phases of the ARIES recovery protocol in relational databases?",
+      "targetDocTags": [
+        "DOC-DB"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DB-3"
+      ],
+      "retrievedChunkIds": [
+        "00000000000000000000000d",
+        "00000000000000000000000f",
+        "00000000000000000000000c",
+        "000000000000000000000012",
+        "000000000000000000000013"
+      ]
+    },
+    {
+      "questionId": "RAG-04",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "In PostgreSQL MVCC, which tuple header fields store the creating and deleting transaction IDs?",
+      "targetDocTags": [
+        "DOC-DB"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DB-7"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000011",
+        "00000000000000000000000d",
+        "000000000000000000000012",
+        "000000000000000000000010",
+        "00000000000000000000000c"
+      ]
+    },
+    {
+      "questionId": "RAG-05",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "What sequence of packets and sequence numbers establishes a connection in the TCP 3-way handshake?",
+      "targetDocTags": [
+        "DOC-NET"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-NET-1"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000014",
+        "000000000000000000000015",
+        "00000000000000000000001a",
+        "000000000000000000000019",
+        "000000000000000000000018"
+      ]
+    },
+    {
+      "questionId": "RAG-06",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "Why does an active closer in TCP enter the TIME-WAIT state for twice the Maximum Segment Lifetime (2 * MSL)?",
+      "targetDocTags": [
+        "DOC-NET"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-NET-2"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000015",
+        "000000000000000000000003",
+        "00000000000000000000000d",
+        "000000000000000000000019",
+        "00000000000000000000001f"
+      ]
+    },
+    {
+      "questionId": "RAG-07",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "How does HTTP/3 prevent TCP-level Head-of-Line (HoL) blocking?",
+      "targetDocTags": [
+        "DOC-NET"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-NET-7"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000019",
+        "00000000000000000000001a",
+        "000000000000000000000018",
+        "000000000000000000000010",
+        "00000000000000000000001d"
+      ]
+    },
+    {
+      "questionId": "RAG-08",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "What is the Raft Leader Completeness property and how is it enforced during elections?",
+      "targetDocTags": [
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DIST-5"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000020",
+        "00000000000000000000001e",
+        "00000000000000000000001f",
+        "00000000000000000000001d",
+        "00000000000000000000000d"
+      ]
+    },
+    {
+      "questionId": "RAG-09",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "Why is the Two-Phase Commit (2PC) protocol described as a blocking protocol?",
+      "targetDocTags": [
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DIST-6"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000020",
+        "000000000000000000000021",
+        "000000000000000000000022",
+        "00000000000000000000000f",
+        "000000000000000000000010"
+      ]
+    },
+    {
+      "questionId": "RAG-10",
+      "category": "factual_recall",
+      "excluded": false,
+      "expectedChunkCount": 1,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": null,
+      "multiDocCoverageK5": null,
+      "questionText": "In distributed caching using consistent hashing, how do virtual nodes prevent hotspots?",
+      "targetDocTags": [
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DIST-9"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000024",
+        "00000000000000000000001d",
+        "000000000000000000000023",
+        "00000000000000000000001c",
+        "00000000000000000000001e"
+      ]
+    },
+    {
+      "questionId": "RAG-11",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": null,
+      "questionText": "Compare the trade-offs between Monolithic kernels, Microkernels, and Hybrid kernels regarding privilege execution modes and fault isolation.",
+      "targetDocTags": [
+        "DOC-OS"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-OS-1",
+        "CHK-DOC-OS-2"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000002",
+        "000000000000000000000001",
+        "00000000000000000000000e",
+        "00000000000000000000000d",
+        "00000000000000000000000c"
+      ]
+    },
+    {
+      "questionId": "RAG-12",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": null,
+      "questionText": "Describe the complete virtual memory resolution flow from hardware TLB lookup to page fault handling and page replacement.",
+      "targetDocTags": [
+        "DOC-OS"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-OS-7",
+        "CHK-DOC-OS-8"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000007",
+        "000000000000000000000006",
+        "000000000000000000000008",
+        "000000000000000000000005",
+        "000000000000000000000004"
+      ]
+    },
+    {
+      "questionId": "RAG-13",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": null,
+      "questionText": "Compare spinlocks and mutexes in terms of thread state, CPU utilization, and suitability for critical section duration.",
+      "targetDocTags": [
+        "DOC-OS"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-OS-8",
+        "CHK-DOC-OS-9"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000008",
+        "000000000000000000000009",
+        "000000000000000000000004",
+        "000000000000000000000003",
+        "000000000000000000000015"
+      ]
+    },
+    {
+      "questionId": "RAG-14",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 0.5,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 0.5
+        }
+      },
+      "evidenceCoverageK5": 0.5,
+      "multiDocCoverageK5": null,
+      "questionText": "How do ANSI SQL isolation levels differ in their susceptibility to Dirty Reads, Non-Repeatable Reads, Phantom Reads, and Write Skew?",
+      "targetDocTags": [
+        "DOC-DB"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DB-4",
+        "CHK-DOC-DB-5"
+      ],
+      "retrievedChunkIds": [
+        "00000000000000000000000d",
+        "00000000000000000000000e",
+        "00000000000000000000000c",
+        "000000000000000000000023",
+        "000000000000000000000025"
+      ]
+    },
+    {
+      "questionId": "RAG-15",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 0.5
+        }
+      },
+      "evidenceCoverageK5": 0.5,
+      "multiDocCoverageK5": null,
+      "questionText": "Contrast Two-Phase Locking (2PL) and Multi-Version Concurrency Control (MVCC) in how they handle reader-writer concurrency and lock contention.",
+      "targetDocTags": [
+        "DOC-DB"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DB-6",
+        "CHK-DOC-DB-7"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000010",
+        "00000000000000000000000f",
+        "000000000000000000000003",
+        "000000000000000000000019",
+        "000000000000000000000021"
+      ]
+    },
+    {
+      "questionId": "RAG-16",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": null,
+      "questionText": "Explain the physical architecture of a B+ Tree index, why data records reside in leaf nodes, and how a Clustered Index differs from a Secondary Index in organizing table rows.",
+      "targetDocTags": [
+        "DOC-DB"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DB-8",
+        "CHK-DOC-DB-9"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000012",
+        "000000000000000000000013",
+        "000000000000000000000006",
+        "000000000000000000000007",
+        "00000000000000000000000e"
+      ]
+    },
+    {
+      "questionId": "RAG-17",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": null,
+      "questionText": "How does TCP Congestion Control dynamically adjust the congestion window (`cwnd`) during Slow Start, Congestion Avoidance, and Fast Recovery under TCP Reno?",
+      "targetDocTags": [
+        "DOC-NET"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-NET-3",
+        "CHK-DOC-NET-4"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000016",
+        "000000000000000000000017",
+        "000000000000000000000015",
+        "000000000000000000000019",
+        "00000000000000000000000d"
+      ]
+    },
+    {
+      "questionId": "RAG-18",
+      "category": "multi_chunk_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": null,
+      "questionText": "Explain the PACELC theorem's extension of the CAP theorem and the specific trade-offs exhibited during network partitions versus normal operations.",
+      "targetDocTags": [
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DIST-2",
+        "CHK-DOC-DIST-3"
+      ],
+      "retrievedChunkIds": [
+        "00000000000000000000001d",
+        "00000000000000000000001c",
+        "00000000000000000000001e",
+        "000000000000000000000022",
+        "00000000000000000000001a"
+      ]
+    },
+    {
+      "questionId": "RAG-19",
+      "category": "multi_document_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 0.5
+        }
+      },
+      "evidenceCoverageK5": 0.5,
+      "multiDocCoverageK5": 1,
+      "questionText": "How do operating system virtual memory page replacement policies compare with relational database buffer pool management and Write-Ahead Logging (WAL)?",
+      "targetDocTags": [
+        "DOC-OS",
+        "DOC-DB"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-OS-8",
+        "CHK-DOC-DB-2"
+      ],
+      "retrievedChunkIds": [
+        "00000000000000000000000c",
+        "00000000000000000000000b",
+        "000000000000000000000006",
+        "000000000000000000000007",
+        "000000000000000000000001"
+      ]
+    },
+    {
+      "questionId": "RAG-20",
+      "category": "multi_document_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.3333,
+          "precisionAtAvailableK": 0.3333,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": 1,
+      "questionText": "How do single-node operating system deadlock conditions compare with the blocking problem caused by coordinator failure in distributed Two-Phase Commit (2PC)?",
+      "targetDocTags": [
+        "DOC-OS",
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-OS-10",
+        "CHK-DOC-DIST-6"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000021",
+        "000000000000000000000022",
+        "000000000000000000000020",
+        "00000000000000000000000a",
+        "000000000000000000000008"
+      ]
+    },
+    {
+      "questionId": "RAG-21",
+      "category": "multi_document_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 0.25,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": 1,
+      "questionText": "Contrast single-node transaction atomicity (enforced via ARIES and WAL) with distributed atomic commitments across autonomous shards (enforced via 2PC or 3PC).",
+      "targetDocTags": [
+        "DOC-DB",
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DB-3",
+        "CHK-DOC-DIST-6"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000020",
+        "00000000000000000000000c",
+        "00000000000000000000000b",
+        "000000000000000000000021",
+        "00000000000000000000000d"
+      ]
+    },
+    {
+      "questionId": "RAG-22",
+      "category": "multi_document_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 0,
+          "mrr": 0,
+          "precision": 0,
+          "precisionAtAvailableK": 0,
+          "relevantCount": 0,
+          "recall": 0
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 0.25,
+          "precision": 0.2,
+          "precisionAtAvailableK": 0.2,
+          "relevantCount": 1,
+          "recall": 0.5
+        }
+      },
+      "evidenceCoverageK5": 0.5,
+      "multiDocCoverageK5": 1,
+      "questionText": "How do transport-layer retransmission and timeout mechanisms in TCP relate to election timeouts in the Raft consensus algorithm?",
+      "targetDocTags": [
+        "DOC-NET",
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-NET-4",
+        "CHK-DOC-DIST-4"
+      ],
+      "retrievedChunkIds": [
+        "00000000000000000000001e",
+        "000000000000000000000016",
+        "000000000000000000000015",
+        "00000000000000000000001f",
+        "000000000000000000000022"
+      ]
+    },
+    {
+      "questionId": "RAG-23",
+      "category": "multi_document_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": 1,
+      "questionText": "Compare the consistency guarantees of Single-Node Snapshot Isolation (via MVCC) with Distributed Strong Consistency (Linearizability) and Eventual Consistency.",
+      "targetDocTags": [
+        "DOC-DB",
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-DB-5",
+        "CHK-DOC-DIST-7"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000022",
+        "00000000000000000000000f",
+        "000000000000000000000023",
+        "00000000000000000000000c",
+        "00000000000000000000001d"
+      ]
+    },
+    {
+      "questionId": "RAG-24",
+      "category": "multi_document_synthesis",
+      "excluded": false,
+      "expectedChunkCount": 2,
+      "retrievedCount": 5,
+      "metricsByK": {
+        "k_1": {
+          "k": 1,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 1,
+          "precisionAtAvailableK": 1,
+          "relevantCount": 1,
+          "recall": 0.5
+        },
+        "k_3": {
+          "k": 3,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.6667,
+          "precisionAtAvailableK": 0.6667,
+          "relevantCount": 2,
+          "recall": 1
+        },
+        "k_5": {
+          "k": 5,
+          "hitRate": 1,
+          "mrr": 1,
+          "precision": 0.4,
+          "precisionAtAvailableK": 0.4,
+          "relevantCount": 2,
+          "recall": 1
+        }
+      },
+      "evidenceCoverageK5": 1,
+      "multiDocCoverageK5": 1,
+      "questionText": "Contrast the connection migration mechanism in HTTP/3 (QUIC) with partition tolerance and node membership changes in distributed caching via consistent hashing.",
+      "targetDocTags": [
+        "DOC-NET",
+        "DOC-DIST"
+      ],
+      "expectedChunkTags": [
+        "CHK-DOC-NET-7",
+        "CHK-DOC-DIST-9"
+      ],
+      "retrievedChunkIds": [
+        "000000000000000000000024",
+        "00000000000000000000001a",
+        "00000000000000000000001c",
+        "00000000000000000000001d",
+        "000000000000000000000018"
+      ]
+    }
+  ],
+  "limitations": [
+    "This offline evaluation reflects deterministic lexical/semantic scoring on the local 37-chunk corpus.",
+    "Live cosine vector ranking via gemini-embedding-2 and Qdrant requires live cloud API keys and running vector DB daemon.",
+    "Scores presented here evaluate retriever ranking logic and evaluator accuracy, labeled strictly as MOCK/SIMULATED."
+  ]
+}

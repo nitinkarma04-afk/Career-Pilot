@@ -1,0 +1,43 @@
+Distributed Systems Fundamentals, Consensus Protocols, and Fault Tolerance
+
+The CAP Theorem and PACELC Extended Model:
+Eric Brewer's CAP Theorem establishes that in any asynchronous network subject to partitions, a distributed data store can guarantee at most two of the three properties simultaneously:
+- Consistency (C): Linearizable consistency, where every read operation receives the most recent write or an explicit error.
+- Availability (A): Every non-failing node returns a non-error response for every received request, with no guarantee that it contains the most recent write.
+- Partition Tolerance (P): The system continues to operate despite an arbitrary number of messages being dropped or delayed by the network between nodes.
+Since physical network partitions are unavoidable in real-world distributed infrastructure, distributed systems must be designed as either CP (prioritizing strong consistency by rejecting writes during network partitions) or AP (prioritizing high availability by accepting local writes that may diverge during partitions).
+The PACELC Theorem (proposed by Daniel Abadi) extends CAP by modeling behavior when there is no partition:
+If there is a Partition (P), how does the system choose between Availability (A) and Consistency (C); Else (E), when the network operates normally, how does the system choose between Latency (L) and Consistency (C)? For example, Amazon DynamoDB is typically PA/EL (favors availability during partitions, favors low latency during normal operation), whereas Google Spanner is PC/EC (favors consistency during partitions, favors consistency over latency during normal execution).
+
+The Raft Consensus Algorithm: Leader Election, Log Replication, and Safety:
+Raft is a leader-based consensus algorithm designed for state machine replication across a cluster of 2F+1 nodes, tolerating up to F crash failures (RFC Ongaro and Ousterhout).
+A Raft cluster divides execution into sequential Terms and operates across three node states: Follower, Candidate, and Leader.
+1. Leader Election: If a Follower does not receive a heartbeat or AppendEntries RPC within a randomized election timeout (typically 150ms to 300ms), it transitions to Candidate, increments the current term, votes for itself, and broadcasts RequestVote RPCs. If the candidate receives votes from a majority of nodes (quorum = N/2 + 1), it becomes the Leader and immediately sends periodic heartbeat RPCs.
+2. Log Replication: The Leader accepts write commands from clients, appends them to its local log as uncommitted entries, and issues AppendEntries RPCs to all Followers. Once an entry has been replicated to a majority of nodes, the Leader commits the entry, applies it to its local state machine, and returns the result to the client. The commit index is piggybacked on subsequent heartbeats, signaling Followers to apply the entry.
+3. Raft Safety Invariant: Raft guarantees the Leader Completeness Property: if a log entry is committed in a given term, then that entry will be present in the logs of the leaders for all higher-numbered terms. This is enforced during election: a Follower will deny its vote if the Candidate's log is less up-to-date than its own log (comparing term of the last entry, and log length if terms are equal).
+
+Distributed Transaction Coordination: Two-Phase Commit (2PC) vs. Three-Phase Commit (3PC):
+Coordinating transactions across independent autonomous database shards requires atomic commitment protocols:
+- Two-Phase Commit (2PC): Orchestrated by a central Coordinator node across participant Cohorts:
+  1. Prepare Phase: The coordinator sends a PREPARE message to all cohorts. Each cohort checks local constraints, writes an undo/redo log to non-volatile disk, acquires locks, and replies with either VOTE_COMMIT or VOTE_ABORT.
+  2. Commit Phase: If all cohorts vote VOTE_COMMIT, the coordinator writes a COMMIT record to its WAL and broadcasts GLOBAL_COMMIT. If any cohort votes VOTE_ABORT (or times out), the coordinator broadcasts GLOBAL_ABORT.
+  The critical flaw of 2PC is that it is a Blocking Protocol: if the coordinator crashes after cohorts enter the prepared state, cohorts must remain blocked holding locks indefinitely because they cannot ascertain whether the coordinator issued a commit or abort.
+- Three-Phase Commit (3PC): Designed as a non-blocking protocol for crash-stop failures by inserting an intermediate Pre-Commit state between Prepare and Commit (Can-Commit -> Pre-Commit -> Do-Commit). While 3PC eliminates blocking under clean node crashes with timeouts, it fails to guarantee consistency if the network suffers partitions, limiting its real-world adoption compared to Paxos- or Raft-backed transactions.
+
+Data Replication Models and Consistency Guarantees:
+Distributed databases provide various levels of read and write consistency:
+- Strong Consistency (Linearizability): All operations appear to execute instantaneously on a single virtual copy of the data at a discrete point in time between their invocation and response.
+- Eventual Consistency: If no further updates are made to a given key, all replicas will eventually converge to identical values.
+- Client-Centric Consistency Models:
+  1. Read-Your-Writes: A client that updates a value will always observe that updated value on subsequent read operations, even if reads are routed to different replicas.
+  2. Monotonic Reads: If a client observes a particular data version, it will never subsequently observe an older version.
+  3. Monotonic Writes: A client's write operations are applied in the exact order they were submitted.
+Causal Consistency preserves the causal order of operations (if event B was caused by event A, all nodes observe A before B). Causality in distributed systems without synchronized clocks is tracked using Lamport Timestamps (monotonic logical counters incremented on events and piggybacked on messages) and Vector Clocks (arrays of logical clocks across N nodes allowing detection of concurrent conflicting writes vs causally related writes).
+
+Distributed Caching and Sharding Strategies:
+Scalable web systems partition high-volume data using Consistent Hashing. In traditional modulo hashing (`node = hash(key) % N`), adding or removing a server invalidates almost all cached keys (remapping ratio (N-1)/N). Consistent Hashing maps both node identifiers and data keys onto a circular hash ring (e.g., 0 to 2^32 - 1). A key is assigned to the first node encountered moving clockwise around the ring. To prevent non-uniform load distribution (hotspots), modern implementations assign multiple Virtual Nodes (tokens) to each physical server on the ring.
+Common cache invalidation and write topologies include:
+- Cache-Aside (Lazy Loading): The application queries the cache; on a cache miss, it reads the database, writes data back to the cache, and returns. Writes update the database directly and invalidate the cached key.
+- Write-Through: The application writes directly to the cache; the cache synchronously writes to the database before returning success, ensuring strong cache freshness at the cost of higher write latency.
+- Write-Behind (Write-Back): The application writes to the cache, which acknowledges immediately and asynchronously flushes batches of dirty entries to the database, delivering maximum write throughput with risk of data loss on power failure.
+

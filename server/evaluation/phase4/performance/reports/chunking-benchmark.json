@@ -1,0 +1,613 @@
+{
+  "benchmarkTitle": "CareerPilot AI Text Chunking Micro-Benchmark",
+  "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+  "generatedAt": "2026-11-09T02:26:05.997Z",
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-09T02:26:03.196Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 872
+  },
+  "productionConfiguration": {
+    "chunkSize": 1000,
+    "chunkOverlap": 150,
+    "unit": "characters"
+  },
+  "totalScenarios": 8,
+  "totalSuiteDurationMs": 2801.45,
+  "scenarios": [
+    {
+      "scenarioId": "CHK-STR-01",
+      "scenarioName": "Short Paragraphs Structure (~50KB)",
+      "structureType": "short_paragraphs",
+      "targetBytes": 51200,
+      "inputCharCount": 51294,
+      "outputChunkCount": 75,
+      "avgChunkLengthChars": 828,
+      "iterations": 100,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.7126,
+          "maxMs": 2.9807,
+          "meanMs": 0.9906,
+          "medianMs": 0.8909,
+          "p50Ms": 0.8909,
+          "p95Ms": 1.5902,
+          "p99Ms": 2.0948,
+          "isP99Reliable": true,
+          "stdDevMs": 0.3322,
+          "coldStartMs": 1.5245,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 51710320,
+        "throughputChunksPerSec": 75609,
+        "totalExecutionDurationMs": 99.19,
+        "resourceUsage": {
+          "cpuPercent": 17.64,
+          "totalCpuMs": 140,
+          "heapUsedDeltaMb": -7.889,
+          "rssDeltaMb": -1.238
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.7293,
+          "maxMs": 17.7849,
+          "meanMs": 1.6755,
+          "medianMs": 1.013,
+          "p50Ms": 1.013,
+          "p95Ms": 2.3941,
+          "p99Ms": 15.7468,
+          "isP99Reliable": true,
+          "stdDevMs": 2.5871,
+          "coldStartMs": 1.3524,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 30553712,
+        "throughputChunksPerSec": 44674,
+        "totalExecutionDurationMs": 167.88,
+        "resourceUsage": {
+          "cpuPercent": 8.19,
+          "totalCpuMs": 110,
+          "heapUsedDeltaMb": -6.923,
+          "rssDeltaMb": 0.25
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": 0.6849,
+        "overheadPercent": 69.1,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    },
+    {
+      "scenarioId": "CHK-STR-02",
+      "scenarioName": "Long Paragraphs Structure (~50KB)",
+      "structureType": "long_paragraphs",
+      "targetBytes": 51200,
+      "inputCharCount": 51704,
+      "outputChunkCount": 66,
+      "avgChunkLengthChars": 931,
+      "iterations": 100,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.9012,
+          "maxMs": 1.921,
+          "meanMs": 1.1453,
+          "medianMs": 1.1233,
+          "p50Ms": 1.1233,
+          "p95Ms": 1.5309,
+          "p99Ms": 1.7135,
+          "isP99Reliable": true,
+          "stdDevMs": 0.1637,
+          "coldStartMs": 1.3017,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 45010490,
+        "throughputChunksPerSec": 57456,
+        "totalExecutionDurationMs": 114.87,
+        "resourceUsage": {
+          "cpuPercent": 17.08,
+          "totalCpuMs": 157,
+          "heapUsedDeltaMb": 10.356,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.9158,
+          "maxMs": 1.7393,
+          "meanMs": 1.1226,
+          "medianMs": 1.0971,
+          "p50Ms": 1.0971,
+          "p95Ms": 1.4114,
+          "p99Ms": 1.6943,
+          "isP99Reliable": true,
+          "stdDevMs": 0.1441,
+          "coldStartMs": 1.1023,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 46011421,
+        "throughputChunksPerSec": 58733,
+        "totalExecutionDurationMs": 112.37,
+        "resourceUsage": {
+          "cpuPercent": 10.46,
+          "totalCpuMs": 94,
+          "heapUsedDeltaMb": 11.175,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": -0.0227,
+        "overheadPercent": -2,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    },
+    {
+      "scenarioId": "CHK-STR-03",
+      "scenarioName": "Sentence-Heavy Structure (~50KB)",
+      "structureType": "sentence_heavy",
+      "targetBytes": 51200,
+      "inputCharCount": 51254,
+      "outputChunkCount": 66,
+      "avgChunkLengthChars": 924,
+      "iterations": 100,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.8045,
+          "maxMs": 2.0688,
+          "meanMs": 1.0554,
+          "medianMs": 0.9887,
+          "p50Ms": 0.9887,
+          "p95Ms": 1.6321,
+          "p99Ms": 2.0638,
+          "isP99Reliable": true,
+          "stdDevMs": 0.262,
+          "coldStartMs": 0.9759,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 48510489,
+        "throughputChunksPerSec": 62467,
+        "totalExecutionDurationMs": 105.66,
+        "resourceUsage": {
+          "cpuPercent": 12.9,
+          "totalCpuMs": 109,
+          "heapUsedDeltaMb": -8.327,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.968,
+          "maxMs": 1.92,
+          "meanMs": 1.1176,
+          "medianMs": 1.0328,
+          "p50Ms": 1.0328,
+          "p95Ms": 1.8506,
+          "p99Ms": 1.9186,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2269,
+          "coldStartMs": 1.0901,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 45835509,
+        "throughputChunksPerSec": 59023,
+        "totalExecutionDurationMs": 111.82,
+        "resourceUsage": {
+          "cpuPercent": 12.3,
+          "totalCpuMs": 110,
+          "heapUsedDeltaMb": -6.692,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": 0.0622,
+        "overheadPercent": 5.9,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    },
+    {
+      "scenarioId": "CHK-STR-04",
+      "scenarioName": "Large Continuous Text Structure (~50KB, no newlines)",
+      "structureType": "large_continuous",
+      "targetBytes": 51200,
+      "inputCharCount": 51306,
+      "outputChunkCount": 52,
+      "avgChunkLengthChars": 988,
+      "iterations": 100,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.6763,
+          "maxMs": 1.8692,
+          "meanMs": 0.9073,
+          "medianMs": 0.8322,
+          "p50Ms": 0.8322,
+          "p95Ms": 1.3185,
+          "p99Ms": 1.8151,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2234,
+          "coldStartMs": 1.71,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 56488106,
+        "throughputChunksPerSec": 57252,
+        "totalExecutionDurationMs": 90.83,
+        "resourceUsage": {
+          "cpuPercent": 12.94,
+          "totalCpuMs": 94,
+          "heapUsedDeltaMb": 1.39,
+          "rssDeltaMb": 0.582
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.7035,
+          "maxMs": 1.6236,
+          "meanMs": 0.8974,
+          "medianMs": 0.8774,
+          "p50Ms": 0.8774,
+          "p95Ms": 1.2965,
+          "p99Ms": 1.5449,
+          "isP99Reliable": true,
+          "stdDevMs": 0.1602,
+          "coldStartMs": 0.7685,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 57134712,
+        "throughputChunksPerSec": 57908,
+        "totalExecutionDurationMs": 89.8,
+        "resourceUsage": {
+          "cpuPercent": 10.86,
+          "totalCpuMs": 78,
+          "heapUsedDeltaMb": 2.465,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": -0.0099,
+        "overheadPercent": -1.1,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    },
+    {
+      "scenarioId": "CHK-STR-05",
+      "scenarioName": "Mixed Paragraphs, Lists & Headings (~50KB)",
+      "structureType": "mixed_structure",
+      "targetBytes": 51200,
+      "inputCharCount": 52360,
+      "outputChunkCount": 80,
+      "avgChunkLengthChars": 799,
+      "iterations": 100,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.8394,
+          "maxMs": 1.8587,
+          "meanMs": 1.1168,
+          "medianMs": 1.0684,
+          "p50Ms": 1.0684,
+          "p95Ms": 1.6716,
+          "p99Ms": 1.8083,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2094,
+          "coldStartMs": 1.0287,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 46807046,
+        "throughputChunksPerSec": 71516,
+        "totalExecutionDurationMs": 111.86,
+        "resourceUsage": {
+          "cpuPercent": 15.64,
+          "totalCpuMs": 140,
+          "heapUsedDeltaMb": -4.756,
+          "rssDeltaMb": -0.492
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.8638,
+          "maxMs": 1.9235,
+          "meanMs": 1.1851,
+          "medianMs": 1.0937,
+          "p50Ms": 1.0937,
+          "p95Ms": 1.8229,
+          "p99Ms": 1.8772,
+          "isP99Reliable": true,
+          "stdDevMs": 0.2977,
+          "coldStartMs": 0.9369,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 44136006,
+        "throughputChunksPerSec": 67435,
+        "totalExecutionDurationMs": 118.63,
+        "resourceUsage": {
+          "cpuPercent": 13.17,
+          "totalCpuMs": 125,
+          "heapUsedDeltaMb": -3.239,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": 0.0683,
+        "overheadPercent": 6.1,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    },
+    {
+      "scenarioId": "CHK-VOL-01",
+      "scenarioName": "Small Volume (~10KB)",
+      "structureType": "mixed_structure",
+      "targetBytes": 10240,
+      "inputCharCount": 11133,
+      "outputChunkCount": 17,
+      "avgChunkLengthChars": 793,
+      "iterations": 100,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.1846,
+          "maxMs": 0.5802,
+          "meanMs": 0.2403,
+          "medianMs": 0.2114,
+          "p50Ms": 0.2114,
+          "p95Ms": 0.3631,
+          "p99Ms": 0.3988,
+          "isP99Reliable": true,
+          "stdDevMs": 0.0632,
+          "coldStartMs": 0.2387,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 46207292,
+        "throughputChunksPerSec": 70558,
+        "totalExecutionDurationMs": 24.09,
+        "resourceUsage": {
+          "cpuPercent": 8.3,
+          "totalCpuMs": 16,
+          "heapUsedDeltaMb": -0.171,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 0.1896,
+          "maxMs": 0.627,
+          "meanMs": 0.313,
+          "medianMs": 0.3219,
+          "p50Ms": 0.3219,
+          "p95Ms": 0.4308,
+          "p99Ms": 0.4707,
+          "isP99Reliable": true,
+          "stdDevMs": 0.086,
+          "coldStartMs": 0.2239,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 35489434,
+        "throughputChunksPerSec": 54192,
+        "totalExecutionDurationMs": 31.37,
+        "resourceUsage": {
+          "cpuPercent": 12.35,
+          "totalCpuMs": 31,
+          "heapUsedDeltaMb": 0.283,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": 0.0727,
+        "overheadPercent": 30.3,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    },
+    {
+      "scenarioId": "CHK-VOL-02",
+      "scenarioName": "Medium Volume (~100KB)",
+      "structureType": "mixed_structure",
+      "targetBytes": 102400,
+      "inputCharCount": 102904,
+      "outputChunkCount": 157,
+      "avgChunkLengthChars": 800,
+      "iterations": 100,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 1.6851,
+          "maxMs": 17.3165,
+          "meanMs": 2.6562,
+          "medianMs": 1.9928,
+          "p50Ms": 1.9928,
+          "p95Ms": 4.4955,
+          "p99Ms": 6.6878,
+          "isP99Reliable": true,
+          "stdDevMs": 1.7694,
+          "coldStartMs": 3.0258,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 38710731,
+        "throughputChunksPerSec": 59061,
+        "totalExecutionDurationMs": 265.83,
+        "resourceUsage": {
+          "cpuPercent": 11.76,
+          "totalCpuMs": 250,
+          "heapUsedDeltaMb": -11.87,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 100,
+          "minMs": 1.6841,
+          "maxMs": 3.8377,
+          "meanMs": 2.2652,
+          "medianMs": 2.1445,
+          "p50Ms": 2.1445,
+          "p95Ms": 3.4398,
+          "p99Ms": 3.7229,
+          "isP99Reliable": true,
+          "stdDevMs": 0.5214,
+          "coldStartMs": 1.8993,
+          "warmupCount": 2,
+          "note": "p99 is statistically acceptable (sample size >= 100)"
+        },
+        "throughputCharsPerSec": 45402963,
+        "throughputChunksPerSec": 69271,
+        "totalExecutionDurationMs": 226.65,
+        "resourceUsage": {
+          "cpuPercent": 12.02,
+          "totalCpuMs": 218,
+          "heapUsedDeltaMb": 7.499,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": -0.391,
+        "overheadPercent": -14.7,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    },
+    {
+      "scenarioId": "CHK-VOL-03",
+      "scenarioName": "Large Volume (~500KB)",
+      "structureType": "mixed_structure",
+      "targetBytes": 512000,
+      "inputCharCount": 513109,
+      "outputChunkCount": 782,
+      "avgChunkLengthChars": 802,
+      "iterations": 50,
+      "qualityAudit": {
+        "valid": true,
+        "oversizedCount": 0,
+        "emptyCount": 0,
+        "isOverlapPreserved": true
+      },
+      "rawChunking": {
+        "stats": {
+          "sampleCount": 50,
+          "minMs": 8.4048,
+          "maxMs": 12.9914,
+          "meanMs": 9.976,
+          "medianMs": 10.0341,
+          "p50Ms": 10.0341,
+          "p95Ms": 11.2969,
+          "p99Ms": 12.3185,
+          "isP99Reliable": false,
+          "stdDevMs": 0.8798,
+          "coldStartMs": 8.5456,
+          "warmupCount": 2,
+          "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+        },
+        "throughputCharsPerSec": 51419859,
+        "throughputChunksPerSec": 78366,
+        "totalExecutionDurationMs": 498.94,
+        "resourceUsage": {
+          "cpuPercent": 12.9,
+          "totalCpuMs": 515,
+          "heapUsedDeltaMb": -4.005,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichedChunking": {
+        "stats": {
+          "sampleCount": 50,
+          "minMs": 8.6715,
+          "maxMs": 12.5471,
+          "meanMs": 9.8473,
+          "medianMs": 9.696,
+          "p50Ms": 9.696,
+          "p95Ms": 11.2392,
+          "p99Ms": 12.192,
+          "isP99Reliable": false,
+          "stdDevMs": 0.6597,
+          "coldStartMs": 9.8679,
+          "warmupCount": 2,
+          "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+        },
+        "throughputCharsPerSec": 52096716,
+        "throughputChunksPerSec": 79398,
+        "totalExecutionDurationMs": 492.46,
+        "resourceUsage": {
+          "cpuPercent": 12.31,
+          "totalCpuMs": 485,
+          "heapUsedDeltaMb": 6.213,
+          "rssDeltaMb": 0
+        }
+      },
+      "enrichmentOverhead": {
+        "overheadMs": -0.1287,
+        "overheadPercent": -1.3,
+        "description": "Measures MongoDB document metadata attachment, UUID/index mappings, and configuration tagging per chunk"
+      }
+    }
+  ]
+}

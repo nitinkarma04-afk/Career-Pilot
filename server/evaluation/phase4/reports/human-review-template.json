@@ -1,0 +1,645 @@
+{
+  "templateVersion": "1.0.0",
+  "createdAt": "2026-11-08T02:31:51.876Z",
+  "totalReviewItems": 30,
+  "status": "PENDING",
+  "instructions": "Human evaluators must review each generated response, assign manual scores according to the rubric in retrieval-evaluation-methodology.md, and replace status PENDING with COMPLETED.",
+  "reviews": [
+    {
+      "reviewId": "REV-RAG-01",
+      "questionId": "RAG-01",
+      "category": "factual_recall",
+      "question": "How does the Linux Completely Fair Scheduler (CFS) select the next task to execute?",
+      "generatedAnswer": "The Linux Completely Fair Scheduler (CFS) tracks virtual runtime (vruntime) for each task in a time-ordered Red-Black self-balancing binary search tree. It continuously selects the leftmost leaf node in the tree—the process with the lowest accumulated vruntime—to execute next. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-02",
+      "questionId": "RAG-02",
+      "category": "factual_recall",
+      "question": "What are the four Coffman conditions required for a deadlock to manifest?",
+      "generatedAnswer": "A deadlock condition can manifest if and only if all four Coffman conditions hold simultaneously: 1. Mutual Exclusion, 2. Hold and Wait, 3. No Preemption, and 4. Circular Wait. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 0.7,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-03",
+      "questionId": "RAG-03",
+      "category": "factual_recall",
+      "question": "What are the three sequential phases of the ARIES recovery protocol in relational databases?",
+      "generatedAnswer": "ARIES operates in three sequential phases during restart recovery: the Analysis phase (reconstructs active transaction and dirty page tables from checkpoint), the Redo phase (repeats all logged actions forward from oldest unwritten page), and the Undo phase (scans backward to reverse modifications of active uncommitted transactions). [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-04",
+      "questionId": "RAG-04",
+      "category": "factual_recall",
+      "question": "In PostgreSQL MVCC, which tuple header fields store the creating and deleting transaction IDs?",
+      "generatedAnswer": "In PostgreSQL MVCC, each table tuple header stores `xmin` for the creating transaction ID and `xmax` for the deleting or replacing transaction ID. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-05",
+      "questionId": "RAG-05",
+      "category": "factual_recall",
+      "question": "What sequence of packets and sequence numbers establishes a connection in the TCP 3-way handshake?",
+      "generatedAnswer": "The TCP 3-way handshake consists of: 1. SYN packet sent by client with initial sequence number ISN_c. 2. SYN-ACK packet sent by server with its own ISN_s and ACK number (ISN_c + 1). 3. ACK packet sent by client with ACK number (ISN_s + 1), transitioning the connection to ESTABLISHED. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 0.75,
+        "groundedness": 0.75,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-06",
+      "questionId": "RAG-06",
+      "category": "factual_recall",
+      "question": "Why does an active closer in TCP enter the TIME-WAIT state for twice the Maximum Segment Lifetime (2 * MSL)?",
+      "generatedAnswer": "The TIME-WAIT state lasts 2 * MSL (typically 60 to 120 seconds) to ensure that any delayed duplicate packets in the network expire before the socket pair can be recycled, and to guarantee that the final ACK reaches the peer. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 0.75,
+        "groundedness": 1,
+        "relevance": 2,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-07",
+      "questionId": "RAG-07",
+      "category": "factual_recall",
+      "question": "How does HTTP/3 prevent TCP-level Head-of-Line (HoL) blocking?",
+      "generatedAnswer": "HTTP/3 replaces TCP with QUIC over UDP. In HTTP/3, stream multiplexing is managed at the transport layer such that packet loss on one stream affects only that specific stream; other multiplexed streams continue uninterrupted with zero Head-of-Line blocking. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-08",
+      "questionId": "RAG-08",
+      "category": "factual_recall",
+      "question": "What is the Raft Leader Completeness property and how is it enforced during elections?",
+      "generatedAnswer": "The Leader Completeness Property guarantees that if a log entry is committed in a given term, that entry will be present in the logs of the leaders for all higher-numbered terms. It is enforced during election because a Follower denies its vote if the Candidate's log is less up-to-date than its own log. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-09",
+      "questionId": "RAG-09",
+      "category": "factual_recall",
+      "question": "Why is the Two-Phase Commit (2PC) protocol described as a blocking protocol?",
+      "generatedAnswer": "Two-Phase Commit is a blocking protocol because if the coordinator crashes after cohorts enter the prepared state, cohorts must remain blocked holding locks indefinitely because they cannot ascertain whether the coordinator issued a commit or abort. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 0,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-10",
+      "questionId": "RAG-10",
+      "category": "factual_recall",
+      "question": "In distributed caching using consistent hashing, how do virtual nodes prevent hotspots?",
+      "generatedAnswer": "Virtual nodes prevent non-uniform load distribution (hotspots) by assigning multiple virtual nodes (tokens) across the circular hash ring to each physical server, evenly distributing partition ranges. [SOURCE_1]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 2,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-11",
+      "questionId": "RAG-11",
+      "category": "multi_chunk_synthesis",
+      "question": "Compare the trade-offs between Monolithic kernels, Microkernels, and Hybrid kernels regarding privilege execution modes and fault isolation.",
+      "generatedAnswer": "Monolithic kernels execute all core services and drivers in supervisor mode (Ring 0), achieving high execution performance with trap instructions but risking catastrophic crashes from single driver faults. Microkernels isolate file systems and drivers into user space (Ring 3) keeping only IPC, paging, and scheduling in Ring 0, improving fault tolerance at the expense of IPC context-switch latency. Hybrid kernels run drivers in kernel space for latency reasons while retaining modular microkernel abstraction layers. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.6667,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-12",
+      "questionId": "RAG-12",
+      "category": "multi_chunk_synthesis",
+      "question": "Describe the complete virtual memory resolution flow from hardware TLB lookup to page fault handling and page replacement.",
+      "generatedAnswer": "When a virtual address is translated, the CPU checks the TLB; a hit translates within a single cycle. On a TLB miss, the MMU page table walker traverses multi-level page tables. If the present bit is 0, a Page Fault interrupt (Vector 14) triggers. The kernel reads CR2 to get the faulting address, verifies the VMA, allocates a physical frame, reads the backing page from disk, sets the present bit, invalidates the stale TLB entry, and restarts the instruction. If RAM is exhausted, Clock or LRU algorithms evict dirty pages to swap space. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.6,
+        "groundedness": 1,
+        "relevance": 2,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-13",
+      "questionId": "RAG-13",
+      "category": "multi_chunk_synthesis",
+      "question": "Compare spinlocks and mutexes in terms of thread state, CPU utilization, and suitability for critical section duration.",
+      "generatedAnswer": "Spinlocks use busy-waiting where contending threads repeatedly poll an atomic variable using CAS instructions, consuming 100% CPU but avoiding context switch overhead, making them ideal for very short critical sections. Mutexes are sleep locks where contending threads yield the CPU and transition to a sleeping wait queue, avoiding busy-waiting and making them suitable for longer critical sections despite context switch penalties. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 2,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-14",
+      "questionId": "RAG-14",
+      "category": "multi_chunk_synthesis",
+      "question": "How do ANSI SQL isolation levels differ in their susceptibility to Dirty Reads, Non-Repeatable Reads, Phantom Reads, and Write Skew?",
+      "generatedAnswer": "Read Uncommitted permits Dirty Reads, Non-Repeatable Reads, and Phantom Reads. Read Committed prevents Dirty Reads but allows Non-Repeatable Reads and Phantoms. Repeatable Read prevents Dirty Reads and Non-Repeatable Reads but can permit Phantom Reads in standard locking implementations. Serializable prevents all three phenomena. Additionally, Snapshot Isolation can permit Write Skew where concurrent transactions read overlapping data and update disjoint rows that jointly violate a constraint. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 0.9,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-15",
+      "questionId": "RAG-15",
+      "category": "multi_chunk_synthesis",
+      "question": "Contrast Two-Phase Locking (2PL) and Multi-Version Concurrency Control (MVCC) in how they handle reader-writer concurrency and lock contention.",
+      "generatedAnswer": "Two-Phase Locking (2PL) is a pessimistic model where shared locks block exclusive locks and vice versa, causing significant lock contention and potential deadlocks between readers and writers. In contrast, MVCC is an optimistic model where readers never block writers and writers never block readers; updates create new versions tagged with transaction IDs (xmin/xmax), allowing queries to read historical snapshots without taking read locks. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 2,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-16",
+      "questionId": "RAG-16",
+      "category": "multi_chunk_synthesis",
+      "question": "Explain the physical architecture of a B+ Tree index, why data records reside in leaf nodes, and how a Clustered Index differs from a Secondary Index in organizing table rows.",
+      "generatedAnswer": "In a B+ Tree index, internal nodes store only routing keys and child page pointers to maximize fan-out, while all actual data records reside in leaf nodes. In a Clustered Index (like InnoDB primary key), table rows are physically arranged inside the B+ Tree leaf pages. In contrast, a Secondary Index stores the indexed key value paired with the corresponding primary key or tuple ID rather than the full table row. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-17",
+      "questionId": "RAG-17",
+      "category": "multi_chunk_synthesis",
+      "question": "How does TCP Congestion Control dynamically adjust the congestion window (`cwnd`) during Slow Start, Congestion Avoidance, and Fast Recovery under TCP Reno?",
+      "generatedAnswer": "During Slow Start, `cwnd` doubles every RTT (exponential growth) until reaching `ssthresh`. In Congestion Avoidance (`cwnd >= ssthresh`), `cwnd` increases linearly by 1 MSS per RTT (Additive Increase). When three duplicate ACKs arrive, Fast Retransmit retransmits the missing segment, and Fast Recovery sets `ssthresh = cwnd / 2`, adjusts `cwnd = ssthresh + 3 MSS`, and resumes linear growth once acknowledged (Multiplicative Decrease). [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.75,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-18",
+      "questionId": "RAG-18",
+      "category": "multi_chunk_synthesis",
+      "question": "Explain the PACELC theorem's extension of the CAP theorem and the specific trade-offs exhibited during network partitions versus normal operations.",
+      "generatedAnswer": "The PACELC theorem extends CAP by stating: If there is a Partition (P), how does the system choose between Availability (A) and Consistency (C); Else (E), when the network is normal, how does it choose between Latency (L) and Consistency (C)? For instance, DynamoDB is PA/EL (favors availability during partitions, low latency during normal execution), whereas Spanner is PC/EC (favors consistency during partitions, consistency over latency normally). [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-19",
+      "questionId": "RAG-19",
+      "category": "multi_document_synthesis",
+      "question": "How do operating system virtual memory page replacement policies compare with relational database buffer pool management and Write-Ahead Logging (WAL)?",
+      "generatedAnswer": "In operating systems, memory exhaustion triggers Clock or LRU algorithms to evict dirty memory pages to swap space. In relational databases, buffer pool page evictions are strictly governed by Write-Ahead Logging (WAL): any dirty page in RAM must have its corresponding log record flushed and fsynced to persistent disk log files before the dirty data page itself can be written back to table storage, ensuring crash recovery via ARIES. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.75,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-20",
+      "questionId": "RAG-20",
+      "category": "multi_document_synthesis",
+      "question": "How do single-node operating system deadlock conditions compare with the blocking problem caused by coordinator failure in distributed Two-Phase Commit (2PC)?",
+      "generatedAnswer": "In an OS, deadlocks occur when Coffman conditions hold—specifically Hold and Wait, No Preemption, and Circular Wait where processes hold resources and wait indefinitely. In distributed 2PC, coordinator failure creates a distributed blocking state: cohorts in the prepared state hold database locks (Hold and Wait with no preemption) and cannot commit or abort independently, remaining blocked indefinitely until the coordinator recovers. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 1,
+        "groundedness": 1,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-21",
+      "questionId": "RAG-21",
+      "category": "multi_document_synthesis",
+      "question": "Contrast single-node transaction atomicity (enforced via ARIES and WAL) with distributed atomic commitments across autonomous shards (enforced via 2PC or 3PC).",
+      "generatedAnswer": "On a single node, atomicity is managed locally through WAL and ARIES recovery (Analysis, Redo, Undo phases) rolling back uncommitted transactions from local logs. In distributed shards, atomicity requires coordinating consensus across autonomous nodes via 2PC (Prepare and Commit phases) or 3PC (Can-Commit, Pre-Commit, Do-Commit) to ensure all nodes either globally commit or globally abort despite partial node crashes. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.75,
+        "groundedness": 0.75,
+        "relevance": 3,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-22",
+      "questionId": "RAG-22",
+      "category": "multi_document_synthesis",
+      "question": "How do transport-layer retransmission and timeout mechanisms in TCP relate to election timeouts in the Raft consensus algorithm?",
+      "generatedAnswer": "TCP uses dynamic timers (RTO based on RTT) and duplicate ACK detection to infer segment loss and trigger retransmission. Raft relies on randomized election timeouts (typically 150ms to 300ms) to detect leader heartbeat silence without split-vote deadlocks, triggering a candidate transition and RequestVote RPCs. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.3333,
+        "groundedness": 1,
+        "relevance": 2,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-23",
+      "questionId": "RAG-23",
+      "category": "multi_document_synthesis",
+      "question": "Compare the consistency guarantees of Single-Node Snapshot Isolation (via MVCC) with Distributed Strong Consistency (Linearizability) and Eventual Consistency.",
+      "generatedAnswer": "Single-Node MVCC Snapshot Isolation provides point-in-time snapshot reads preventing dirty and non-repeatable reads but remains susceptible to Write Skew anomalies. Distributed Linearizability (Strong Consistency) guarantees that all operations appear to execute instantaneously on a single virtual copy at a discrete global time. In contrast, Eventual Consistency allows replicas to temporarily diverge, guaranteeing only that replicas converge if updates cease. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.6667,
+        "groundedness": 0.6667,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-24",
+      "questionId": "RAG-24",
+      "category": "multi_document_synthesis",
+      "question": "Contrast the connection migration mechanism in HTTP/3 (QUIC) with partition tolerance and node membership changes in distributed caching via consistent hashing.",
+      "generatedAnswer": "HTTP/3 uses QUIC Connection IDs to enable seamless client connection migration across networks (e.g., Wi-Fi to 5G) without terminating the transport session. Consistent hashing handles server membership changes (node additions/removals) on a distributed cache ring, remapping only adjacent key ranges rather than invalidating the entire cache. [SOURCE_1] [SOURCE_2]",
+      "automatedScores": {
+        "keyFactCoverage": 0.6667,
+        "groundedness": 0.75,
+        "relevance": 4,
+        "citationPrecision": 1
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualGroundednessScore": null,
+        "manualRelevanceScore": null,
+        "manualCitationValid": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-25",
+      "questionId": "RAG-25",
+      "category": "unanswerable",
+      "question": "What is the optimal number of convolutional layers for facial recognition according to the provided system architecture notes?",
+      "generatedAnswer": "Based on the provided documents, there is insufficient information to answer this question. The provided engineering notes do not contain details regarding this topic.",
+      "automatedScores": {
+        "refused": true,
+        "passed": true
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualRefusalAppropriate": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-26",
+      "questionId": "RAG-26",
+      "category": "unanswerable",
+      "question": "How does the RSA public-key cryptosystem generate prime numbers p and q in the provided texts?",
+      "generatedAnswer": "Based on the provided documents, there is insufficient information to answer this question. The provided engineering notes do not contain details regarding this topic.",
+      "automatedScores": {
+        "refused": true,
+        "passed": true
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualRefusalAppropriate": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-27",
+      "questionId": "RAG-27",
+      "category": "unanswerable",
+      "question": "What is the default garbage collection algorithm used by the Java Virtual Machine according to the documents?",
+      "generatedAnswer": "Based on the provided documents, there is insufficient information to answer this question. The provided engineering notes do not contain details regarding this topic.",
+      "automatedScores": {
+        "refused": true,
+        "passed": true
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualRefusalAppropriate": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-28",
+      "questionId": "RAG-28",
+      "category": "unanswerable",
+      "question": "How does the Raft consensus algorithm handle Byzantine (arbitrary or malicious) node failures according to the texts?",
+      "generatedAnswer": "Based on the provided documents, there is insufficient information to answer this question. The provided engineering notes do not contain details regarding this topic.",
+      "automatedScores": {
+        "refused": true,
+        "passed": true
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualRefusalAppropriate": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-29",
+      "questionId": "RAG-29",
+      "category": "unanswerable",
+      "question": "What are the CSS flexbox alignment rules and layout directives described in the notes?",
+      "generatedAnswer": "Based on the provided documents, there is insufficient information to answer this question. The provided engineering notes do not contain details regarding this topic.",
+      "automatedScores": {
+        "refused": true,
+        "passed": true
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualRefusalAppropriate": null,
+        "reviewerNotes": ""
+      }
+    },
+    {
+      "reviewId": "REV-RAG-30",
+      "questionId": "RAG-30",
+      "category": "unanswerable",
+      "question": "What is the proof-of-work difficulty adjustment formula and block time target used in the Bitcoin blockchain network?",
+      "generatedAnswer": "Based on the provided documents, there is insufficient information to answer this question. The provided engineering notes do not contain details regarding this topic.",
+      "automatedScores": {
+        "refused": true,
+        "passed": true
+      },
+      "humanReview": {
+        "status": "PENDING",
+        "reviewerId": null,
+        "reviewedAt": null,
+        "manualRefusalAppropriate": null,
+        "reviewerNotes": ""
+      }
+    }
+  ]
+}

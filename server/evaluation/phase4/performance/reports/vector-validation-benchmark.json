@@ -1,0 +1,223 @@
+{
+  "benchmarkTitle": "CareerPilot AI Vector Integrity & Validation Benchmark",
+  "executionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+  "generatedAt": "2026-11-09T02:45:55.106Z",
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-09T02:45:54.196Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 811
+  },
+  "expectedDimensions": 768,
+  "totalScenarios": 6,
+  "totalSuiteDurationMs": 910.37,
+  "scenarios": [
+    {
+      "scenarioId": "VEC-VAL-01",
+      "scenarioName": "Valid 768-dim Vectors (Throughput Test)",
+      "description": "Measures validation throughput across 1,000 valid 768-dimensional dense vectors",
+      "testedVectorCount": 1000,
+      "iterations": 100,
+      "totalChecks": 100000,
+      "expectedOutcome": "VALID",
+      "correctnessVerified": true,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 4.0317,
+        "maxMs": 39.0501,
+        "meanMs": 5.6853,
+        "medianMs": 4.9493,
+        "p50Ms": 4.9493,
+        "p95Ms": 8.6644,
+        "p99Ms": 10.8281,
+        "isP99Reliable": true,
+        "stdDevMs": 3.5766,
+        "coldStartMs": 18.5057,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "throughputChecksPerSec": 175776,
+      "totalExecutionDurationMs": 568.91,
+      "resourceUsage": {
+        "cpuPercent": 12.02,
+        "totalCpuMs": 547,
+        "heapUsedDeltaMb": 2.096,
+        "rssDeltaMb": 0
+      }
+    },
+    {
+      "scenarioId": "VEC-VAL-02",
+      "scenarioName": "Dimension Mismatch Rejection",
+      "description": "Verifies strict rejection of vectors with 512, 767, and 1024 dimensions",
+      "testedVectorCount": 3,
+      "iterations": 100,
+      "totalChecks": 300,
+      "expectedOutcome": "REJECTED",
+      "correctnessVerified": true,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0016,
+        "maxMs": 0.0131,
+        "meanMs": 0.0024,
+        "medianMs": 0.0021,
+        "p50Ms": 0.0021,
+        "p95Ms": 0.0028,
+        "p99Ms": 0.0085,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0013,
+        "coldStartMs": 0.0044,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "throughputChecksPerSec": 1006036,
+      "totalExecutionDurationMs": 0.3,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 0.133,
+        "rssDeltaMb": 0
+      }
+    },
+    {
+      "scenarioId": "VEC-VAL-03",
+      "scenarioName": "Non-Finite Values Rejection (NaN & Infinity)",
+      "description": "Verifies detection of NaN, +Infinity, and -Infinity values in vector arrays",
+      "testedVectorCount": 3,
+      "iterations": 100,
+      "totalChecks": 300,
+      "expectedOutcome": "REJECTED",
+      "correctnessVerified": true,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0257,
+        "maxMs": 0.0705,
+        "meanMs": 0.0391,
+        "medianMs": 0.0414,
+        "p50Ms": 0.0414,
+        "p95Ms": 0.058,
+        "p99Ms": 0.0656,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0104,
+        "coldStartMs": 0.0282,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "throughputChecksPerSec": 75794,
+      "totalExecutionDurationMs": 3.96,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 1.674,
+        "rssDeltaMb": 0.461
+      }
+    },
+    {
+      "scenarioId": "VEC-VAL-04",
+      "scenarioName": "Malformed & Non-Array Types Rejection",
+      "description": "Verifies rejection of null, undefined, strings, objects, and empty vectors",
+      "testedVectorCount": 5,
+      "iterations": 100,
+      "totalChecks": 500,
+      "expectedOutcome": "REJECTED",
+      "correctnessVerified": true,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0009,
+        "maxMs": 0.0428,
+        "meanMs": 0.0026,
+        "medianMs": 0.0017,
+        "p50Ms": 0.0017,
+        "p95Ms": 0.0051,
+        "p99Ms": 0.0082,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0043,
+        "coldStartMs": 0.0157,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "throughputChecksPerSec": 1679543,
+      "totalExecutionDurationMs": 0.3,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 0.101,
+        "rssDeltaMb": 0
+      }
+    },
+    {
+      "scenarioId": "VEC-VAL-05",
+      "scenarioName": "Mock Embedding Qdrant Rejection",
+      "description": "Verifies strict rejection of mock embeddings from production Qdrant indexing",
+      "testedVectorCount": 1,
+      "iterations": 100,
+      "totalChecks": 100,
+      "expectedOutcome": "REJECTED",
+      "correctnessVerified": true,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0125,
+        "maxMs": 0.539,
+        "meanMs": 0.044,
+        "medianMs": 0.0466,
+        "p50Ms": 0.0466,
+        "p95Ms": 0.0689,
+        "p99Ms": 0.1875,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0546,
+        "coldStartMs": 0.0671,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "throughputChecksPerSec": 22575,
+      "totalExecutionDurationMs": 4.43,
+      "resourceUsage": {
+        "cpuPercent": 45.15,
+        "totalCpuMs": 16,
+        "heapUsedDeltaMb": -12.465,
+        "rssDeltaMb": 0.02
+      }
+    },
+    {
+      "scenarioId": "VEC-VAL-06",
+      "scenarioName": "Metadata Inconsistency Rejection",
+      "description": "Verifies rejection when model or version tags do not match production specifications",
+      "testedVectorCount": 1,
+      "iterations": 100,
+      "totalChecks": 100,
+      "expectedOutcome": "REJECTED",
+      "correctnessVerified": true,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0127,
+        "maxMs": 0.0657,
+        "meanMs": 0.0205,
+        "medianMs": 0.0165,
+        "p50Ms": 0.0165,
+        "p95Ms": 0.0401,
+        "p99Ms": 0.0422,
+        "isP99Reliable": true,
+        "stdDevMs": 0.009,
+        "coldStartMs": 0.0206,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "throughputChecksPerSec": 47799,
+      "totalExecutionDurationMs": 2.09,
+      "resourceUsage": {
+        "cpuPercent": 0,
+        "totalCpuMs": 0,
+        "heapUsedDeltaMb": 2.383,
+        "rssDeltaMb": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+Relational Database Concurrency Control, Storage Engines, and Transaction Processing
+
+ACID Properties and Write-Ahead Logging (WAL):
+Relational database management systems (RDBMS) guarantee reliable transaction execution through the four foundational ACID properties:
+- Atomicity: Every transaction is treated as an indivisible unit of work; either all constituent modifications are permanently applied, or the entire transaction is rolled back with zero observable side effects.
+- Consistency: A transaction transitions the database from one valid schema-compliant state to another, strictly satisfying all domain integrity constraints, foreign keys, and unique indexes.
+- Isolation: Concurrent transactions execute independently without mutual data corruption, presenting the illusion of serial execution.
+- Durability: Once a transaction commits, its modifications are permanently recorded in non-volatile persistent storage and survive unexpected system crashes, hardware resets, and power outages.
+Durability and Atomicity are primarily enforced via Write-Ahead Logging (WAL). Under WAL, any database page modification in RAM buffer pools must be written and synchronized (fsync) to an append-only log on disk before the modified data page can be written back to the primary database table file. Most industrial storage engines (including SQLite, PostgreSQL, and MySQL InnoDB) use the ARIES (Algorithms for Recovery and Isolation Exploiting Semantics) recovery protocol. ARIES operates in three sequential phases during restart recovery: Analysis phase (reconstructs the active transaction table and dirty page table from the latest checkpoint), Redo phase (repeats all logged actions forward from the oldest unwritten dirty page to restore the exact pre-crash state), and Undo phase (scans backward to reverse the modifications of all active uncommitted transactions, ensuring atomicity).
+
+ANSI SQL Isolation Levels and Concurrency Anomalies:
+Concurrent transaction execution introduces race conditions known as read and write phenomena. The ANSI SQL-92 standard defines four isolation levels ordered by increasing isolation guarantees:
+1. Read Uncommitted: Transactions can read modifications written by active concurrent transactions before they commit. Suffers from Dirty Reads (reading data that is later rolled back by the aborting transaction).
+2. Read Committed: Transactions only observe data committed prior to each query execution. Prevents dirty reads, but permits Non-Repeatable Reads (a query reading the same row twice within a single transaction observes conflicting values because a concurrent transaction committed modifications in between).
+3. Repeatable Read: Guarantees that any row read by a transaction cannot be modified by other transactions until completion. Prevents dirty reads and non-repeatable reads, but in standard locking implementations permits Phantom Reads (a query scanning a range of rows with a WHERE clause discovers newly inserted rows committed by a concurrent transaction upon re-executing the range query).
+4. Serializable: The strictest isolation level, guaranteeing that concurrent transactions produce the identical observable state as if executed sequentially one after another without overlap.
+Modern relational engines also identify Write Skew—an anomaly under Snapshot Isolation where two concurrent transactions read disjoint rows satisfying a joint integrity constraint, and each transaction commits modifications to separate rows that together violate the global constraint.
+
+Concurrency Control Mechanisms: Two-Phase Locking vs. MVCC:
+Databases employ two primary concurrency control models:
+1. Two-Phase Locking (2PL): A pessimistic concurrency control protocol dividing lock acquisition and release into two distinct monotonic phases:
+   - Growing Phase: The transaction acquires shared (S) locks for reading and exclusive (X) locks for writing, but cannot release any lock.
+   - Shrinking Phase: The transaction releases acquired locks, but cannot acquire any new lock.
+   Rigorous Two-Phase Locking (SS2PL) holds all exclusive and shared locks until transaction termination (COMMIT or ABORT), preventing cascading rollbacks. However, 2PL introduces severe lock contention and potential deadlock cycles between concurrent readers and writers.
+2. Multi-Version Concurrency Control (MVCC): An optimistic paradigm where reading transactions never block writing transactions, and writing transactions never block reading transactions. When a row is updated, the storage engine does not overwrite the row in-place; instead, it writes a new version of the row tagged with a transaction timestamp or Transaction ID (XID). In PostgreSQL, each table tuple header stores `xmin` (creating transaction ID) and `xmax` (deleting or replacing transaction ID). When a query executes, it takes a Snapshot containing the list of active transaction IDs. A row version is visible if and only if its `xmin` committed before the snapshot and its `xmax` is either unset or committed after the snapshot. Obsolete versions are periodically removed by the VACUUM background cleaner to prevent database table bloat.
+
+B+ Tree Index Storage and Physical File Organization:
+Primary and secondary indexes in relational databases are predominantly structured as balanced B+ Trees. Unlike standard B-Trees where keys and data records are stored in both internal and leaf nodes, a B+ Tree stores all data records or heap row pointers exclusively within leaf nodes. Internal nodes contain only routing keys and child node page pointers, maximizing the tree's fan-out (often hundreds of child pointers per 8KB or 16KB disk page) and keeping the total tree height small (typically 3 to 4 levels for millions of rows). Leaf nodes are connected as a doubly linked list, enabling highly efficient sequential range scans (`WHERE age BETWEEN 20 AND 30`) without requiring tree re-traversals. A Clustered Index (such as InnoDB's primary key index) physically arranges the primary table rows inside the B+ Tree leaf pages; a Secondary Index stores the indexed key value paired with the corresponding primary key or tuple ID.
+
+Relational Query Join Algorithms:
+When executing SQL joins across multiple tables, the query optimizer selects one of three core join algorithms:
+1. Nested Loop Join: For each outer row, the database scans the inner table. If the inner table possesses an index on the join column, Index Nested Loop Join achieves O(M * log N) time complexity.
+2. Hash Join: The optimizer builds an in-memory hash table over the join keys of the smaller build relation, then streams the larger probe relation, hashing its join key to find matching rows. Highly efficient for large unsorted equality joins (O(M + N)).
+3. Sort-Merge Join: Both relations are sorted on the join key (or scanned via pre-sorted indexes), then scanned in parallel using a single sequential merge pass. Ideal for large joined relations or queries requesting sorted output.
+

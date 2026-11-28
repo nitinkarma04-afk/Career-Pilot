@@ -1,0 +1,125 @@
+{
+  "benchmark": "Milestone 8.5.5 — RAG Load, Isolation & Concurrency Failure Benchmark",
+  "generatedAt": "2026-11-12T02:48:35.943Z",
+  "totalDurationMs": 109,
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-12T02:48:35.834Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 1158
+  },
+  "executionMode": "OFFLINE_SIMULATED_PIPELINE",
+  "scenarios": {
+    "multiUserIsolation": {
+      "scenario": "Multi-User Concurrent Isolation",
+      "usersTested": 5,
+      "requestsPerUser": 10,
+      "totalRequests": 50,
+      "totalElapsedMs": 3.82,
+      "crossUserLeakageDetected": false,
+      "leakageDetails": [],
+      "pass": true
+    },
+    "multiTurnConcurrency": {
+      "scenario": "Multi-Turn Conversation Concurrency",
+      "conversationsTested": 5,
+      "turnsPerConversation": 2,
+      "totalElapsedMs": 2.25,
+      "threadCounts": {
+        "000000000000000000000001": 4,
+        "000000000000000000000002": 4,
+        "000000000000000000000003": 4,
+        "000000000000000000000004": 4,
+        "000000000000000000000005": 4
+      },
+      "threadIntegrityPass": true,
+      "pass": true
+    },
+    "documentScopedConcurrency": {
+      "scenario": "Document-Scoped Concurrency",
+      "queriesExecuted": 20,
+      "documentsScoped": [
+        "65f000000000000000000001",
+        "65f000000000000000000002"
+      ],
+      "scopingLeakDetected": false,
+      "pass": true
+    },
+    "faultInjectionAndRollback": {
+      "scenario": "Fault Injection & Rollback Verification",
+      "testCases": [
+        {
+          "case": "Invalid document ID format",
+          "pass": true,
+          "statusCode": 400,
+          "message": "Invalid document ID format: \"not-a-valid-mongo-id\"."
+        },
+        {
+          "case": "Foreign document access",
+          "pass": true,
+          "statusCode": 403,
+          "message": "One or more selected documents do not exist or access is denied."
+        },
+        {
+          "case": "Rollback on persistence failure",
+          "pass": true,
+          "initialConvCount": 0,
+          "finalConvCount": 0,
+          "rollbackVerified": true
+        },
+        {
+          "case": "Empty evidence handling",
+          "pass": true,
+          "answer": "Based on the provided documents, there is insufficient information to answer this question. No relevant document chunks were found in your knowledge base.",
+          "citationsCount": 0
+        }
+      ],
+      "allPassed": true,
+      "pass": true
+    },
+    "highConcurrencyBurst": {
+      "scenario": "High-Concurrency Burst Load",
+      "burstSize": 50,
+      "totalElapsedMs": 17.42,
+      "throughputReqPerSec": 2870.51,
+      "stats": {
+        "sampleCount": 50,
+        "minMs": 15.8258,
+        "maxMs": 17.0069,
+        "meanMs": 16.4506,
+        "medianMs": 16.4688,
+        "p50Ms": 16.4688,
+        "p95Ms": 16.9444,
+        "p99Ms": 16.9945,
+        "isP99Reliable": false,
+        "stdDevMs": 0.3514,
+        "coldStartMs": null,
+        "warmupCount": 0,
+        "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+      },
+      "memory": {
+        "heapBeforeMb": 39.54,
+        "heapAfterMb": 30.45,
+        "deltaMb": -9.09
+      },
+      "pass": true
+    }
+  },
+  "summary": {
+    "allScenariosPassed": true,
+    "multiUserIsolationVerified": true,
+    "sessionIndependenceVerified": true,
+    "documentFilteringVerified": true,
+    "rollbackVerified": true,
+    "burstLoadHandled": true
+  }
+}

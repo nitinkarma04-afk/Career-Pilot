@@ -1,0 +1,319 @@
+{
+  "benchmark": "Milestone 8.5.4 — Retrieval Processing Benchmark",
+  "generatedAt": "2026-11-12T02:33:03.912Z",
+  "totalDurationMs": 39,
+  "environment": {
+    "benchmarkExecutionMode": "OFFLINE_LOCAL_MICROBENCHMARK",
+    "timestamp": "2026-11-12T02:33:03.874Z",
+    "nodeVersion": "v22.19.0",
+    "v8Version": "12.4.254.21-node.29",
+    "platform": "win32",
+    "osType": "Windows_NT",
+    "osRelease": "10.0.26300",
+    "architecture": "x64",
+    "cpuModel": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cpuCores": 8,
+    "cpuSpeedMhz": 1896,
+    "totalSystemMemoryMb": 8068,
+    "freeSystemMemoryMb": 1319
+  },
+  "modeDescription": {
+    "A": "Offline — in-memory fixture stubs only. NOT MongoDB or Qdrant performance.",
+    "B": "Live MongoDB — real DocumentChunk queries (NOT_RUN in this session).",
+    "C": "Live Qdrant — real vector search (NOT_RUN in this session)."
+  },
+  "scenarios": [
+    {
+      "scenarioId": "RET-PROC-01",
+      "label": "fetchOriginalChunks — 1 candidate (in-memory fixture)",
+      "mode": "A — Offline (in-memory fixture)",
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 2,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0117,
+        "maxMs": 3.109,
+        "meanMs": 0.058,
+        "medianMs": 0.0132,
+        "p50Ms": 0.0132,
+        "p95Ms": 0.0971,
+        "p99Ms": 0.5239,
+        "isP99Reliable": true,
+        "stdDevMs": 0.3117,
+        "coldStartMs": 2,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "candidateCount": 1,
+      "validChunksReturned": 1,
+      "missingCount": 0,
+      "deduplicatedCount": 0,
+      "throughputChunksPerSec": 17241.4
+    },
+    {
+      "scenarioId": "RET-PROC-02",
+      "label": "fetchOriginalChunks — 3 candidates (in-memory fixture)",
+      "mode": "A — Offline (in-memory fixture)",
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0106,
+        "maxMs": 0.0444,
+        "meanMs": 0.013,
+        "medianMs": 0.011,
+        "p50Ms": 0.011,
+        "p95Ms": 0.0226,
+        "p99Ms": 0.0324,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0051,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "candidateCount": 3,
+      "validChunksReturned": 3,
+      "missingCount": 0,
+      "deduplicatedCount": 0,
+      "throughputChunksPerSec": 230769.2
+    },
+    {
+      "scenarioId": "RET-PROC-03",
+      "label": "fetchOriginalChunks — 5 candidates (in-memory fixture)",
+      "mode": "A — Offline (in-memory fixture)",
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0153,
+        "maxMs": 0.0206,
+        "meanMs": 0.0156,
+        "medianMs": 0.0155,
+        "p50Ms": 0.0155,
+        "p95Ms": 0.0162,
+        "p99Ms": 0.018,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0006,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "candidateCount": 5,
+      "validChunksReturned": 5,
+      "missingCount": 0,
+      "deduplicatedCount": 0,
+      "throughputChunksPerSec": 320512.8
+    },
+    {
+      "scenarioId": "RET-PROC-04",
+      "label": "fetchOriginalChunks — 10 candidates (in-memory fixture)",
+      "mode": "A — Offline (in-memory fixture)",
+      "iterations": 100,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 100,
+        "minMs": 0.0267,
+        "maxMs": 0.1597,
+        "meanMs": 0.038,
+        "medianMs": 0.0402,
+        "p50Ms": 0.0402,
+        "p95Ms": 0.0589,
+        "p99Ms": 0.0788,
+        "isP99Reliable": true,
+        "stdDevMs": 0.0161,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 is statistically acceptable (sample size >= 100)"
+      },
+      "memoryDeltaMb": null,
+      "candidateCount": 10,
+      "validChunksReturned": 10,
+      "missingCount": 0,
+      "deduplicatedCount": 0,
+      "throughputChunksPerSec": 263157.9
+    },
+    {
+      "scenarioId": "RET-PROC-05",
+      "label": "fetchOriginalChunks — 25 candidates (in-memory fixture)",
+      "mode": "A — Offline (in-memory fixture)",
+      "iterations": 50,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 50,
+        "minMs": 0.0467,
+        "maxMs": 0.2683,
+        "meanMs": 0.0784,
+        "medianMs": 0.0793,
+        "p50Ms": 0.0793,
+        "p95Ms": 0.1158,
+        "p99Ms": 0.1993,
+        "isP99Reliable": false,
+        "stdDevMs": 0.0371,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=50 < 100)"
+      },
+      "memoryDeltaMb": null,
+      "candidateCount": 25,
+      "validChunksReturned": 25,
+      "missingCount": 0,
+      "deduplicatedCount": 0,
+      "throughputChunksPerSec": 318877.6
+    },
+    {
+      "scenarioId": "RET-PROC-06",
+      "label": "fetchOriginalChunks — 50 candidates (in-memory fixture)",
+      "mode": "A — Offline (in-memory fixture)",
+      "iterations": 30,
+      "warmupCount": 2,
+      "coldStartMs": 0,
+      "stats": {
+        "sampleCount": 30,
+        "minMs": 0.0885,
+        "maxMs": 0.1831,
+        "meanMs": 0.1135,
+        "medianMs": 0.102,
+        "p50Ms": 0.102,
+        "p95Ms": 0.1662,
+        "p99Ms": 0.1789,
+        "isP99Reliable": false,
+        "stdDevMs": 0.0274,
+        "coldStartMs": 0,
+        "warmupCount": 2,
+        "note": "p99 has limited statistical reliability due to small sample size (N=30 < 100)"
+      },
+      "memoryDeltaMb": null,
+      "candidateCount": 50,
+      "validChunksReturned": 50,
+      "missingCount": 0,
+      "deduplicatedCount": 0,
+      "throughputChunksPerSec": 440528.6
+    }
+  ],
+  "scalingVerifications": [
+    {
+      "scenarioId": "RET-PROC-01",
+      "candidateCount": 1,
+      "validChunksReturned": 1,
+      "missingCount": 0,
+      "rankingOrderPreserved": true,
+      "rankingOrderDetails": "Ranking order is preserved exactly (Qdrant order → returned chunk order)",
+      "allChunksHaveText": true,
+      "throughputChunksPerSec": 17241.4
+    },
+    {
+      "scenarioId": "RET-PROC-02",
+      "candidateCount": 3,
+      "validChunksReturned": 3,
+      "missingCount": 0,
+      "rankingOrderPreserved": true,
+      "rankingOrderDetails": "Ranking order is preserved exactly (Qdrant order → returned chunk order)",
+      "allChunksHaveText": true,
+      "throughputChunksPerSec": 230769.2
+    },
+    {
+      "scenarioId": "RET-PROC-03",
+      "candidateCount": 5,
+      "validChunksReturned": 5,
+      "missingCount": 0,
+      "rankingOrderPreserved": true,
+      "rankingOrderDetails": "Ranking order is preserved exactly (Qdrant order → returned chunk order)",
+      "allChunksHaveText": true,
+      "throughputChunksPerSec": 320512.8
+    },
+    {
+      "scenarioId": "RET-PROC-04",
+      "candidateCount": 10,
+      "validChunksReturned": 10,
+      "missingCount": 0,
+      "rankingOrderPreserved": true,
+      "rankingOrderDetails": "Ranking order is preserved exactly (Qdrant order → returned chunk order)",
+      "allChunksHaveText": true,
+      "throughputChunksPerSec": 263157.9
+    },
+    {
+      "scenarioId": "RET-PROC-05",
+      "candidateCount": 25,
+      "validChunksReturned": 25,
+      "missingCount": 0,
+      "rankingOrderPreserved": true,
+      "rankingOrderDetails": "Ranking order is preserved exactly (Qdrant order → returned chunk order)",
+      "allChunksHaveText": true,
+      "throughputChunksPerSec": 318877.6
+    },
+    {
+      "scenarioId": "RET-PROC-06",
+      "candidateCount": 50,
+      "validChunksReturned": 50,
+      "missingCount": 0,
+      "rankingOrderPreserved": true,
+      "rankingOrderDetails": "Ranking order is preserved exactly (Qdrant order → returned chunk order)",
+      "allChunksHaveText": true,
+      "throughputChunksPerSec": 440528.6
+    }
+  ],
+  "isolationVerifications": [
+    {
+      "check": "Wrong userId excluded",
+      "input": "5 points with mismatched userId",
+      "expected": "0 chunks returned",
+      "actual": "0 chunks returned, missingCount=5",
+      "pass": true
+    },
+    {
+      "check": "Mock embeddings excluded",
+      "input": "3 points with isMockEmbedding=true",
+      "expected": "0 chunks returned",
+      "actual": "0 chunks returned, missingCount=3",
+      "pass": true
+    },
+    {
+      "check": "Wrong embeddingModel excluded",
+      "input": "3 points with embeddingModel=deprecated-model-v0",
+      "expected": "0 chunks returned",
+      "actual": "0 chunks returned, missingCount=3",
+      "pass": true
+    },
+    {
+      "check": "Missing MongoDB records counted",
+      "input": "5 points, empty MongoDB stub",
+      "expected": "missingCount=5, 0 chunks returned",
+      "actual": "missingCount=5, 0 chunks returned",
+      "pass": true
+    }
+  ],
+  "allIsolationPassed": true,
+  "liveModeStatus": {
+    "modeB_mongodb": {
+      "status": "NOT_RUN",
+      "reason": "MongoDB port 27017 is not available in the current sandboxed environment. Run with a live MongoDB instance to obtain Mode B results."
+    },
+    "modeC_qdrant": {
+      "status": "NOT_RUN",
+      "reason": "Qdrant port 6333 is not available in the current sandboxed environment. Run with a live Qdrant service to obtain Mode C results."
+    }
+  },
+  "summary": {
+    "totalScenarios": 6,
+    "modesRun": [
+      "A"
+    ],
+    "modesSkipped": [
+      "B",
+      "C"
+    ],
+    "allScenariosPassed": true,
+    "allIsolationChecksPassed": true,
+    "minMeanMs": 0.013,
+    "maxMeanMs": 0.1135,
+    "candidateCountsTestedString": "1, 3, 5, 10, 25, 50"
+  }
+}
