@@ -192,3 +192,69 @@
 - [ ] `[P3]` Analytics dashboard for university career counselors to track cohort readiness
 - [ ] `[P3]` GitHub repository scanner for automatic project skill verification
 - [ ] `[P3]` LinkedIn profile URL importer
+
+
+<!-- add task  -->
+# CareerPilot AI — 20-Day Production Roadmap
+
+**Start Date:** November 28, 2026  
+**Target Completion:** December 17, 2026  
+**Goal:** Transition CareerPilot AI from prototype to a production-ready, industry-grade platform with zero dummy flows and live cloud deployment.
+
+---
+
+## Phase 1: Audit & Architecture (Days 1 – 2)
+**Focus:** Full system audit (Real vs. Dummy), API/DB schema freeze, and task tracking setup.
+
+- [x] **Day 1 (Setup):** Migrate to personal MongoDB Atlas, clean Git history, and push to personal GitHub repository.
+- [x] **Day 1 (Audit Part 1):** Verify Auth, Onboarding, Live Gemini Resume Analyzer, and audit `llmClient.js`, `skillGapService.js`, and `roadmapService.js`.
+- [x] **Day 1 (Audit Part 2):** Audit remaining modules (`dsaController.js`, `youtubeService.js`, `mentorController.js`, `interviewController.js`, `ragController.js`) to finalize the Real vs. Dummy matrix.
+- [ ] **Day 2:** Freeze MongoDB schemas and API contracts for all upgrades; clean up unused mock fallbacks where necessary.
+
+---
+
+## Phase 2: Dynamic Career Engine (Days 3 – 6)
+**Focus:** Replace hardcoded logic with live Gemini AI and real user progress tracking.
+
+- [ ] **Day 3:** Upgrade `roadmapService.js` to generate dynamic, role-specific roadmaps using live Gemini AI (`llmClient.generateJSON`).
+- [ ] **Day 4:** Connect `roadmapController.js` and `RoadmapPage.tsx` so new users start at 0% progress with real MongoDB persistence on task completion.
+- [ ] **Day 5:** Enhance `skillGapService.js` to support dynamic target job roles instead of static default arrays.
+- [ ] **Day 6:** End-to-end testing of Onboarding → Resume Analysis → Skill Gap → Dynamic Roadmap flow.
+
+---
+
+## Phase 3: Practice & Learning Modules (Days 7 – 10)
+**Focus:** Ensure DSA Practice and YouTube Courses work with real database persistence.
+
+- [ ] **Day 7:** Audit and fix DSA problem listing, filtering, and user submission/solved-status persistence.
+- [ ] **Day 8:** Verify and polish the DSA Assessment flow (`DsaAssessmentPage.tsx`) and AI feedback (`dsaFeedbackService.js`).
+- [ ] **Day 9:** Test and fix YouTube playlist import (`youtubeService.js`) and course creation flow.
+- [ ] **Day 10:** Verify lecture-by-lecture video progress tracking (`courseProgressService.js`) and database persistence.
+
+---
+
+## Phase 4: AI Assistants & Live RAG (Days 11 – 14)
+**Focus:** Stabilize AI Mentor, Mock Interviews, and connect live Qdrant Cloud for Document RAG.
+
+- [ ] **Day 11:** Verify AI Mentor (`MentorPage.tsx`) chat history persistence and real student profile context injection.
+- [ ] **Day 12:** Test and refine Mock Interview (`InterviewPage.tsx`) question generation and AI answer evaluation.
+- [ ] **Day 13:** Set up Qdrant Cloud (free tier), configure environment variables, and verify live document ingestion & chunking.
+- [ ] **Day 14:** End-to-end live testing of Document RAG Q&A (`DocumentAssistantPage.tsx`) with accurate source citations.
+
+---
+
+## Phase 5: Production Polish & Stability (Days 15 – 17)
+**Focus:** Industry-grade UI/UX, error handling, security, and real-time Dashboard sync.
+
+- [ ] **Day 15:** Sync `DashboardPage.tsx` readiness score and charts with real-time user data from all modules.
+- [ ] **Day 16:** Add clean loading skeletons, empty states, and user-friendly error toasts (for API timeouts/rate limits).
+- [ ] **Day 17:** Mobile responsiveness check, security/rate-limiter verification, and full TypeScript/build check (`npm run build`).
+
+---
+
+## Phase 6: Deployment & Launch Prep (Days 18 – 20)
+**Focus:** Live cloud hosting, production testing, and final documentation.
+
+- [ ] **Day 18:** Deploy backend to Render/Railway and configure production environment variables (Atlas, Gemini, Qdrant, CORS).
+- [ ] **Day 19:** Deploy frontend to Vercel and connect live backend API URL.
+- [ ] **Day 20:** Complete live end-to-end production testing (new user signup to full prep flow) and finalize project presentation/README.
