@@ -77,9 +77,9 @@ export const RadarChart: React.FC<RadarChartProps> = ({ data, size = 260 }) => {
         {/* Filled Data Polygon */}
         <polygon
           points={points}
-          fill="rgba(139, 92, 246, 0.35)"
-          stroke="#8b5cf6"
-          strokeWidth="2.5"
+          fill="rgba(16, 185, 129, 0.25)"
+          stroke="#10b981"
+          strokeWidth="2.2"
         />
 
         {/* Data Point Dots */}
@@ -90,9 +90,9 @@ export const RadarChart: React.FC<RadarChartProps> = ({ data, size = 260 }) => {
               key={i}
               cx={x}
               cy={y}
-              r="4"
-              fill="#c084fc"
-              stroke="#6d28d9"
+              r="3.8"
+              fill="#34d399"
+              stroke="#065f46"
               strokeWidth="2"
             />
           );
@@ -125,7 +125,7 @@ export const RadarChart: React.FC<RadarChartProps> = ({ data, size = 260 }) => {
                 x={labelX}
                 y={labelY + 8}
                 textAnchor={textAnchor}
-                className="fill-brand-400 text-[10px] font-bold"
+                className="fill-emerald-400 text-[10px] font-bold"
               >
                 {d.value}%
               </text>

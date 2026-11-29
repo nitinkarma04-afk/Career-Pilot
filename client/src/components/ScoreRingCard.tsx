@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Info, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface ScoreRingCardProps {
   title: string;
@@ -27,32 +27,32 @@ export const ScoreRingCard: React.FC<ScoreRingCardProps> = ({
 }) => {
   const percentage = Math.min(100, Math.max(0, (score / maxScore) * 100));
   const radius = 38;
-  const strokeWidth = 7;
+  const strokeWidth = 6.5;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   const themeMap = {
     emerald: {
       stroke: '#10b981',
-      strokeBg: '#064e3b',
+      strokeBg: 'rgba(16, 185, 129, 0.14)',
       statusColor: 'text-emerald-400',
       linkColor: 'text-emerald-400 hover:text-emerald-300',
     },
     sky: {
-      stroke: '#0284c7',
-      strokeBg: '#0c4a6e',
-      statusColor: 'text-sky-400',
-      linkColor: 'text-sky-400 hover:text-sky-300',
+      stroke: '#2dd4bf',
+      strokeBg: 'rgba(45, 212, 191, 0.14)',
+      statusColor: 'text-teal-300',
+      linkColor: 'text-teal-300 hover:text-teal-200',
     },
     purple: {
-      stroke: '#a855f7',
-      strokeBg: '#581c87',
-      statusColor: 'text-purple-400',
-      linkColor: 'text-purple-400 hover:text-purple-300',
+      stroke: '#34d399',
+      strokeBg: 'rgba(52, 211, 153, 0.14)',
+      statusColor: 'text-emerald-300',
+      linkColor: 'text-emerald-300 hover:text-emerald-200',
     },
     amber: {
       stroke: '#f59e0b',
-      strokeBg: '#78350f',
+      strokeBg: 'rgba(245, 158, 11, 0.14)',
       statusColor: 'text-amber-400',
       linkColor: 'text-amber-400 hover:text-amber-300',
     },
@@ -61,19 +61,16 @@ export const ScoreRingCard: React.FC<ScoreRingCardProps> = ({
   const theme = themeMap[colorTheme];
 
   return (
-    <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800/80 shadow-lg flex flex-col justify-between hover:border-slate-700/80 transition-all">
-      {/* Title with Info Icon */}
+    <div className="emerald-rim-card p-5 rounded-2xl bg-[#111113]/90 backdrop-blur-md border border-white/10 hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-          {title} <Info className="w-3.5 h-3.5 text-slate-500 hover:text-slate-400 cursor-pointer" />
+        <h3 className="text-xs font-semibold tracking-tight text-zinc-300">
+          {title}
         </h3>
       </div>
 
-      {/* Circle Ring & Text Details Side by Side */}
       <div className="flex items-center gap-4 my-1">
-        {/* SVG Ring */}
-        <div className="relative w-22 h-22 flex-shrink-0 flex items-center justify-center">
-          <svg className="w-22 h-22 -rotate-90 transform" viewBox="0 0 100 100">
+        <div className="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
+          <svg className="w-20 h-20 -rotate-90 transform" viewBox="0 0 100 100">
             <circle
               cx="50"
               cy="50"
@@ -96,19 +93,22 @@ export const ScoreRingCard: React.FC<ScoreRingCardProps> = ({
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-xl font-extrabold text-white leading-none">{score}</span>
-            {isPercentage ? (
-              <span className="text-[10px] font-semibold text-slate-400">%</span>
-            ) : (
-              <span className="text-[9px] font-semibold text-slate-400">/100</span>
-            )}
+            <span className="text-lg font-bold text-zinc-50 leading-none">
+              {score}
+            </span>
+            <span className="text-[9px] font-medium text-zinc-400 mt-0.5">
+              {isPercentage ? '%' : '/100'}
+            </span>
           </div>
         </div>
 
-        {/* Text Right Column */}
         <div className="flex-1 min-w-0">
-          <p className={`text-sm font-bold ${theme.statusColor} truncate`}>{statusText}</p>
-          <p className="text-[11px] text-slate-400 mt-1 leading-snug line-clamp-2">{subtext}</p>
+          <p className={`text-sm font-bold ${theme.statusColor} truncate`}>
+            {statusText}
+          </p>
+          <p className="text-[11px] text-zinc-400 mt-1 leading-snug line-clamp-2">
+            {subtext}
+          </p>
           <Link
             to={linkTo}
             className={`mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold ${theme.linkColor} transition-colors`}

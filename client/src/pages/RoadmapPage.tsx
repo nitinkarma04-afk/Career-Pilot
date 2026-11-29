@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sidebar } from '../components/Sidebar';
 import { Navbar } from '../components/Navbar';
+import { NextStepBanner, StagePill } from '../components/common/NextStepBanner';
 import { Map, CheckCircle2, Clock, Sparkles, RefreshCw } from 'lucide-react';
 import { Badge } from '../components/Badge';
 import api from '../services/api';
@@ -61,24 +62,25 @@ export const RoadmapPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex text-slate-100">
+    <div className="min-h-screen bg-[#09090B] flex text-zinc-100">
       <Sidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <Navbar title="Personalized Roadmap" subtitle="Adaptive week-by-week learning plan tailored to your skill gaps and DSA performance" />
 
         <main className="p-6 max-w-5xl mx-auto w-full space-y-6">
+          <StagePill step={3} label="Adaptive Learning Plan" />
           {roadmap && (
             <>
               {/* Header Progress Card */}
-              <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
+              <div className="p-6 rounded-2xl bg-gradient-to-r from-zinc-950 via-emerald-950/40 to-zinc-950 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold mb-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold mb-2">
                     <Map className="w-3.5 h-3.5" /> Target: {roadmap.targetRole}
                   </div>
                   <h2 className="text-xl font-bold text-white">Roadmap Completion: {roadmap.overallProgress}%</h2>
-                  <div className="w-64 h-2 rounded-full bg-slate-800 overflow-hidden mt-3">
+                  <div className="w-64 h-2 rounded-full bg-zinc-800 overflow-hidden mt-3">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-brand-500 via-sky-400 to-emerald-400 transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-400 to-emerald-400 transition-all duration-500"
                       style={{ width: `${roadmap.overallProgress}%` }}
                     />
                   </div>
@@ -86,7 +88,7 @@ export const RoadmapPage: React.FC = () => {
 
                 <button
                   onClick={handleRegenerate}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-slate-700 text-xs font-semibold text-white flex items-center gap-2"
                 >
                   <RefreshCw className="w-3.5 h-3.5" /> Regenerate Roadmap
                 </button>
@@ -96,10 +98,10 @@ export const RoadmapPage: React.FC = () => {
               <div className="space-y-6">
                 {roadmap.weeks.map((week) => (
                   <div key={week.weekNumber} className="p-6 rounded-2xl glass-panel space-y-4">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
                       <div>
                         <h3 className="text-base font-bold text-white">{week.title}</h3>
-                        <p className="text-xs text-slate-400 mt-0.5">{week.description}</p>
+                        <p className="text-xs text-zinc-400 mt-0.5">{week.description}</p>
                       </div>
                       <Badge variant={week.status}>{week.status.replace('_', ' ')}</Badge>
                     </div>
@@ -110,8 +112,8 @@ export const RoadmapPage: React.FC = () => {
                           key={task.taskId}
                           className={`p-4 rounded-xl border transition-all flex items-start justify-between gap-4 ${
                             task.status === 'completed'
-                              ? 'bg-slate-900/30 border-slate-800/60 opacity-80'
-                              : 'bg-slate-900/80 border-slate-700/80 hover:border-brand-500/40'
+                              ? 'bg-[#111113]/30 border-white/10/60 opacity-80'
+                              : 'bg-zinc-950/80 border-white/15 hover:border-emerald-500/40'
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -121,7 +123,7 @@ export const RoadmapPage: React.FC = () => {
                               className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
                                 task.status === 'completed'
                                   ? 'bg-emerald-500 border-emerald-500 text-white'
-                                  : 'border-slate-600 hover:border-brand-400 bg-slate-950'
+                                  : 'border-zinc-600 hover:border-emerald-400 bg-[#09090B]'
                               }`}
                             >
                               {task.status === 'completed' && <CheckCircle2 className="w-4 h-4" />}
@@ -129,19 +131,19 @@ export const RoadmapPage: React.FC = () => {
 
                             <div>
                               <div className="flex items-center gap-2">
-                                <h4 className={`text-sm font-bold ${task.status === 'completed' ? 'line-through text-slate-400' : 'text-slate-100'}`}>
+                                <h4 className={`text-sm font-bold ${task.status === 'completed' ? 'line-through text-zinc-400' : 'text-zinc-100'}`}>
                                   {task.title}
                                 </h4>
                                 <Badge variant={task.priority}>{task.priority}</Badge>
-                                <span className="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400 font-medium">
+                                <span className="px-2 py-0.5 rounded bg-zinc-800 text-[10px] text-zinc-400 font-medium">
                                   {task.category}
                                 </span>
                               </div>
-                              <p className="text-xs text-slate-400 mt-1">{task.description}</p>
+                              <p className="text-xs text-zinc-400 mt-1">{task.description}</p>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 text-xs text-slate-400 flex-shrink-0">
+                          <div className="flex items-center gap-2 text-xs text-zinc-400 flex-shrink-0">
                             <Clock className="w-3.5 h-3.5" />
                             <span>{task.estimatedTime}</span>
                           </div>
@@ -153,6 +155,14 @@ export const RoadmapPage: React.FC = () => {
               </div>
             </>
           )}
+
+          <NextStepBanner
+            description="Ready to test what you've learned? Practice coding problems or take a mock interview."
+            secondaryLabel="Practice DSA"
+            secondaryTo="/dsa"
+            primaryLabel="Start Mock Interview"
+            primaryTo="/interview"
+          />
         </main>
       </div>
     </div>

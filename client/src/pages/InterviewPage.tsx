@@ -58,7 +58,7 @@ export const InterviewPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex text-slate-100">
+    <div className="min-h-screen bg-[#09090B] flex text-zinc-100">
       <Sidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <Navbar title="AI Mock Interview" subtitle="Role-specific interview simulator with AI technical & communication evaluation" />
@@ -72,20 +72,20 @@ export const InterviewPage: React.FC = () => {
                   <MessageSquare className="w-6 h-6" />
                 </div>
                 <h2 className="text-xl font-bold text-white">Start AI Mock Interview</h2>
-                <p className="text-xs text-slate-400">Configure parameters to generate role-tailored technical questions.</p>
+                <p className="text-xs text-zinc-400">Configure parameters to generate role-tailored technical questions.</p>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">Interview Type</label>
+                  <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Interview Type</label>
                   <div className="grid grid-cols-2 gap-3">
                     <button
                       type="button"
                       onClick={() => setType('Technical')}
                       className={`p-3 rounded-xl border text-xs font-semibold text-center transition-all ${
                         type === 'Technical'
-                          ? 'bg-brand-600/20 border-brand-500 text-brand-300'
-                          : 'bg-slate-900 border-slate-800 text-slate-400'
+                          ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                          : 'bg-[#111113] border-white/10 text-zinc-400'
                       }`}
                     >
                       Technical Interview
@@ -95,8 +95,8 @@ export const InterviewPage: React.FC = () => {
                       onClick={() => setType('Behavioral')}
                       className={`p-3 rounded-xl border text-xs font-semibold text-center transition-all ${
                         type === 'Behavioral'
-                          ? 'bg-brand-600/20 border-brand-500 text-brand-300'
-                          : 'bg-slate-900 border-slate-800 text-slate-400'
+                          ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                          : 'bg-[#111113] border-white/10 text-zinc-400'
                       }`}
                     >
                       Behavioral Interview
@@ -105,7 +105,7 @@ export const InterviewPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">Difficulty Level</label>
+                  <label className="block text-xs font-semibold text-zinc-300 mb-1.5">Difficulty Level</label>
                   <div className="grid grid-cols-3 gap-3">
                     {(['Entry', 'Mid', 'Senior'] as const).map((d) => (
                       <button
@@ -114,8 +114,8 @@ export const InterviewPage: React.FC = () => {
                         onClick={() => setDifficulty(d)}
                         className={`p-3 rounded-xl border text-xs font-semibold text-center transition-all ${
                           difficulty === d
-                            ? 'bg-brand-600/20 border-brand-500 text-brand-300'
-                            : 'bg-slate-900 border-slate-800 text-slate-400'
+                            ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                            : 'bg-[#111113] border-white/10 text-zinc-400'
                         }`}
                       >
                         {d} Level
@@ -127,7 +127,7 @@ export const InterviewPage: React.FC = () => {
                 <button
                   onClick={handleStartInterview}
                   disabled={loading}
-                  className="w-full py-3.5 rounded-xl gradient-button text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-brand-500/20"
+                  className="w-full py-3.5 rounded-xl gradient-button text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -140,31 +140,31 @@ export const InterviewPage: React.FC = () => {
           ) : session.status === 'completed' ? (
             /* Evaluation Results Screen */
             <div className="space-y-6">
-              <div className="p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-brand-950/40 to-slate-900 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+              <div className="p-8 rounded-2xl bg-gradient-to-r from-zinc-950 via-emerald-950/35 to-zinc-950 border border-emerald-500/25 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
                 <div className="flex items-center gap-4">
-                  <div className="w-20 h-20 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
                     <Trophy className="w-8 h-8 text-amber-400" />
                   </div>
                   <div>
                     <h2 className="text-2xl font-bold text-white">Interview Evaluated</h2>
-                    <p className="text-xs text-slate-400 mt-1">Role: {session.targetRole} | {session.type}</p>
+                    <p className="text-xs text-zinc-400 mt-1">Role: {session.targetRole} | {session.type}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-6 text-center">
                   <div>
-                    <span className="text-2xl font-extrabold text-brand-300">{session.technicalScore}</span>
-                    <span className="block text-[10px] text-slate-400 font-semibold uppercase">Technical</span>
+                    <span className="text-2xl font-extrabold text-emerald-300">{session.technicalScore}</span>
+                    <span className="block text-[10px] text-zinc-400 font-semibold uppercase">Technical</span>
                   </div>
-                  <div className="w-px h-8 bg-slate-800" />
+                  <div className="w-px h-8 bg-zinc-800" />
                   <div>
-                    <span className="text-2xl font-extrabold text-sky-300">{session.communicationScore}</span>
-                    <span className="block text-[10px] text-slate-400 font-semibold uppercase">Communication</span>
+                    <span className="text-2xl font-extrabold text-teal-300 tabular-nums">{session.communicationScore}</span>
+                    <span className="block text-[10px] text-zinc-400 font-semibold uppercase">Communication</span>
                   </div>
-                  <div className="w-px h-8 bg-slate-800" />
+                  <div className="w-px h-8 bg-zinc-800" />
                   <div>
                     <span className="text-2xl font-extrabold text-emerald-400">{session.overallScore}</span>
-                    <span className="block text-[10px] text-slate-400 font-semibold uppercase">Overall</span>
+                    <span className="block text-[10px] text-zinc-400 font-semibold uppercase">Overall</span>
                   </div>
                 </div>
               </div>
@@ -177,7 +177,7 @@ export const InterviewPage: React.FC = () => {
                   </h4>
                   <ul className="space-y-2">
                     {session.strengths.map((str, idx) => (
-                      <li key={idx} className="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                      <li key={idx} className="text-xs text-zinc-300 bg-[#111113]/75 p-2.5 rounded-lg border border-white/10">
                         {str}
                       </li>
                     ))}
@@ -190,7 +190,7 @@ export const InterviewPage: React.FC = () => {
                   </h4>
                   <ul className="space-y-2">
                     {session.improvementSuggestions.map((imp, idx) => (
-                      <li key={idx} className="text-xs text-slate-300 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                      <li key={idx} className="text-xs text-zinc-300 bg-[#111113]/75 p-2.5 rounded-lg border border-white/10">
                         {imp}
                       </li>
                     ))}
@@ -219,14 +219,14 @@ export const InterviewPage: React.FC = () => {
                 {session.questions.map((q, idx) => (
                   <div key={q.questionId} className="p-6 rounded-2xl glass-panel space-y-4">
                     <div className="flex items-start gap-3">
-                      <span className="w-7 h-7 rounded-lg bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-bold flex items-center justify-center flex-shrink-0">
+                      <span className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-bold flex items-center justify-center flex-shrink-0">
                         Q{idx + 1}
                       </span>
                       <div>
                         <h4 className="text-sm font-bold text-white">{q.question}</h4>
                         <div className="flex flex-wrap gap-1.5 mt-2">
                           {q.expectedConcepts?.map((c, cIdx) => (
-                            <span key={cIdx} className="px-2 py-0.5 rounded bg-slate-900 text-[10px] text-slate-400 border border-slate-800 font-medium">
+                            <span key={cIdx} className="px-2 py-0.5 rounded bg-[#111113] text-[10px] text-zinc-400 border border-white/10 font-medium">
                               Concept: {c}
                             </span>
                           ))}
@@ -239,7 +239,7 @@ export const InterviewPage: React.FC = () => {
                       value={answers[q.questionId] || ''}
                       onChange={(e) => handleAnswerChange(q.questionId, e.target.value)}
                       placeholder="Type your response here..."
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-brand-400"
+                      className="w-full px-4 py-3 rounded-xl bg-[#111113] border border-white/15 text-sm text-white focus:outline-none focus:border-emerald-500/60"
                     />
                   </div>
                 ))}
@@ -249,7 +249,7 @@ export const InterviewPage: React.FC = () => {
                 <button
                   onClick={handleSubmitInterview}
                   disabled={evaluating}
-                  className="gradient-button px-8 py-3 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-brand-500/20"
+                  className="gradient-button px-8 py-3 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-emerald-500/20"
                 >
                   {evaluating ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

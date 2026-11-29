@@ -140,12 +140,12 @@ export const CourseDetailsPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex text-slate-100">
+      <div className="min-h-screen bg-[#09090B] flex text-zinc-100">
         <Sidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar title="Course Details" />
-          <div className="p-12 flex flex-col items-center justify-center text-slate-400 space-y-3">
-            <RefreshCw className="w-8 h-8 text-brand-500 animate-spin" />
+          <div className="p-12 flex flex-col items-center justify-center text-zinc-400 space-y-3">
+            <RefreshCw className="w-8 h-8 text-emerald-500 animate-spin" />
             <p className="text-xs font-semibold">Loading course and lessons...</p>
           </div>
         </div>
@@ -155,18 +155,18 @@ export const CourseDetailsPage: React.FC = () => {
 
   if (!course) {
     return (
-      <div className="min-h-screen bg-slate-950 flex text-slate-100">
+      <div className="min-h-screen bg-[#09090B] flex text-zinc-100">
         <Sidebar />
         <div className="flex-1 flex flex-col min-w-0">
           <Navbar title="Course Not Found" />
           <div className="p-12 text-center max-w-md mx-auto space-y-4">
             <h2 className="text-lg font-bold text-white">Course Not Found</h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-zinc-400">
               The course you are looking for may have been removed or is inaccessible.
             </p>
             <Link
               to="/courses"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-semibold"
             >
               <ArrowLeft className="w-4 h-4" /> Back to My Learning Hub
             </Link>
@@ -177,7 +177,7 @@ export const CourseDetailsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 flex text-slate-100">
+    <div className="min-h-screen bg-[#09090B] flex text-zinc-100">
       <Sidebar />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -188,17 +188,17 @@ export const CourseDetailsPage: React.FC = () => {
           <div>
             <Link
               to="/courses"
-              className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Back to My Learning Hub
             </Link>
           </div>
 
           {/* Hero Banner Card */}
-          <div className="p-6 sm:p-7 rounded-2xl glass-panel border border-slate-800/80 shadow-2xl relative overflow-hidden">
+          <div className="p-6 sm:p-7 rounded-2xl glass-panel border border-white/10 shadow-2xl relative overflow-hidden">
             <div className="flex flex-col lg:flex-row items-start gap-6">
               {/* Thumbnail */}
-              <div className="w-full sm:w-64 aspect-video rounded-xl overflow-hidden bg-slate-900 border border-slate-700/80 flex-shrink-0 relative">
+              <div className="w-full sm:w-64 aspect-video rounded-xl overflow-hidden bg-[#111113] border border-white/15 flex-shrink-0 relative">
                 <img
                   src={course.thumbnailUrl || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80'}
                   alt={course.title}
@@ -227,7 +227,7 @@ export const CourseDetailsPage: React.FC = () => {
                 </h1>
 
                 {course.description && (
-                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
                     {course.description}
                   </p>
                 )}
@@ -235,20 +235,20 @@ export const CourseDetailsPage: React.FC = () => {
                 {/* Progress Metric Bar */}
                 <div className="pt-2">
                   <div className="flex items-center justify-between text-xs mb-1.5">
-                    <span className="text-slate-400 font-medium">Curriculum Progress</span>
+                    <span className="text-zinc-400 font-medium">Curriculum Progress</span>
                     <span className="font-bold text-white">{progressPercentage}% Completed</span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-brand-500 via-sky-400 to-emerald-400 transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-400 to-emerald-400 transition-all duration-500"
                       style={{ width: `${progressPercentage}%` }}
                     />
                   </div>
 
                   {/* Counters */}
-                  <div className="flex items-center gap-4 text-xs text-slate-400 mt-2.5 font-medium">
+                  <div className="flex items-center gap-4 text-xs text-zinc-400 mt-2.5 font-medium">
                     <span className="flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-brand-400" /> {totalLessons} Lessons
+                      <BookOpen className="w-3.5 h-3.5 text-emerald-400" /> {totalLessons} Lessons
                     </span>
                     <span className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> {completedLessons} Completed
@@ -264,7 +264,7 @@ export const CourseDetailsPage: React.FC = () => {
                   {nextVideo && (
                     <button
                       onClick={() => navigate(`/courses/${course._id}/learn/${nextVideo.videoId}`)}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-600 hover:opacity-95 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-brand-500/25 active:scale-[0.98] transition-all"
+                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-500 to-teal-400 hover:opacity-95 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-[0.98] transition-all"
                     >
                       <Play className="w-4 h-4 fill-white" />
                       <span>{completedLessons === 0 ? 'Start Course Now' : 'Continue Learning'}</span>
@@ -274,9 +274,9 @@ export const CourseDetailsPage: React.FC = () => {
                   <button
                     onClick={handleRefresh}
                     disabled={refreshing}
-                    className="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors"
+                    className="px-3.5 py-2.5 rounded-xl bg-[#111113] hover:bg-zinc-800 border border-white/15 text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-brand-400' : ''}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-emerald-400' : ''}`} />
                     <span>Refresh Playlist</span>
                   </button>
 
@@ -284,7 +284,7 @@ export const CourseDetailsPage: React.FC = () => {
                     href={course.playlistUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors"
+                    className="px-3.5 py-2.5 rounded-xl bg-[#111113] hover:bg-zinc-800 border border-white/15 text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>YouTube</span>
@@ -307,22 +307,22 @@ export const CourseDetailsPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <CheckSquare className="w-4 h-4 text-brand-400" /> Lesson Checklist
+                  <CheckSquare className="w-4 h-4 text-emerald-400" /> Lesson Checklist
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-zinc-400 mt-0.5">
                   Check off videos as you master each concept. Click any lesson to enter distraction-free mode.
                 </p>
               </div>
 
               {/* Search input */}
               <div className="relative w-full sm:w-64">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Filter lessons..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-brand-500 text-xs text-white placeholder-slate-500 outline-none"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#111113] border border-white/15 focus:border-emerald-500 text-xs text-white placeholder:text-zinc-500 outline-none"
                 />
               </div>
             </div>
@@ -335,8 +335,8 @@ export const CourseDetailsPage: React.FC = () => {
                   onClick={() => setLessonFilter(filter)}
                   className={`px-3 py-1 rounded-lg font-medium transition-colors ${
                     lessonFilter === filter
-                      ? 'bg-brand-600 text-white font-semibold shadow'
-                      : 'bg-slate-900 text-slate-400 hover:text-slate-200'
+                      ? 'bg-emerald-500 text-white font-semibold shadow'
+                      : 'bg-[#111113] text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
                   {filter === 'all'
@@ -359,10 +359,10 @@ export const CourseDetailsPage: React.FC = () => {
                     key={lesson.videoId}
                     className={`p-3.5 rounded-2xl border transition-all duration-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 ${
                       lesson.isCompleted
-                        ? 'bg-slate-900/40 border-slate-800/60 opacity-80'
+                        ? 'bg-zinc-950/60 border-white/10/60 opacity-80'
                         : isCurrent
-                        ? 'bg-slate-900/90 border-brand-500/40 shadow-lg shadow-brand-500/10'
-                        : 'bg-slate-900/70 border-slate-800/80 hover:border-slate-700'
+                        ? 'bg-[#111113]/90 border-emerald-500/40 shadow-lg shadow-emerald-500/10'
+                        : 'bg-[#111113]/70 border-white/10 hover:border-white/15'
                     }`}
                   >
                     {/* Left: Checkbox + Position + Thumbnail + Title */}
@@ -371,25 +371,25 @@ export const CourseDetailsPage: React.FC = () => {
                       <button
                         onClick={() => handleToggleLessonComplete(lesson)}
                         disabled={isToggling}
-                        className="flex-shrink-0 p-1 text-slate-400 hover:text-emerald-400 transition-colors"
+                        className="flex-shrink-0 p-1 text-zinc-400 hover:text-emerald-400 transition-colors"
                         title={lesson.isCompleted ? 'Mark incomplete' : 'Mark completed'}
                       >
                         {lesson.isCompleted ? (
                           <CheckCircle2 className="w-5 h-5 text-emerald-400 fill-emerald-500/20" />
                         ) : (
-                          <Circle className="w-5 h-5 text-slate-500 hover:text-slate-300" />
+                          <Circle className="w-5 h-5 text-zinc-500 hover:text-zinc-300" />
                         )}
                       </button>
 
                       {/* Position Index */}
-                      <span className="text-xs font-mono font-bold text-slate-500 w-6 flex-shrink-0">
+                      <span className="text-xs font-mono font-bold text-zinc-500 w-6 flex-shrink-0">
                         #{String(lesson.position || idx + 1).padStart(2, '0')}
                       </span>
 
                       {/* Mini Thumbnail with Duration Overlay */}
                       <div
                         onClick={() => navigate(`/courses/${course._id}/learn/${lesson.videoId}`)}
-                        className="relative w-24 aspect-video rounded-lg overflow-hidden bg-slate-950 flex-shrink-0 cursor-pointer group/thumb border border-slate-800"
+                        className="relative w-24 aspect-video rounded-lg overflow-hidden bg-[#09090B] flex-shrink-0 cursor-pointer group/thumb border border-white/10"
                       >
                         <img
                           src={lesson.thumbnailUrl || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=300&q=80'}
@@ -399,7 +399,7 @@ export const CourseDetailsPage: React.FC = () => {
                         <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity">
                           <Play className="w-4 h-4 fill-white text-white drop-shadow" />
                         </div>
-                        <span className="absolute bottom-1 right-1 text-[9px] font-mono font-bold bg-black/80 px-1 py-0.2 rounded text-slate-300">
+                        <span className="absolute bottom-1 right-1 text-[9px] font-mono font-bold bg-black/80 px-1 py-0.2 rounded text-zinc-300">
                           {lesson.durationFormatted || '00:00'}
                         </span>
                       </div>
@@ -409,20 +409,20 @@ export const CourseDetailsPage: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <h4
                             onClick={() => navigate(`/courses/${course._id}/learn/${lesson.videoId}`)}
-                            className={`text-xs font-bold truncate cursor-pointer hover:text-brand-400 transition-colors ${
-                              lesson.isCompleted ? 'text-slate-400 line-through' : 'text-white'
+                            className={`text-xs font-bold truncate cursor-pointer hover:text-emerald-400 transition-colors ${
+                              lesson.isCompleted ? 'text-zinc-400 line-through' : 'text-white'
                             }`}
                           >
                             {lesson.title}
                           </h4>
                           {isCurrent && (
-                            <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-brand-500/20 text-brand-300 border border-brand-500/30 flex-shrink-0">
+                            <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex-shrink-0">
                               Last Studied
                             </span>
                           )}
                         </div>
                         {lesson.description && (
-                          <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
+                          <p className="text-[11px] text-zinc-400 line-clamp-1 mt-0.5">
                             {lesson.description}
                           </p>
                         )}
@@ -435,8 +435,8 @@ export const CourseDetailsPage: React.FC = () => {
                         onClick={() => navigate(`/courses/${course._id}/learn/${lesson.videoId}`)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                           isCurrent
-                            ? 'bg-brand-600 hover:bg-brand-500 text-white shadow-md shadow-brand-600/30'
-                            : 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white'
+                            ? 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-md shadow-emerald-500/30'
+                            : 'bg-zinc-800 hover:bg-slate-700 text-zinc-300 hover:text-white'
                         }`}
                       >
                         <Play className="w-3 h-3 fill-current" />
@@ -448,7 +448,7 @@ export const CourseDetailsPage: React.FC = () => {
               })}
 
               {filteredLessons.length === 0 && (
-                <div className="p-8 text-center text-slate-400 text-xs">
+                <div className="p-8 text-center text-zinc-400 text-xs">
                   No lessons found matching your filter criteria.
                 </div>
               )}

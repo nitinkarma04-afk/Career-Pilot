@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Sidebar } from '../components/Sidebar';
 import { Navbar } from '../components/Navbar';
+import { NextStepBanner, StagePill } from '../components/common/NextStepBanner';
 import {
   Upload,
   FileText,
@@ -272,12 +273,12 @@ export const ResumePage: React.FC = () => {
 
   const getScoreRating = (score: number) => {
     if (score >= 80) return { label: 'Excellent ATS Fit', color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/30' };
-    if (score >= 65) return { label: 'Good Baseline', color: 'text-brand-300', bg: 'bg-brand-500/10 border-brand-500/30' };
+    if (score >= 65) return { label: 'Good Baseline', color: 'text-emerald-300', bg: 'bg-emerald-500/10 border-emerald-500/30' };
     return { label: 'Needs Improvement', color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/30' };
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex text-slate-100">
+    <div className="min-h-screen bg-[#09090B] flex text-zinc-100">
       <Sidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <Navbar
@@ -287,18 +288,21 @@ export const ResumePage: React.FC = () => {
 
         <main className="p-6 max-w-6xl mx-auto w-full space-y-6">
           {/* Top Control Bar with History Trigger */}
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xl font-bold text-white tracking-tight">AI Resume Diagnostic Suite</h2>
-              <p className="text-xs text-slate-400">
-                Deterministic ATS evaluation combined with optional role-tailored matching.
-              </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-2">
+              <StagePill step={1} label="Resume Diagnostic" />
+              <div>
+                <h2 className="text-xl font-bold text-white tracking-tight">AI Resume Diagnostic Suite</h2>
+                <p className="text-xs text-zinc-400">
+                  Deterministic ATS evaluation combined with optional role-tailored matching.
+                </p>
+              </div>
             </div>
             <button
               onClick={() => setShowHistoryModal(!showHistoryModal)}
-              className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-2 transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#111113] border border-white/10 hover:border-white/15 text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-2 transition-colors"
             >
-              <History className="w-4 h-4 text-brand-400" />
+              <History className="w-4 h-4 text-emerald-400" />
               <span>Analysis History ({history.length})</span>
             </button>
           </div>
@@ -323,13 +327,13 @@ export const ResumePage: React.FC = () => {
           )}
 
           {/* Upload Card */}
-          <div className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-5">
+          <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-5">
             <div>
               <h3 className="text-base font-bold text-white mb-1 flex items-center gap-2">
-                <Upload className="w-4 h-4 text-brand-400" />
+                <Upload className="w-4 h-4 text-emerald-400" />
                 Upload PDF Resume for Analysis
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-400">
                 Supported format: Text-based PDF (up to 5MB). The system extracts sections, checks keyword density, and computes an explainable ATS score.
               </p>
             </div>
@@ -344,8 +348,8 @@ export const ResumePage: React.FC = () => {
                   onClick={() => fileInputRef.current?.click()}
                   className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all ${
                     isDragging
-                      ? 'border-brand-400 bg-brand-500/10'
-                      : 'border-slate-700/80 hover:border-brand-500/50 bg-slate-900/50'
+                      ? 'border-emerald-400 bg-emerald-500/10'
+                      : 'border-emerald-500/35 bg-emerald-500/[0.03] hover:border-emerald-400/60 hover:bg-emerald-500/[0.06]'
                   }`}
                 >
                   <input
@@ -357,33 +361,33 @@ export const ResumePage: React.FC = () => {
                     id="resume-file-input"
                   />
                   <div className="flex flex-col items-center justify-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center">
-                      <FileText className="w-6 h-6 text-brand-400" />
+                    <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+                      <FileText className="w-6 h-6 text-emerald-400" />
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-slate-200">
-                        Drag and drop your PDF resume here, or <span className="text-brand-400 underline">browse files</span>
+                      <p className="text-xs font-semibold text-zinc-200">
+                        Drag and drop your PDF resume here, or <span className="text-emerald-400 underline">browse files</span>
                       </p>
-                      <p className="text-[11px] text-slate-500 mt-1">PDF format only • Maximum file size 5MB</p>
+                      <p className="text-[11px] text-zinc-500 mt-1">PDF format only • Maximum file size 5MB</p>
                     </div>
                   </div>
                 </div>
               ) : (
                 /* Selected File Card */
-                <div className="p-4 rounded-xl bg-slate-900/90 border border-brand-500/30 flex items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-[#111113]/90 border border-emerald-500/30 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/40 flex items-center justify-center flex-shrink-0">
-                      <FileCheck2 className="w-5 h-5 text-brand-300" />
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center flex-shrink-0">
+                      <FileCheck2 className="w-5 h-5 text-emerald-300" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-white truncate">{file.name}</p>
-                      <p className="text-[11px] text-slate-400">{formatFileSize(file.size)} • Ready for analysis</p>
+                      <p className="text-[11px] text-zinc-400">{formatFileSize(file.size)} • Ready for analysis</p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={removeFile}
-                    className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-rose-400 transition-colors"
+                    className="p-1.5 rounded-lg bg-zinc-800 hover:bg-slate-700 text-zinc-400 hover:text-rose-400 transition-colors"
                     title="Remove file"
                   >
                     <X className="w-4 h-4" />
@@ -392,15 +396,15 @@ export const ResumePage: React.FC = () => {
               )}
 
               {/* Target Role & Optional Job Description Toggle */}
-              <div className="pt-2 border-t border-slate-800/60 space-y-3">
+              <div className="pt-2 border-t border-white/10/60 space-y-3">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Target className="w-4 h-4 text-sky-400" />
-                    <span className="text-xs font-semibold text-slate-300">Target Role:</span>
+                    <span className="text-xs font-semibold text-zinc-300">Target Role:</span>
                     <select
                       value={targetRole}
                       onChange={(e) => setTargetRole(e.target.value)}
-                      className="bg-slate-900 border border-slate-800 text-xs text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-brand-500"
+                      className="bg-[#111113] border border-white/10 text-xs text-white rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-500"
                     >
                       {availableRoles.map(role => (
                         <option key={role} value={role}>{role}</option>
@@ -411,7 +415,7 @@ export const ResumePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowJdInput(!showJdInput)}
-                    className="text-xs font-semibold text-brand-400 hover:text-brand-300 flex items-center gap-1 transition-colors"
+                    className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors"
                   >
                     <Briefcase className="w-3.5 h-3.5" />
                     {showJdInput ? 'Hide Job Description Matching' : '+ Match Against Job Description'}
@@ -420,12 +424,12 @@ export const ResumePage: React.FC = () => {
 
                 {/* Optional Job Description Input */}
                 {showJdInput && (
-                  <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2 animate-fadeIn">
-                    <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                      <Briefcase className="w-3.5 h-3.5 text-brand-400" />
+                  <div className="p-4 rounded-xl bg-[#111113]/75 border border-white/10 space-y-2 animate-fadeIn">
+                    <label className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+                      <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
                       Job Description (Optional)
                     </label>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-zinc-400">
                       Paste the requirements or description for the role you are applying to. CareerPilot AI will compute a separate job match score and identify missing required skills.
                     </p>
                     <textarea
@@ -433,7 +437,7 @@ export const ResumePage: React.FC = () => {
                       onChange={(e) => setJobDescription(e.target.value)}
                       placeholder="e.g. We are looking for a Software Development Engineer with experience in React, Node.js, TypeScript, Docker, and AWS..."
                       rows={4}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-brand-500"
+                      className="w-full bg-[#09090B] border border-white/10 rounded-lg p-3 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
                 )}
@@ -444,7 +448,7 @@ export const ResumePage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={!file || uploading}
-                  className="gradient-button px-6 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-brand-500/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  className="gradient-button px-6 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {uploading ? (
                     <>
@@ -466,14 +470,14 @@ export const ResumePage: React.FC = () => {
           {resume ? (
             <div className="space-y-6 animate-fadeIn">
               {/* ATS Score Header Card */}
-              <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-brand-950/40 to-slate-900 border border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+              <div className="p-6 rounded-2xl bg-gradient-to-r from-zinc-950 via-brand-950/40 to-zinc-950 border border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
                 <div className="flex items-center gap-5">
                   {/* Score Ring */}
                   <div className={`w-24 h-24 rounded-2xl border flex flex-col items-center justify-center flex-shrink-0 shadow-lg ${getScoreRating(resume.atsScore).bg}`}>
                     <span className={`text-3xl font-extrabold ${getScoreRating(resume.atsScore).color}`}>
                       {resume.atsScore}
                     </span>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">/ 100</span>
+                    <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">/ 100</span>
                   </div>
 
                   <div className="space-y-1">
@@ -486,15 +490,15 @@ export const ResumePage: React.FC = () => {
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs text-zinc-300">
                       File: <span className="font-semibold text-white">{resume.originalName}</span>
                       {resume.fileSize ? ` (${formatFileSize(resume.fileSize)})` : ''}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400 pt-1">
-                      <span>Candidate: <strong className="text-slate-200">{resume.parsedData?.candidateName || 'Candidate'}</strong></span>
-                      <span>Analyzed: <strong className="text-slate-200">{new Date(resume.analyzedAt).toLocaleDateString()}</strong></span>
-                      <span>Engine: <strong className="text-brand-300">{resume.analysisMethod === 'ai_enhanced' ? 'AI-Enhanced' : 'Deterministic Heuristic'}</strong></span>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-zinc-400 pt-1">
+                      <span>Candidate: <strong className="text-zinc-200">{resume.parsedData?.candidateName || 'Candidate'}</strong></span>
+                      <span>Analyzed: <strong className="text-zinc-200">{new Date(resume.analyzedAt).toLocaleDateString()}</strong></span>
+                      <span>Engine: <strong className="text-emerald-300">{resume.analysisMethod === 'ai_enhanced' ? 'AI-Enhanced' : 'Deterministic Heuristic'}</strong></span>
                     </div>
                   </div>
                 </div>
@@ -504,16 +508,16 @@ export const ResumePage: React.FC = () => {
                   <button
                     onClick={handleReanalyze}
                     disabled={analyzing}
-                    className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors disabled:opacity-50"
+                    className="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-slate-700 text-xs font-semibold text-white flex items-center gap-2 transition-colors disabled:opacity-50"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 ${analyzing ? 'animate-spin text-brand-400' : ''}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 ${analyzing ? 'animate-spin text-emerald-400' : ''}`} />
                     <span>{analyzing ? 'Re-evaluating...' : 'Re-analyze'}</span>
                   </button>
 
                   <button
                     onClick={handleDownloadReport}
                     disabled={downloadingReport}
-                    className="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-xs font-semibold text-white flex items-center gap-2 shadow-lg shadow-brand-500/20 transition-all disabled:opacity-50"
+                    className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-semibold text-white flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition-all disabled:opacity-50"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>{downloadingReport ? 'Generating Report...' : 'Download Report'}</span>
@@ -523,32 +527,32 @@ export const ResumePage: React.FC = () => {
 
               {/* Dual-Engine Scoring Breakdown */}
               {resume.scoringBreakdown && (
-                <div className="p-5 rounded-2xl glass-panel border border-slate-800 bg-slate-900/40 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Deterministic ATS Rubric</span>
+                <div className="p-5 rounded-2xl glass-panel border border-white/10 bg-zinc-950/60 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-3.5 rounded-xl bg-zinc-950/80 border border-white/10">
+                    <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider block">Deterministic ATS Rubric</span>
                     <div className="flex items-baseline gap-1 mt-1">
                       <span className="text-xl font-bold text-white">{resume.scoringBreakdown.deterministicScore}</span>
-                      <span className="text-xs text-slate-500 font-semibold">/ 100</span>
+                      <span className="text-xs text-zinc-500 font-semibold">/ 100</span>
                     </div>
-                    <span className="text-[11px] text-slate-400 mt-0.5 block">7-category structural & keyword rules</span>
+                    <span className="text-[11px] text-zinc-400 mt-0.5 block">7-category structural & keyword rules</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <span className="text-[10px] text-brand-300 font-bold uppercase tracking-wider block">Gemini Quality Score</span>
+                  <div className="p-3.5 rounded-xl bg-zinc-950/80 border border-white/10">
+                    <span className="text-[10px] text-emerald-300 font-bold uppercase tracking-wider block">Gemini Quality Score</span>
                     <div className="flex items-baseline gap-1 mt-1">
-                      <span className="text-xl font-bold text-brand-400">{resume.scoringBreakdown.aiQualityScore}</span>
-                      <span className="text-xs text-slate-500 font-semibold">/ 100</span>
+                      <span className="text-xl font-bold text-emerald-400">{resume.scoringBreakdown.aiQualityScore}</span>
+                      <span className="text-xs text-zinc-500 font-semibold">/ 100</span>
                     </div>
-                    <span className="text-[11px] text-slate-400 mt-0.5 block">Contextual semantic alignment</span>
+                    <span className="text-[11px] text-zinc-400 mt-0.5 block">Contextual semantic alignment</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                  <div className="p-3.5 rounded-xl bg-zinc-950/80 border border-white/10">
                     <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block">Blended Final Score</span>
                     <div className="flex items-baseline gap-1 mt-1">
                       <span className="text-xl font-bold text-emerald-300">{resume.scoringBreakdown.finalScore}</span>
-                      <span className="text-xs text-slate-500 font-semibold">/ 100</span>
+                      <span className="text-xs text-zinc-500 font-semibold">/ 100</span>
                     </div>
-                    <span className="text-[11px] text-slate-400 mt-0.5 block truncate" title={resume.scoringBreakdown.formula}>
+                    <span className="text-[11px] text-zinc-400 mt-0.5 block truncate" title={resume.scoringBreakdown.formula}>
                       {resume.scoringBreakdown.formula}
                     </span>
                   </div>
@@ -557,7 +561,7 @@ export const ResumePage: React.FC = () => {
 
               {/* Job Description Match Banner (if available) */}
               {resume.jobMatch && resume.jobMatch.jobMatchScore != null && (
-                <div className="p-6 rounded-2xl glass-panel border border-sky-500/30 bg-gradient-to-r from-sky-950/30 via-slate-900 to-slate-900 space-y-4">
+                <div className="p-6 rounded-2xl glass-panel border border-sky-500/30 bg-gradient-to-r from-sky-950/30 via-zinc-950 to-zinc-950 space-y-4">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400">
@@ -567,14 +571,14 @@ export const ResumePage: React.FC = () => {
                         <h4 className="text-sm font-bold text-white flex items-center gap-2">
                           Job-Specific Alignment Score: <span className="text-sky-300 text-base">{resume.jobMatch.jobMatchScore}%</span>
                         </h4>
-                        <p className="text-xs text-slate-400">
-                          Target Role: <span className="text-slate-200 font-semibold">{resume.jobMatch.targetRole || targetRole}</span>
+                        <p className="text-xs text-zinc-400">
+                          Target Role: <span className="text-zinc-200 font-semibold">{resume.jobMatch.targetRole || targetRole}</span>
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-300 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                  <p className="text-xs text-zinc-300 bg-[#111113]/75 p-3 rounded-xl border border-white/10">
                     {resume.jobMatch.summary}
                   </p>
 
@@ -591,7 +595,7 @@ export const ResumePage: React.FC = () => {
                             </span>
                           ))
                         ) : (
-                          <span className="text-xs text-slate-500 italic">No direct keyword overlap detected.</span>
+                          <span className="text-xs text-zinc-500 italic">No direct keyword overlap detected.</span>
                         )}
                       </div>
                     </div>
@@ -608,7 +612,7 @@ export const ResumePage: React.FC = () => {
                             </span>
                           ))
                         ) : (
-                          <span className="text-xs text-slate-500 italic">All key job skills represented.</span>
+                          <span className="text-xs text-zinc-500 italic">All key job skills represented.</span>
                         )}
                       </div>
                     </div>
@@ -617,14 +621,14 @@ export const ResumePage: React.FC = () => {
               )}
 
               {/* 7-Category ATS Rubric Score Breakdown */}
-              <div className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-4">
+              <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-brand-400" />
+                      <Layers className="w-4 h-4 text-emerald-400" />
                       ATS Heuristic Rubric (7 Categories)
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-zinc-400">
                       Transparent weights deterministically summing to your overall score of {resume.atsScore}/100.
                     </p>
                   </div>
@@ -638,7 +642,7 @@ export const ResumePage: React.FC = () => {
                     return (
                       <div
                         key={i}
-                        className="rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700/80 transition-colors"
+                        className="rounded-xl bg-[#111113]/75 border border-white/10 hover:border-white/15 transition-colors"
                       >
                         <div
                           onClick={() => toggleCategoryExpand(cat.category)}
@@ -646,20 +650,20 @@ export const ResumePage: React.FC = () => {
                         >
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-bold text-slate-200">{cat.category}</span>
-                              <span className="text-[10px] text-slate-500 font-semibold px-2 py-0.5 rounded-full bg-slate-800">
+                              <span className="text-xs font-bold text-zinc-200">{cat.category}</span>
+                              <span className="text-[10px] text-zinc-500 font-semibold px-2 py-0.5 rounded-full bg-zinc-800">
                                 Weight: {cat.weight}%
                               </span>
                             </div>
-                            <p className="text-xs text-slate-400 mt-1 line-clamp-1">{cat.explanation}</p>
+                            <p className="text-xs text-zinc-400 mt-1 line-clamp-1">{cat.explanation}</p>
                           </div>
 
                           <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
                             <div className="flex items-center gap-2 min-w-[120px]">
-                              <div className="w-24 h-2 rounded-full bg-slate-800 overflow-hidden">
+                              <div className="w-24 h-2 rounded-full bg-zinc-800 overflow-hidden">
                                 <div
                                   className={`h-full rounded-full ${
-                                    percentage >= 80 ? 'bg-emerald-400' : percentage >= 60 ? 'bg-brand-400' : 'bg-amber-400'
+                                    percentage >= 80 ? 'bg-emerald-400' : percentage >= 60 ? 'bg-emerald-400' : 'bg-amber-400'
                                   }`}
                                   style={{ width: `${percentage}%` }}
                                 />
@@ -670,23 +674,23 @@ export const ResumePage: React.FC = () => {
                             </div>
 
                             {isExpanded ? (
-                              <ChevronUp className="w-4 h-4 text-slate-400" />
+                              <ChevronUp className="w-4 h-4 text-zinc-400" />
                             ) : (
-                              <ChevronDown className="w-4 h-4 text-slate-400" />
+                              <ChevronDown className="w-4 h-4 text-zinc-400" />
                             )}
                           </div>
                         </div>
 
                         {/* Expanded Details: Evidence & Recommendations */}
                         {isExpanded && (
-                          <div className="px-4 pb-4 pt-1 border-t border-slate-800/60 space-y-3 text-xs animate-fadeIn">
+                          <div className="px-4 pb-4 pt-1 border-t border-white/10/60 space-y-3 text-xs animate-fadeIn">
                             {cat.evidence && cat.evidence.length > 0 && (
                               <div>
-                                <span className="font-semibold text-slate-300 block mb-1">Detected Evidence:</span>
+                                <span className="font-semibold text-zinc-300 block mb-1">Detected Evidence:</span>
                                 <ul className="space-y-1">
                                   {cat.evidence.map((ev, evIdx) => (
-                                    <li key={evIdx} className="text-slate-400 flex items-start gap-2">
-                                      <span className="text-brand-400">•</span>
+                                    <li key={evIdx} className="text-zinc-400 flex items-start gap-2">
+                                      <span className="text-emerald-400">•</span>
                                       <span>{ev}</span>
                                     </li>
                                   ))}
@@ -695,11 +699,11 @@ export const ResumePage: React.FC = () => {
                             )}
 
                             {cat.recommendations && cat.recommendations.length > 0 && (
-                              <div className="bg-slate-950/60 p-3 rounded-lg border border-slate-800/80">
+                              <div className="bg-[#09090B]/60 p-3 rounded-lg border border-white/10">
                                 <span className="font-semibold text-amber-400 block mb-1">Actionable Recommendations:</span>
                                 <ul className="space-y-1">
                                   {cat.recommendations.map((rec, recIdx) => (
-                                    <li key={recIdx} className="text-slate-300 flex items-start gap-2">
+                                    <li key={recIdx} className="text-zinc-300 flex items-start gap-2">
                                       <span className="text-amber-400">→</span>
                                       <span>{rec}</span>
                                     </li>
@@ -724,7 +728,7 @@ export const ResumePage: React.FC = () => {
                   </h4>
                   <ul className="space-y-2">
                     {resume.strengths?.map((str, i) => (
-                      <li key={i} className="text-xs text-slate-300 bg-slate-900/60 p-3 rounded-lg border border-slate-800 flex items-start gap-2">
+                      <li key={i} className="text-xs text-zinc-300 bg-[#111113]/75 p-3 rounded-lg border border-white/10 flex items-start gap-2">
                         <span className="text-emerald-400 font-bold">•</span>
                         <span>{str}</span>
                       </li>
@@ -737,7 +741,7 @@ export const ResumePage: React.FC = () => {
                   <h4 className="text-sm font-bold text-rose-400 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" /> Benchmark Skill Gaps
                   </h4>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-zinc-400">
                     The following role benchmarks were not found in your resume text:
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
@@ -754,7 +758,7 @@ export const ResumePage: React.FC = () => {
                   </h4>
                   <ul className="space-y-2">
                     {resume.formattingSuggestions?.map((sug, i) => (
-                      <li key={i} className="text-xs text-slate-300 bg-slate-900/60 p-3 rounded-lg border border-slate-800 flex items-start gap-2">
+                      <li key={i} className="text-xs text-zinc-300 bg-[#111113]/75 p-3 rounded-lg border border-white/10 flex items-start gap-2">
                         <span className="text-amber-400">•</span>
                         <span>{sug}</span>
                       </li>
@@ -788,9 +792,9 @@ export const ResumePage: React.FC = () => {
 
               {/* Prioritized Recommendations */}
               {resume.prioritizedRecommendations && resume.prioritizedRecommendations.length > 0 && (
-                <div className="p-6 rounded-2xl glass-panel border border-brand-500/20 space-y-3">
-                  <h4 className="text-sm font-bold text-brand-300 flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-brand-400" />
+                <div className="p-6 rounded-2xl glass-panel border border-emerald-500/20 space-y-3">
+                  <h4 className="text-sm font-bold text-emerald-300 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-emerald-400" />
                     Prioritized Actionable Next Steps
                   </h4>
                   <div className="space-y-2">
@@ -801,13 +805,13 @@ export const ResumePage: React.FC = () => {
                         ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
                         : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30';
                       return (
-                        <div key={i} className="p-3 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start gap-3 text-xs">
+                        <div key={i} className="p-3 rounded-xl bg-[#111113]/70 border border-white/10 flex items-start gap-3 text-xs">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase border flex-shrink-0 mt-0.5 ${badgeColor}`}>
                             {rec.priority}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <span className="text-[11px] font-bold text-slate-400 block">{rec.category}</span>
-                            <p className="text-slate-200 mt-0.5">{rec.recommendation}</p>
+                            <span className="text-[11px] font-bold text-zinc-400 block">{rec.category}</span>
+                            <p className="text-zinc-200 mt-0.5">{rec.recommendation}</p>
                           </div>
                         </div>
                       );
@@ -820,7 +824,7 @@ export const ResumePage: React.FC = () => {
               {(resume.experienceAnalysis || resume.projectsAnalysis) && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {resume.experienceAnalysis && (
-                    <div className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-3">
+                    <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-3">
                       <div className="flex items-center justify-between">
                         <h4 className="text-sm font-bold text-white flex items-center gap-2">
                           <Briefcase className="w-4 h-4 text-sky-400" />
@@ -830,7 +834,7 @@ export const ResumePage: React.FC = () => {
                           {resume.experienceAnalysis.qualityRating || 'Evaluated'}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-300 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                      <p className="text-xs text-zinc-300 bg-[#111113]/75 p-3 rounded-xl border border-white/10">
                         {resume.experienceAnalysis.responsibilitiesVsAchievements || 'Evaluated against engineering benchmarks.'}
                       </p>
                       {resume.experienceAnalysis.missingMetrics && resume.experienceAnalysis.missingMetrics.length > 0 && (
@@ -838,7 +842,7 @@ export const ResumePage: React.FC = () => {
                           <span className="text-[11px] font-semibold text-amber-400 block mb-1">Missing Metrics to Quantify:</span>
                           <ul className="space-y-1">
                             {resume.experienceAnalysis.missingMetrics.map((met, i) => (
-                              <li key={i} className="text-xs text-slate-400 flex items-start gap-2">
+                              <li key={i} className="text-xs text-zinc-400 flex items-start gap-2">
                                 <span className="text-amber-400">•</span>
                                 <span>{met}</span>
                               </li>
@@ -850,26 +854,26 @@ export const ResumePage: React.FC = () => {
                   )}
 
                   {resume.projectsAnalysis && (
-                    <div className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-3">
+                    <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-3">
                       <div className="flex items-center justify-between">
                         <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                          <Layers className="w-4 h-4 text-brand-400" />
+                          <Layers className="w-4 h-4 text-emerald-400" />
                           Project Scope & Tech Stack
                         </h4>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-500/10 text-brand-300 border border-brand-500/30">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
                           {resume.projectsAnalysis.relevanceRating || 'High'} Relevance
                         </span>
                       </div>
-                      <p className="text-xs text-slate-300 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                      <p className="text-xs text-zinc-300 bg-[#111113]/75 p-3 rounded-xl border border-white/10">
                         {resume.projectsAnalysis.techStackVisibility || 'Tech stack clearly represented.'}
                       </p>
                       {resume.projectsAnalysis.suggestions && resume.projectsAnalysis.suggestions.length > 0 && (
                         <div className="pt-1">
-                          <span className="text-[11px] font-semibold text-brand-300 block mb-1">Project Enhancements:</span>
+                          <span className="text-[11px] font-semibold text-emerald-300 block mb-1">Project Enhancements:</span>
                           <ul className="space-y-1">
                             {resume.projectsAnalysis.suggestions.map((sug, i) => (
-                              <li key={i} className="text-xs text-slate-400 flex items-start gap-2">
-                                <span className="text-brand-400">→</span>
+                              <li key={i} className="text-xs text-zinc-400 flex items-start gap-2">
+                                <span className="text-emerald-400">→</span>
                                 <span>{sug}</span>
                               </li>
                             ))}
@@ -883,23 +887,23 @@ export const ResumePage: React.FC = () => {
 
               {/* Writing Quality & Action Verbs */}
               {resume.writingAnalysis && (
-                <div className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-4">
+                <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-4">
                   <h4 className="text-sm font-bold text-white flex items-center gap-2">
                     <FileText className="w-4 h-4 text-emerald-400" />
                     Writing Quality & Action Verb Assessment
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Grammar & Tone</span>
-                      <p className="text-xs font-semibold text-slate-200 mt-1">{resume.writingAnalysis.grammarClarity || 'Clear and professional'}</p>
+                    <div className="p-3.5 rounded-xl bg-[#111113]/75 border border-white/10">
+                      <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Grammar & Tone</span>
+                      <p className="text-xs font-semibold text-zinc-200 mt-1">{resume.writingAnalysis.grammarClarity || 'Clear and professional'}</p>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Action Verb Quality</span>
-                      <p className="text-xs font-semibold text-slate-200 mt-1">{resume.writingAnalysis.actionVerbQuality || 'Strong active engineering verbs'}</p>
+                    <div className="p-3.5 rounded-xl bg-[#111113]/75 border border-white/10">
+                      <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider block">Action Verb Quality</span>
+                      <p className="text-xs font-semibold text-zinc-200 mt-1">{resume.writingAnalysis.actionVerbQuality || 'Strong active engineering verbs'}</p>
                     </div>
                   </div>
                   {resume.writingAnalysis.vaguePhrases && resume.writingAnalysis.vaguePhrases.length > 0 && (
-                    <div className="text-xs text-slate-400 flex flex-wrap items-center gap-2 pt-1">
+                    <div className="text-xs text-zinc-400 flex flex-wrap items-center gap-2 pt-1">
                       <span className="text-amber-400 font-semibold">Phrases to replace with decisive impact verbs:</span>
                       <div className="flex flex-wrap gap-1.5">
                         {resume.writingAnalysis.vaguePhrases.map((phrase, i) => (
@@ -915,25 +919,25 @@ export const ResumePage: React.FC = () => {
 
               {/* Bullet-Point & Impact Improvements */}
               {resume.bulletImprovements && resume.bulletImprovements.length > 0 && (
-                <div className="p-6 rounded-2xl glass-panel border border-indigo-500/20 space-y-4">
+                <div className="p-6 rounded-2xl glass-panel border border-emerald-500/20 space-y-4">
                   <div>
-                    <h4 className="text-sm font-bold text-indigo-300 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-indigo-400" />
+                    <h4 className="text-sm font-bold text-emerald-300 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-emerald-400" />
                       Bullet-Point Impact Optimization
                     </h4>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-zinc-400">
                       We identified passive or unquantified project statements in your resume and formulated suggested rewrites preserving your authentic facts:
                     </p>
                   </div>
 
                   <div className="space-y-3">
                     {resume.bulletImprovements.map((imp, i) => (
-                      <div key={i} className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs">
+                      <div key={i} className="p-4 rounded-xl bg-zinc-950/80 border border-white/10 space-y-2 text-xs">
                         <div className="flex items-start gap-2">
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 uppercase">
                             Original
                           </span>
-                          <p className="text-slate-300 italic">"{imp.originalText}"</p>
+                          <p className="text-zinc-300 italic">"{imp.originalText}"</p>
                         </div>
                         <p className="text-[11px] text-amber-400 pl-2">
                           <strong>Weakness:</strong> {imp.weakness}
@@ -944,7 +948,7 @@ export const ResumePage: React.FC = () => {
                           </span>
                           <p className="text-emerald-300 font-medium">"{imp.suggestedRewrite}"</p>
                         </div>
-                        <p className="text-[10px] text-slate-500 pl-2">
+                        <p className="text-[10px] text-zinc-500 pl-2">
                           <strong>Rationale:</strong> {imp.reason}
                         </p>
                       </div>
@@ -955,41 +959,41 @@ export const ResumePage: React.FC = () => {
 
               {/* Parsed Overview Metadata Card */}
               {resume.parsedData && (
-                <div className="p-6 rounded-2xl glass-panel border border-slate-800 space-y-3">
+                <div className="p-6 rounded-2xl glass-panel border border-white/10 space-y-3">
                   <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                    <FileCheck2 className="w-4 h-4 text-brand-400" />
+                    <FileCheck2 className="w-4 h-4 text-emerald-400" />
                     Parsed Document Metadata
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-                    <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                      <span className="text-[10px] text-slate-500 font-bold uppercase">Candidate Name</span>
-                      <p className="text-xs font-bold text-slate-200 mt-0.5">{resume.parsedData.candidateName || 'N/A'}</p>
+                    <div className="p-3 rounded-xl bg-[#111113]/75 border border-white/10">
+                      <span className="text-[10px] text-zinc-500 font-bold uppercase">Candidate Name</span>
+                      <p className="text-xs font-bold text-zinc-200 mt-0.5">{resume.parsedData.candidateName || 'N/A'}</p>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                      <span className="text-[10px] text-slate-500 font-bold uppercase">Word Count</span>
-                      <p className="text-xs font-bold text-slate-200 mt-0.5">{resume.wordCount || resume.parsedData.wordCount || 'N/A'} words</p>
+                    <div className="p-3 rounded-xl bg-[#111113]/75 border border-white/10">
+                      <span className="text-[10px] text-zinc-500 font-bold uppercase">Word Count</span>
+                      <p className="text-xs font-bold text-zinc-200 mt-0.5">{resume.wordCount || resume.parsedData.wordCount || 'N/A'} words</p>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                      <span className="text-[10px] text-slate-500 font-bold uppercase">Page Count</span>
-                      <p className="text-xs font-bold text-slate-200 mt-0.5">{resume.pageCount || resume.parsedData.pageCount || 1} page(s)</p>
+                    <div className="p-3 rounded-xl bg-[#111113]/75 border border-white/10">
+                      <span className="text-[10px] text-zinc-500 font-bold uppercase">Page Count</span>
+                      <p className="text-xs font-bold text-zinc-200 mt-0.5">{resume.pageCount || resume.parsedData.pageCount || 1} page(s)</p>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                      <span className="text-[10px] text-slate-500 font-bold uppercase">Quantified Metrics</span>
-                      <p className="text-xs font-bold text-slate-200 mt-0.5">{resume.parsedData.metricCount || 0} found</p>
+                    <div className="p-3 rounded-xl bg-[#111113]/75 border border-white/10">
+                      <span className="text-[10px] text-zinc-500 font-bold uppercase">Quantified Metrics</span>
+                      <p className="text-xs font-bold text-zinc-200 mt-0.5">{resume.parsedData.metricCount || 0} found</p>
                     </div>
                   </div>
 
                   {/* Links */}
                   {resume.parsedData.links && resume.parsedData.links.length > 0 && (
                     <div className="flex flex-wrap items-center gap-2 pt-2">
-                      <span className="text-xs text-slate-400">Professional Links:</span>
+                      <span className="text-xs text-zinc-400">Professional Links:</span>
                       {resume.parsedData.links.map((lnk, idx) => (
                         <a
                           key={idx}
                           href={lnk.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-brand-300 border border-slate-700 flex items-center gap-1.5 transition-colors"
+                          className="px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-slate-700 text-xs font-semibold text-emerald-300 border border-white/15 flex items-center gap-1.5 transition-colors"
                         >
                           <span>{lnk.label}</span>
                           <ExternalLink className="w-3 h-3" />
@@ -1002,12 +1006,12 @@ export const ResumePage: React.FC = () => {
             </div>
           ) : (
             /* Empty State */
-            <div className="p-16 text-center glass-panel rounded-2xl border border-slate-800 space-y-3">
-              <div className="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto text-slate-600">
+            <div className="p-16 text-center glass-panel rounded-2xl border border-white/10 space-y-3">
+              <div className="w-16 h-16 rounded-2xl bg-[#111113] border border-white/10 flex items-center justify-center mx-auto text-zinc-600">
                 <FileText className="w-8 h-8" />
               </div>
-              <h3 className="text-base font-bold text-slate-300">No Resume Analyzed Yet</h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <h3 className="text-base font-bold text-zinc-300">No Resume Analyzed Yet</h3>
+              <p className="text-xs text-zinc-500 max-w-md mx-auto">
                 Upload your engineering PDF resume above to receive a comprehensive ATS compatibility breakdown, keyword suggestions, and bullet-point optimizations.
               </p>
             </div>
@@ -1015,16 +1019,16 @@ export const ResumePage: React.FC = () => {
 
           {/* History Drawer / Modal */}
           {showHistoryModal && (
-            <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fadeIn">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-2xl w-full max-h-[85vh] flex flex-col space-y-4 shadow-2xl">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="fixed inset-0 bg-[#09090B]/80 backdrop-blur-md flex items-center justify-center p-4 z-50 animate-fadeIn">
+              <div className="bg-[#111113] border border-white/10 rounded-2xl p-6 max-w-2xl w-full max-h-[85vh] flex flex-col space-y-4 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <div className="flex items-center gap-2">
-                    <History className="w-5 h-5 text-brand-400" />
+                    <History className="w-5 h-5 text-emerald-400" />
                     <h3 className="text-sm font-bold text-white">Your Resume Analysis History</h3>
                   </div>
                   <button
                     onClick={() => setShowHistoryModal(false)}
-                    className="p-1 rounded-lg text-slate-400 hover:text-white"
+                    className="p-1 rounded-lg text-zinc-400 hover:text-white"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1032,12 +1036,12 @@ export const ResumePage: React.FC = () => {
 
                 <div className="overflow-y-auto space-y-2 flex-1 pr-1">
                   {loadingHistory ? (
-                    <div className="py-12 text-center text-xs text-slate-400 flex flex-col items-center gap-2">
-                      <div className="w-5 h-5 border-2 border-brand-400 border-t-transparent rounded-full animate-spin" />
+                    <div className="py-12 text-center text-xs text-zinc-400 flex flex-col items-center gap-2">
+                      <div className="w-5 h-5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
                       <span>Loading history...</span>
                     </div>
                   ) : history.length === 0 ? (
-                    <div className="py-12 text-center text-xs text-slate-500">
+                    <div className="py-12 text-center text-xs text-zinc-500">
                       No previous resume analyses found.
                     </div>
                   ) : (
@@ -1047,17 +1051,17 @@ export const ResumePage: React.FC = () => {
                         onClick={() => item._id && handleSelectHistoryItem(item._id)}
                         className={`p-3.5 rounded-xl border flex items-center justify-between gap-4 cursor-pointer transition-all ${
                           resume?._id === item._id
-                            ? 'bg-brand-500/10 border-brand-500/40'
-                            : 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700'
+                            ? 'bg-emerald-500/10 border-emerald-500/40'
+                            : 'bg-[#09090B]/60 border-white/10 hover:border-white/15'
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center font-bold text-brand-300 text-sm flex-shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-[#111113] border border-white/10 flex items-center justify-center font-bold text-emerald-300 text-sm flex-shrink-0">
                             {item.atsScore}
                           </div>
                           <div className="min-w-0">
                             <p className="text-xs font-bold text-white truncate">{item.originalName}</p>
-                            <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-0.5">
+                            <div className="flex items-center gap-3 text-[11px] text-zinc-400 mt-0.5">
                               <span className="flex items-center gap-1">
                                 <Clock className="w-3 h-3" />
                                 {new Date(item.analyzedAt || item.createdAt || '').toLocaleDateString()}
@@ -1073,7 +1077,7 @@ export const ResumePage: React.FC = () => {
                           <button
                             type="button"
                             onClick={(e) => item._id && handleDeleteHistoryItem(item._id, e)}
-                            className="p-2 rounded-lg bg-slate-800/80 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition-colors"
+                            className="p-2 rounded-lg bg-zinc-800/80 hover:bg-rose-500/20 text-zinc-400 hover:text-rose-400 transition-colors"
                             title="Delete analysis"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1086,6 +1090,12 @@ export const ResumePage: React.FC = () => {
               </div>
             </div>
           )}
+
+          <NextStepBanner
+            description="Resume analyzed? Now compare your skills against your target job role."
+            primaryLabel="Next: Run Skill-Gap Engine"
+            primaryTo="/skills"
+          />
         </main>
       </div>
     </div>

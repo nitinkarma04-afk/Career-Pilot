@@ -22,6 +22,8 @@ import { CourseDetailsPage } from './pages/CourseDetailsPage';
 import { CourseLearnPage } from './pages/CourseLearnPage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { DocumentAssistantPage } from './pages/DocumentAssistantPage';
+import { ProgressPage } from './pages/ProgressPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export const App: React.FC = () => {
   return (
@@ -52,6 +54,8 @@ export const App: React.FC = () => {
             <Route path="/mentor" element={<MentorPage />} />
             <Route path="/documents" element={<DocumentsPage />} />
             <Route path="/documents/assistant" element={<DocumentAssistantPage />} />
+            <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
           </Route>
 
           {/* Fallback Catch-All */}
