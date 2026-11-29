@@ -24,6 +24,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import { Skill } from '../types';
+import { BrandLogo } from '../components/common/BrandLogo';
 
 const EDUCATION_STATUS_OPTIONS = [
   'Undergraduate student',
@@ -434,10 +435,10 @@ export const OnboardingPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-slate-400 text-sm animate-pulse">Loading Career Setup...</p>
+          <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+          <p className="text-zinc-400 text-sm animate-pulse">Loading Career Setup...</p>
         </div>
       </div>
     );
@@ -445,76 +446,87 @@ export const OnboardingPage: React.FC = () => {
 
   const isStudent = educationStatus.toLowerCase().includes('student');
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-brand-500 selection:text-white py-8 px-4 sm:px-6 relative">
-      {/* Background Glow */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[600px] h-96 bg-brand-500/10 rounded-full blur-[140px] pointer-events-none" />
+  const inputClass =
+    'w-full px-3.5 py-2.5 rounded-xl bg-zinc-950/80 border border-white/10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all';
 
-      <div className="max-w-4xl mx-auto relative z-10">
+  return (
+    <div
+      className="min-h-screen bg-[#09090B] text-zinc-100 selection:bg-emerald-500 selection:text-zinc-950 py-8 px-4 sm:px-6 relative overflow-x-hidden"
+      style={{
+        backgroundImage:
+          'radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      }}
+    >
+      {/* Emerald Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 10%, rgba(16, 185, 129, 0.12) 0%, transparent 50%)',
+        }}
+      />
+
+      <div className="max-w-3xl w-full mx-auto relative z-10">
         {/* Header Bar */}
-        <div className="flex items-center justify-between pb-6 border-b border-slate-800 mb-8">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 via-sky-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
-              <Sparkles className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <span className="font-extrabold text-xl tracking-tight text-white">
-                CareerPilot <span className="text-brand-400">AI</span>
-              </span>
-              <p className="text-[11px] text-slate-400">Personalized Career Setup Wizard</p>
-            </div>
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10 mb-8">
+          <BrandLogo to="/" subtitle="Personalized Career Setup Wizard" />
 
           <button
             onClick={handleSaveAndExit}
             disabled={saving}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 hover:border-slate-600 text-xs text-slate-300 hover:text-white transition-all shadow-sm cursor-pointer"
+            className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/15 hover:border-emerald-500/40 hover:bg-white/[0.08] text-xs text-zinc-200 transition-all cursor-pointer disabled:opacity-50"
           >
-            <Save className="w-3.5 h-3.5 text-slate-400" />
+            <Save className="w-3.5 h-3.5 text-emerald-400" />
             <span>Save & Complete Later</span>
           </button>
         </div>
 
-        {/* Wizard Stepper Bar (Steps 1 to 5) */}
+        {/* Emerald Wizard Stepper Bar (Steps 1 to 5) */}
         <div className="mb-8">
-          <div className="grid grid-cols-5 gap-2 sm:gap-4">
+          <div className="grid grid-cols-5 gap-2 sm:gap-3">
             {[
               { num: 1, label: 'Account', desc: 'Verified' },
-              { num: 2, label: 'Education', desc: 'Academic background' },
-              { num: 3, label: 'Career Goals', desc: 'Target job & preferences' },
-              { num: 4, label: 'Skills', desc: 'Stack & experience' },
-              { num: 5, label: 'Review', desc: 'Finish & launch' }
+              { num: 2, label: 'Education', desc: 'Academic' },
+              { num: 3, label: 'Goals', desc: 'Target role' },
+              { num: 4, label: 'Skills', desc: 'Tech stack' },
+              { num: 5, label: 'Review', desc: 'Launch' }
             ].map((step) => {
               const isPast = step.num < currentStep;
               const isCurrent = step.num === currentStep;
               return (
                 <div
                   key={step.num}
-                  className={`relative p-3 rounded-xl border transition-all text-left ${
+                  className={`relative p-2.5 sm:p-3 rounded-xl border transition-all text-left ${
                     isCurrent
-                      ? 'bg-brand-500/10 border-brand-500/50 shadow-lg shadow-brand-500/10'
+                      ? 'bg-emerald-500/10 border-emerald-500/60 shadow-[0_0_20px_-6px_rgba(16,185,129,0.35)]'
                       : isPast
-                      ? 'bg-slate-900/60 border-slate-700/60 text-slate-400'
-                      : 'bg-slate-900/30 border-slate-800/40 text-slate-500 opacity-60'
+                      ? 'bg-[#111113]/90 border-emerald-500/30 text-zinc-300'
+                      : 'bg-zinc-900/40 border-white/10 text-zinc-500'
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-1">
                     <span
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${
                         isCurrent
-                          ? 'bg-brand-500 text-white'
+                          ? 'bg-emerald-500 text-zinc-950 shadow-[0_0_12px_rgba(16,185,129,0.6)]'
                           : isPast
                           ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-                          : 'bg-slate-800 text-slate-400'
+                          : 'bg-zinc-800 text-zinc-400'
                       }`}
                     >
                       {isPast ? <CheckCircle2 className="w-4 h-4" /> : step.num}
                     </span>
-                    <span className="text-xs font-bold truncate text-slate-200">
+                    <span
+                      className={`text-xs font-semibold truncate ${
+                        isCurrent || isPast ? 'text-zinc-100' : 'text-zinc-500'
+                      }`}
+                    >
                       {step.label}
                     </span>
                   </div>
-                  <p className="text-[10px] text-slate-400 hidden sm:block truncate">{step.desc}</p>
+                  <p className="text-[10px] text-zinc-400 hidden sm:block truncate">{step.desc}</p>
                 </div>
               );
             })}
@@ -523,29 +535,29 @@ export const OnboardingPage: React.FC = () => {
 
         {/* Error Banner */}
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
             <span>{error}</span>
           </div>
         )}
 
         {/* Wizard Main Panel */}
-        <div className="p-6 sm:p-8 rounded-2xl glass-panel shadow-2xl border border-slate-800">
+        <div className="emerald-rim-card p-6 sm:p-8 rounded-2xl bg-[#111113]/90 backdrop-blur-md shadow-2xl border border-white/10">
           {/* STEP 2: EDUCATION */}
           {currentStep === 2 && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <GraduationCap className="w-5 h-5 text-brand-400" /> Educational Background
+                <h3 className="text-lg font-bold tracking-tight text-zinc-50 flex items-center gap-2">
+                  <GraduationCap className="w-5 h-5 text-emerald-400" /> Educational Background
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Tell us about your academic foundation. This personalizes technical benchmarks and career roadmaps.
                 </p>
               </div>
 
               {/* Current Education Status */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-medium text-zinc-300 mb-2">
                   Current Education Status <span className="text-rose-400">*</span>
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -556,8 +568,8 @@ export const OnboardingPage: React.FC = () => {
                       onClick={() => setEducationStatus(status)}
                       className={`p-3 rounded-xl border text-xs font-medium text-left transition-all ${
                         educationStatus === status
-                          ? 'bg-brand-600/20 border-brand-500 text-white shadow-sm'
-                          : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                          ? 'border-emerald-500/70 bg-emerald-500/10 text-emerald-300 shadow-[0_0_20px_-6px_rgba(16,185,129,0.3)]'
+                          : 'bg-zinc-950/60 border-white/10 text-zinc-300 hover:border-emerald-500/30'
                       }`}
                     >
                       {status}
@@ -569,16 +581,16 @@ export const OnboardingPage: React.FC = () => {
               {/* Qualification & Degree */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Highest or Current Qualification
                   </label>
                   <select
                     value={qualification}
                     onChange={(e) => setQualification(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   >
                     {QUALIFICATION_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
+                      <option key={opt} value={opt} className="bg-zinc-950">
                         {opt}
                       </option>
                     ))}
@@ -586,7 +598,7 @@ export const OnboardingPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Branch / Specialization
                   </label>
                   <input
@@ -594,61 +606,61 @@ export const OnboardingPage: React.FC = () => {
                     value={degree}
                     onChange={(e) => setDegree(e.target.value)}
                     placeholder="e.g. Computer Science, IT, Electronics"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               {/* Institution / College */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                   College / University Name
                 </label>
                 <div className="relative">
-                  <Building className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                  <Building className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
                   <input
                     type="text"
                     value={institution}
                     onChange={(e) => setInstitution(e.target.value)}
                     placeholder="e.g. Delhi Technological University, IIT Bombay, etc."
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-zinc-950/80 border border-white/10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                   />
                 </div>
               </div>
 
-              {/* Student Year & Graduation Years (Conditional on student status) */}
+              {/* Student Year & Graduation Years */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {isStudent && (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                       Current Academic Year
                     </label>
                     <select
                       value={currentYear}
                       onChange={(e) => setCurrentYear(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                      className={inputClass}
                     >
-                      <option value="1st Year">1st Year (Semester 1/2)</option>
-                      <option value="2nd Year">2nd Year (Semester 3/4)</option>
-                      <option value="3rd Year">3rd Year (Semester 5/6)</option>
-                      <option value="4th Year">4th Year (Semester 7/8)</option>
-                      <option value="Final Year">Final Year</option>
-                      <option value="Graduated">Already Graduated</option>
+                      <option value="1st Year" className="bg-zinc-950">1st Year (Semester 1/2)</option>
+                      <option value="2nd Year" className="bg-zinc-950">2nd Year (Semester 3/4)</option>
+                      <option value="3rd Year" className="bg-zinc-950">3rd Year (Semester 5/6)</option>
+                      <option value="4th Year" className="bg-zinc-950">4th Year (Semester 7/8)</option>
+                      <option value="Final Year" className="bg-zinc-950">Final Year</option>
+                      <option value="Graduated" className="bg-zinc-950">Already Graduated</option>
                     </select>
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Start Year (Optional)
                   </label>
                   <select
                     value={startYear}
                     onChange={(e) => setStartYear(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   >
                     {[2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025].map((y) => (
-                      <option key={y} value={String(y)}>
+                      <option key={y} value={String(y)} className="bg-zinc-950">
                         {y}
                       </option>
                     ))}
@@ -656,16 +668,16 @@ export const OnboardingPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Graduation Year (Expected or Completed)
                   </label>
                   <select
                     value={graduationYear}
                     onChange={(e) => setGraduationYear(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   >
                     {[2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029].map((y) => (
-                      <option key={y} value={String(y)}>
+                      <option key={y} value={String(y)} className="bg-zinc-950">
                         {y}
                       </option>
                     ))}
@@ -676,22 +688,22 @@ export const OnboardingPage: React.FC = () => {
               {/* Optional CGPA / Percentage */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Grade Scale (Optional)
                   </label>
                   <select
                     value={gradeScale}
                     onChange={(e) => setGradeScale(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   >
-                    <option value="CGPA (out of 10)">CGPA (out of 10)</option>
-                    <option value="Percentage (%)">Percentage (%)</option>
-                    <option value="GPA (out of 4)">GPA (out of 4)</option>
+                    <option value="CGPA (out of 10)" className="bg-zinc-950">CGPA (out of 10)</option>
+                    <option value="Percentage (%)" className="bg-zinc-950">Percentage (%)</option>
+                    <option value="GPA (out of 4)" className="bg-zinc-950">GPA (out of 4)</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Grade Value (Optional)
                   </label>
                   <input
@@ -699,14 +711,14 @@ export const OnboardingPage: React.FC = () => {
                     value={grade}
                     onChange={(e) => setGrade(e.target.value)}
                     placeholder="e.g. 8.4 or 85%"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
               {/* Relevant Coursework */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                   Relevant Coursework (Optional, comma-separated)
                 </label>
                 <input
@@ -714,7 +726,7 @@ export const OnboardingPage: React.FC = () => {
                   value={coursework}
                   onChange={(e) => setCoursework(e.target.value)}
                   placeholder="e.g. DSA, Object Oriented Programming, DBMS, Computer Networks"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                  className={inputClass}
                 />
               </div>
             </div>
@@ -724,17 +736,17 @@ export const OnboardingPage: React.FC = () => {
           {currentStep === 3 && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Target className="w-5 h-5 text-brand-400" /> Career Goals & Target Role
+                <h3 className="text-lg font-bold tracking-tight text-zinc-50 flex items-center gap-2">
+                  <Target className="w-5 h-5 text-emerald-400" /> Career Goals &amp; Target Role
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Your target role dynamically configures the Resume Analyzer, Skill Gap Engine, and Mock Interviews.
                 </p>
               </div>
 
               {/* Primary Goal */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-medium text-zinc-300 mb-2">
                   Primary Career Goal <span className="text-rose-400">*</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -745,8 +757,8 @@ export const OnboardingPage: React.FC = () => {
                       onClick={() => setPrimaryGoal(goal)}
                       className={`p-3 rounded-xl border text-xs font-medium text-left transition-all ${
                         primaryGoal === goal
-                          ? 'bg-brand-600/20 border-brand-500 text-white shadow-sm'
-                          : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                          ? 'border-emerald-500/70 bg-emerald-500/10 text-emerald-300 shadow-[0_0_20px_-6px_rgba(16,185,129,0.3)]'
+                          : 'bg-zinc-950/60 border-white/10 text-zinc-300 hover:border-emerald-500/30'
                       }`}
                     >
                       {goal}
@@ -757,7 +769,7 @@ export const OnboardingPage: React.FC = () => {
 
               {/* Secondary Goals */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-medium text-zinc-300 mb-2">
                   Secondary Goals (Optional, select all that apply)
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -770,8 +782,8 @@ export const OnboardingPage: React.FC = () => {
                         onClick={() => toggleSecondaryGoal(goal)}
                         className={`px-3 py-1.5 rounded-lg border text-xs transition-all ${
                           isSelected
-                            ? 'bg-indigo-600/30 border-indigo-400 text-indigo-200'
-                            : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'border-emerald-500/70 bg-emerald-500/10 text-emerald-300 shadow-[0_0_16px_-6px_rgba(16,185,129,0.3)]'
+                            : 'bg-zinc-950/60 border-white/10 text-zinc-400 hover:border-emerald-500/30'
                         }`}
                       >
                         {isSelected ? '✓ ' : '+ '}
@@ -784,7 +796,7 @@ export const OnboardingPage: React.FC = () => {
 
               {/* Target Job Role */}
               <div className="pt-2">
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                   Target Job Role <span className="text-rose-400">*</span>
                 </label>
                 <select
@@ -797,14 +809,14 @@ export const OnboardingPage: React.FC = () => {
                       setTargetRole(e.target.value);
                     }
                   }}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                  className={inputClass}
                 >
                   {PREDEFINED_ROLES.map((role) => (
-                    <option key={role} value={role}>
+                    <option key={role} value={role} className="bg-zinc-950">
                       {role}
                     </option>
                   ))}
-                  <option value="Other">+ Custom Role (Enter below)</option>
+                  <option value="Other" className="bg-zinc-950">+ Custom Role (Enter below)</option>
                 </select>
 
                 {isCustomRole && (
@@ -814,7 +826,7 @@ export const OnboardingPage: React.FC = () => {
                       value={customRoleInput}
                       onChange={(e) => setCustomRoleInput(e.target.value)}
                       placeholder="Enter your specific target role (e.g. Embedded Systems Engineer)"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-brand-500/80 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-400"
+                      className={inputClass}
                     />
                   </div>
                 )}
@@ -823,52 +835,52 @@ export const OnboardingPage: React.FC = () => {
               {/* Target Employment Preferences */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Work Arrangement
                   </label>
                   <select
                     value={workArrangement}
                     onChange={(e: any) => setWorkArrangement(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   >
-                    <option value="hybrid">Hybrid</option>
-                    <option value="remote">Remote</option>
-                    <option value="onsite">Onsite</option>
-                    <option value="flexible">Flexible</option>
+                    <option value="hybrid" className="bg-zinc-950">Hybrid</option>
+                    <option value="remote" className="bg-zinc-950">Remote</option>
+                    <option value="onsite" className="bg-zinc-950">Onsite</option>
+                    <option value="flexible" className="bg-zinc-950">Flexible</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Employment Type
                   </label>
                   <select
                     value={employmentType}
                     onChange={(e: any) => setEmploymentType(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   >
-                    <option value="full-time">Full-Time Job</option>
-                    <option value="internship">Internship</option>
-                    <option value="contract">Contract</option>
-                    <option value="flexible">Flexible</option>
+                    <option value="full-time" className="bg-zinc-950">Full-Time Job</option>
+                    <option value="internship" className="bg-zinc-950">Internship</option>
+                    <option value="contract" className="bg-zinc-950">Contract</option>
+                    <option value="flexible" className="bg-zinc-950">Flexible</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Target Timeline
                   </label>
                   <select
                     value={targetTimeline}
                     onChange={(e) => setTargetTimeline(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   >
-                    <option value="Immediately">Immediately</option>
-                    <option value="Within 1 month">Within 1 month</option>
-                    <option value="Within 3 months">Within 3 months</option>
-                    <option value="Within 6 months">Within 6 months</option>
-                    <option value="Exploring opportunities">Exploring opportunities</option>
-                    <option value="No fixed timeline">No fixed timeline</option>
+                    <option value="Immediately" className="bg-zinc-950">Immediately</option>
+                    <option value="Within 1 month" className="bg-zinc-950">Within 1 month</option>
+                    <option value="Within 3 months" className="bg-zinc-950">Within 3 months</option>
+                    <option value="Within 6 months" className="bg-zinc-950">Within 6 months</option>
+                    <option value="Exploring opportunities" className="bg-zinc-950">Exploring opportunities</option>
+                    <option value="No fixed timeline" className="bg-zinc-950">No fixed timeline</option>
                   </select>
                 </div>
               </div>
@@ -876,7 +888,7 @@ export const OnboardingPage: React.FC = () => {
               {/* Preferred Locations */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Preferred Locations (Optional)
                   </label>
                   <input
@@ -884,48 +896,48 @@ export const OnboardingPage: React.FC = () => {
                     value={preferredLocations}
                     onChange={(e) => setPreferredLocations(e.target.value)}
                     placeholder="e.g. Bangalore, Hyderabad, Remote"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className={inputClass}
                   />
                 </div>
 
-                <div className="flex items-center gap-2 pt-6">
+                <div className="flex items-center gap-2 sm:pt-6">
                   <input
                     type="checkbox"
                     id="relocate"
                     checked={willingToRelocate}
                     onChange={(e) => setWillingToRelocate(e.target.checked)}
-                    className="rounded border-slate-700 bg-slate-900 text-brand-500"
+                    className="rounded border-white/20 bg-zinc-950 accent-emerald-500"
                   />
-                  <label htmlFor="relocate" className="text-xs text-slate-300 cursor-pointer">
+                  <label htmlFor="relocate" className="text-xs text-zinc-300 cursor-pointer">
                     Willing to relocate for the right role
                   </label>
                 </div>
               </div>
 
               {/* Optional Salary Preferences */}
-              <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 space-y-3">
-                <p className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                  <DollarSign className="w-3.5 h-3.5 text-brand-400" /> Target Salary Preferences (Optional)
+              <div className="p-4 rounded-xl bg-zinc-950/60 border border-white/10 space-y-3">
+                <p className="text-xs font-semibold text-zinc-200 flex items-center gap-1.5">
+                  <DollarSign className="w-3.5 h-3.5 text-emerald-400" /> Target Salary Preferences (Optional)
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">Minimum Expected (LPA in ₹)</label>
+                    <label className="block text-[11px] text-zinc-400 mb-1">Minimum Expected (LPA in ₹)</label>
                     <input
                       type="number"
                       value={minSalary}
                       onChange={(e) => setMinSalary(e.target.value)}
                       placeholder="e.g. 6"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                      className={inputClass}
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">Target / Preferred (LPA in ₹)</label>
+                    <label className="block text-[11px] text-zinc-400 mb-1">Target / Preferred (LPA in ₹)</label>
                     <input
                       type="number"
                       value={expectedSalary}
                       onChange={(e) => setExpectedSalary(e.target.value)}
                       placeholder="e.g. 12"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -937,17 +949,17 @@ export const OnboardingPage: React.FC = () => {
           {currentStep === 4 && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Code2 className="w-5 h-5 text-brand-400" /> Technical Skills & Experience
+                <h3 className="text-lg font-bold tracking-tight text-zinc-50 flex items-center gap-2">
+                  <Code2 className="w-5 h-5 text-emerald-400" /> Technical Skills &amp; Experience
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Select the languages, frameworks, and tools you currently work with.
                 </p>
               </div>
 
               {/* Experience Level */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-medium text-zinc-300 mb-2">
                   Experience Level <span className="text-rose-400">*</span>
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -958,8 +970,8 @@ export const OnboardingPage: React.FC = () => {
                       onClick={() => setExperienceLevel(lvl)}
                       className={`p-3 rounded-xl border text-xs font-medium text-left transition-all ${
                         experienceLevel === lvl
-                          ? 'bg-brand-600/20 border-brand-500 text-white shadow-sm'
-                          : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                          ? 'border-emerald-500/70 bg-emerald-500/10 text-emerald-300 shadow-[0_0_20px_-6px_rgba(16,185,129,0.3)]'
+                          : 'bg-zinc-950/60 border-white/10 text-zinc-300 hover:border-emerald-500/30'
                       }`}
                     >
                       {lvl}
@@ -971,26 +983,26 @@ export const OnboardingPage: React.FC = () => {
               {/* Selected Skills Chips with Proficiency Selection */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-semibold text-slate-300">
+                  <label className="text-xs font-medium text-zinc-300">
                     Your Selected Skills ({selectedSkills.length}) <span className="text-rose-400">*</span>
                   </label>
-                  <span className="text-[11px] text-slate-400">Click proficiency to adjust</span>
+                  <span className="text-[11px] text-zinc-400">Click proficiency to adjust</span>
                 </div>
 
-                <div className="flex flex-wrap gap-2 p-3 rounded-xl bg-slate-900/40 border border-slate-800 min-h-[56px]">
+                <div className="flex flex-wrap gap-2 p-3 rounded-xl bg-zinc-950/60 border border-white/10 min-h-[56px]">
                   {selectedSkills.length === 0 ? (
-                    <p className="text-xs text-slate-500 italic">No skills selected yet. Select from the categories below.</p>
+                    <p className="text-xs text-zinc-500 italic">No skills selected yet. Select from the categories below.</p>
                   ) : (
                     selectedSkills.map((skill) => (
                       <div
                         key={skill.name}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-white"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-xs text-emerald-200"
                       >
                         <span className="font-semibold">{skill.name}</span>
                         <select
                           value={skill.proficiency || 'Intermediate'}
                           onChange={(e: any) => updateSkillProficiency(skill.name, e.target.value)}
-                          className="bg-slate-900 text-[10px] text-brand-300 px-1.5 py-0.5 rounded border border-slate-700 focus:outline-none"
+                          className="bg-zinc-950 text-[10px] text-emerald-300 px-1.5 py-0.5 rounded border border-white/15 focus:outline-none"
                         >
                           <option value="Beginner">Beg</option>
                           <option value="Intermediate">Mid</option>
@@ -999,7 +1011,7 @@ export const OnboardingPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => toggleSkill(skill.name)}
-                          className="text-slate-400 hover:text-rose-400 ml-1 transition-colors"
+                          className="text-zinc-400 hover:text-rose-400 ml-1 transition-colors"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -1011,10 +1023,10 @@ export const OnboardingPage: React.FC = () => {
 
               {/* Categorized Skills Library */}
               <div className="space-y-4">
-                <p className="text-xs font-semibold text-slate-300">Quick-Select Common Skills:</p>
+                <p className="text-xs font-medium text-zinc-300">Quick-Select Common Skills:</p>
                 {Object.entries(CATEGORIZED_SKILLS).map(([cat, skills]) => (
                   <div key={cat} className="space-y-1.5">
-                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{cat}</p>
+                    <p className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">{cat}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {skills.map((skill) => {
                         const isSelected = selectedSkills.some(
@@ -1027,8 +1039,8 @@ export const OnboardingPage: React.FC = () => {
                             onClick={() => toggleSkill(skill, cat)}
                             className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
                               isSelected
-                                ? 'bg-brand-600/30 border-brand-500 text-brand-200'
-                                : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                                ? 'border-emerald-500/70 bg-emerald-500/10 text-emerald-300 shadow-[0_0_16px_-6px_rgba(16,185,129,0.3)]'
+                                : 'bg-zinc-950/60 border-white/10 text-zinc-300 hover:border-emerald-500/30'
                             }`}
                           >
                             {isSelected ? '✓ ' : '+ '}
@@ -1043,7 +1055,7 @@ export const OnboardingPage: React.FC = () => {
 
               {/* Custom Skill Input */}
               <div className="pt-2">
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">Add Custom Skill</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">Add Custom Skill</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -1056,12 +1068,12 @@ export const OnboardingPage: React.FC = () => {
                       }
                     }}
                     placeholder="e.g. Solidity, Flutter, PyTorch"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-950/80 border border-white/10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                   />
                   <button
                     type="button"
                     onClick={handleAddCustomSkill}
-                    className="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold flex items-center gap-1 cursor-pointer transition-all"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add
                   </button>
@@ -1070,7 +1082,7 @@ export const OnboardingPage: React.FC = () => {
 
               {/* Experience Highlights / Projects */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-2">
+                <label className="block text-xs font-medium text-zinc-300 mb-2">
                   Experience Highlights (Select all that apply)
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1083,8 +1095,8 @@ export const OnboardingPage: React.FC = () => {
                         onClick={() => toggleExperienceType(item)}
                         className={`p-2.5 rounded-xl border text-xs text-left transition-all ${
                           isSelected
-                            ? 'bg-sky-600/20 border-sky-500 text-sky-200'
-                            : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'border-emerald-500/70 bg-emerald-500/10 text-emerald-300 shadow-[0_0_16px_-6px_rgba(16,185,129,0.3)]'
+                            : 'bg-zinc-950/60 border-white/10 text-zinc-400 hover:border-emerald-500/30'
                         }`}
                       >
                         {isSelected ? '✓ ' : '+ '}
@@ -1097,46 +1109,46 @@ export const OnboardingPage: React.FC = () => {
 
               {/* Professional Links */}
               <div className="space-y-3 pt-2">
-                <p className="text-xs font-semibold text-slate-300">Professional Links (Optional)</p>
+                <p className="text-xs font-medium text-zinc-300">Professional Links (Optional)</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="relative">
-                    <Github className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Github className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
                     <input
                       type="url"
                       value={github}
                       onChange={(e) => setGithub(e.target.value)}
                       placeholder="https://github.com/username"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-zinc-950/80 border border-white/10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                     />
                   </div>
                   <div className="relative">
-                    <Linkedin className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Linkedin className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
                     <input
                       type="url"
                       value={linkedin}
                       onChange={(e) => setLinkedin(e.target.value)}
                       placeholder="https://linkedin.com/in/username"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-zinc-950/80 border border-white/10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                     />
                   </div>
                   <div className="relative">
-                    <Globe className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Globe className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
                     <input
                       type="url"
                       value={portfolio}
                       onChange={(e) => setPortfolio(e.target.value)}
                       placeholder="https://yourportfolio.dev"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-zinc-950/80 border border-white/10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                     />
                   </div>
                   <div className="relative">
-                    <Code2 className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Code2 className="w-4 h-4 text-zinc-500 absolute left-3 top-2.5" />
                     <input
                       type="url"
                       value={leetcode}
                       onChange={(e) => setLeetcode(e.target.value)}
                       placeholder="https://leetcode.com/username"
-                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-white focus:outline-none focus:border-brand-400"
+                      className="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-zinc-950/80 border border-white/10 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                     />
                   </div>
                 </div>
@@ -1148,55 +1160,52 @@ export const OnboardingPage: React.FC = () => {
           {currentStep === 5 && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <h3 className="text-lg font-bold tracking-tight text-zinc-50 flex items-center gap-2">
                   <FileCheck className="w-5 h-5 text-emerald-400" /> Review Your Career Profile
                 </h3>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-zinc-400 mt-1">
                   Everything looks ready! Review your information below or jump back to edit any section.
                 </p>
               </div>
 
               {/* Review Section Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Account Card */}
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-xl bg-zinc-950/60 border border-white/10">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-xs font-bold text-brand-300 uppercase tracking-wider">Account</h4>
+                    <h4 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Account</h4>
                   </div>
-                  <p className="text-sm font-semibold text-white">{user?.name || 'Student'}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">{user?.email}</p>
+                  <p className="text-sm font-semibold text-zinc-100">{user?.name || 'Student'}</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">{user?.email}</p>
                 </div>
 
-                {/* Education Card */}
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-xl bg-zinc-950/60 border border-white/10">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-xs font-bold text-brand-300 uppercase tracking-wider">Education</h4>
+                    <h4 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Education</h4>
                     <button
                       type="button"
                       onClick={() => setCurrentStep(2)}
-                      className="text-xs text-brand-400 hover:underline cursor-pointer"
+                      className="text-xs text-emerald-400 hover:underline cursor-pointer"
                     >
                       Edit
                     </button>
                   </div>
-                  <p className="text-xs font-bold text-white">
+                  <p className="text-xs font-bold text-zinc-100">
                     {qualification} in {degree || 'Engineering'}
                   </p>
-                  <p className="text-xs text-slate-300 mt-0.5">{institution || 'Institution not specified'}</p>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-zinc-300 mt-0.5">{institution || 'Institution not specified'}</p>
+                  <p className="text-[11px] text-zinc-400 mt-1">
                     Status: {educationStatus} • Class of {graduationYear}
                     {grade ? ` • Grade: ${grade}` : ''}
                   </p>
                 </div>
 
-                {/* Career Goals Card */}
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-xl bg-zinc-950/60 border border-white/10">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-xs font-bold text-brand-300 uppercase tracking-wider">Target Job</h4>
+                    <h4 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Target Job</h4>
                     <button
                       type="button"
                       onClick={() => setCurrentStep(3)}
-                      className="text-xs text-brand-400 hover:underline cursor-pointer"
+                      className="text-xs text-emerald-400 hover:underline cursor-pointer"
                     >
                       Edit
                     </button>
@@ -1204,30 +1213,29 @@ export const OnboardingPage: React.FC = () => {
                   <p className="text-sm font-bold text-emerald-400">
                     {isCustomRole ? customRoleInput || 'Software Engineer' : targetRole}
                   </p>
-                  <p className="text-xs text-slate-300 mt-1">Goal: {primaryGoal}</p>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-xs text-zinc-300 mt-1">Goal: {primaryGoal}</p>
+                  <p className="text-[11px] text-zinc-400 mt-1">
                     Timeline: {targetTimeline} • Arrangement: {workArrangement} ({employmentType})
                   </p>
                 </div>
 
-                {/* Skills & Experience Card */}
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-xl bg-zinc-950/60 border border-white/10">
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="text-xs font-bold text-brand-300 uppercase tracking-wider">Skills</h4>
+                    <h4 className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Skills</h4>
                     <button
                       type="button"
                       onClick={() => setCurrentStep(4)}
-                      className="text-xs text-brand-400 hover:underline cursor-pointer"
+                      className="text-xs text-emerald-400 hover:underline cursor-pointer"
                     >
                       Edit
                     </button>
                   </div>
-                  <p className="text-xs text-slate-300 mb-2">Level: {experienceLevel}</p>
+                  <p className="text-xs text-zinc-300 mb-2">Level: {experienceLevel}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedSkills.map((s) => (
                       <span
                         key={s.name}
-                        className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[11px] text-brand-200"
+                        className="px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300"
                       >
                         {s.name} ({s.proficiency || 'Mid'})
                       </span>
@@ -1239,18 +1247,18 @@ export const OnboardingPage: React.FC = () => {
           )}
 
           {/* Navigation Footer */}
-          <div className="flex items-center justify-between pt-8 border-t border-slate-800 mt-8">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-8 border-t border-white/10 mt-8">
             {currentStep > 2 ? (
               <button
                 type="button"
                 onClick={handleBack}
                 disabled={saving}
-                className="px-4 py-2.5 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-900 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-white/15 bg-white/[0.04] text-xs font-semibold text-zinc-200 hover:bg-white/[0.08] hover:border-emerald-500/40 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" /> Back
               </button>
             ) : (
-              <div />
+              <div className="hidden sm:block" />
             )}
 
             {currentStep < 5 ? (
@@ -1258,10 +1266,10 @@ export const OnboardingPage: React.FC = () => {
                 type="button"
                 onClick={handleNext}
                 disabled={saving}
-                className="px-6 py-2.5 rounded-xl gradient-button font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-lg shadow-brand-500/20"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-zinc-950 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_24px_-6px_rgba(16,185,129,0.6)] hover:brightness-110 transition-all"
               >
                 {saving ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
                     Continue <ArrowRight className="w-4 h-4" />
@@ -1273,13 +1281,13 @@ export const OnboardingPage: React.FC = () => {
                 type="button"
                 onClick={handleComplete}
                 disabled={saving}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-zinc-950 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_24px_-6px_rgba(16,185,129,0.6)] hover:brightness-110 transition-all"
               >
                 {saving ? (
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-zinc-950 border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
-                    <CheckCircle2 className="w-4 h-4" /> Complete Setup & Launch Dashboard
+                    <CheckCircle2 className="w-4 h-4" /> Complete Setup &amp; Launch Dashboard
                   </>
                 )}
               </button>
