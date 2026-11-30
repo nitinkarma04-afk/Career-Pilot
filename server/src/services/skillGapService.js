@@ -2,6 +2,139 @@
  * Skill Gap Analysis Engine Service
  */
 
+const SKILL_ALIASES = {
+  node: 'node.js',
+  nodejs: 'node.js',
+  'node.js': 'node.js',
+  express: 'express.js',
+  expressjs: 'express.js',
+  'express.js': 'express.js',
+  react: 'react',
+  reactjs: 'react',
+  'react.js': 'react',
+  next: 'next.js',
+  nextjs: 'next.js',
+  'next.js': 'next.js',
+  ts: 'typescript',
+  typescript: 'typescript',
+  js: 'javascript',
+  javascript: 'javascript',
+  git: 'git & github',
+  github: 'git & github',
+  'git & github': 'git & github',
+  postgres: 'postgresql',
+  postgresql: 'postgresql',
+  mysql: 'mysql',
+  mongodb: 'mongodb',
+  mongo: 'mongodb',
+  rest: 'rest apis',
+  'rest api': 'rest apis',
+  'rest apis': 'rest apis',
+  'restful api': 'rest apis',
+  'restful apis': 'rest apis',
+  ml: 'machine learning',
+  'machine learning': 'machine learning',
+  dl: 'deep learning',
+  'deep learning': 'deep learning',
+  genai: 'generative ai',
+  'generative ai': 'generative ai',
+  tailwind: 'tailwind css',
+  'tailwind css': 'tailwind css',
+  cicd: 'ci/cd',
+  'ci/cd': 'ci/cd',
+  k8s: 'kubernetes',
+  kubernetes: 'kubernetes',
+};
+
+const SQL_EQUIVALENTS = ['sql', 'mysql', 'postgresql', 'postgres', 'sqlite'];
+
+const EXTRA_INDUSTRY_SKILLS = [
+  'TypeScript',
+  'Docker',
+  'Kubernetes',
+  'Redis',
+  'AWS',
+  'CI/CD',
+  'Jest',
+  'GraphQL',
+  'Next.js',
+  'Tailwind CSS',
+  'System Design',
+  'Microservices',
+];
+
+const normalizeSkillName = (skill = '') => {
+  const lower = typeof skill === 'string' ? skill.trim().toLowerCase() : '';
+  if (!lower) return '';
+  return SKILL_ALIASES[lower] || lower;
+};
+
+const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Extract real technical skills from a raw job description string.
+ * Falls back to getRoleRequirements(targetRole) if fewer than 2 skills are detected.
+ */
+const extractSkillsFromJobDescription = (jdText = '', targetRole = '') => {
+  const text = typeof jdText === 'string' ? jdText.trim() : '';
+  if (!text) return getRoleRequirements(targetRole);
+
+  // Build ordered unique catalog of canonical skills
+  const catalog = [];
+  const seenCatalog = new Set();
+  const addCatalog = (skill) => {
+    const key = skill.toLowerCase();
+    if (!seenCatalog.has(key)) {
+      seenCatalog.add(key);
+      catalog.push(skill);
+    }
+  };
+
+  Object.values(ROLE_SKILL_MATRIX).forEach((entry) => {
+    entry.requiredSkills.forEach(addCatalog);
+    entry.preferredSkills.forEach(addCatalog);
+  });
+  EXTRA_INDUSTRY_SKILLS.forEach(addCatalog);
+
+  // Map canonical skill -> all searchable tokens/aliases
+  const aliasMap = new Map();
+  catalog.forEach((skill) => {
+    const norm = normalizeSkillName(skill);
+    const terms = new Set([skill.toLowerCase(), norm]);
+    Object.entries(SKILL_ALIASES).forEach(([alias, canonical]) => {
+      if (canonical === norm) terms.add(alias);
+    });
+    aliasMap.set(skill, Array.from(terms));
+  });
+
+  const lowerText = text.toLowerCase();
+  const extracted = [];
+  const extractedNorms = new Set();
+
+  for (const skill of catalog) {
+    const terms = aliasMap.get(skill) || [skill.toLowerCase()];
+    const matched = terms.some((term) => {
+      if (!term) return false;
+      const pattern = new RegExp(`(^|[^a-z0-9+])${escapeRegExp(term)}([^a-z0-9+]|$)`, 'i');
+      return pattern.test(lowerText);
+    });
+    const norm = normalizeSkillName(skill);
+    if (matched && !extractedNorms.has(norm)) {
+      extractedNorms.add(norm);
+      extracted.push(skill);
+    }
+  }
+
+  if (extracted.length >= 2) {
+    return {
+      requiredSkills: extracted.slice(0, 6),
+      preferredSkills: extracted.slice(6, 10),
+    };
+  }
+
+  return getRoleRequirements(targetRole);
+};
+
 const ROLE_SKILL_MATRIX = {
   'Software Development Engineer': {
     requiredSkills: ['DSA', 'JavaScript', 'SQL', 'OOP', 'Git & GitHub'],
@@ -135,9 +268,32 @@ const analyzeSkillGap = (
   const studentSkillMap = new Map();
   studentSkills.forEach((s) => {
     if (s && typeof s.name === 'string') {
-      studentSkillMap.set(s.name.toLowerCase(), s.proficiencyLevel || 0);
+      const raw = s.name.trim().toLowerCase();
+      const canonical = normalizeSkillName(s.name);
+      const prof = s.proficiencyLevel || 0;
+      if (raw) {
+        studentSkillMap.set(raw, Math.max(studentSkillMap.get(raw) || 0, prof));
+      }
+      if (canonical) {
+        studentSkillMap.set(canonical, Math.max(studentSkillMap.get(canonical) || 0, prof));
+      }
     }
   });
+
+  const lookupProficiency = (targetSkill) => {
+    const raw = targetSkill.trim().toLowerCase();
+    const canonical = normalizeSkillName(targetSkill);
+    let best = Math.max(
+      studentSkillMap.get(raw) || 0,
+      studentSkillMap.get(canonical) || 0
+    );
+    if (canonical === 'sql') {
+      SQL_EQUIVALENTS.forEach((sqlAlias) => {
+        best = Math.max(best, studentSkillMap.get(sqlAlias) || 0);
+      });
+    }
+    return best;
+  };
 
   const matchingSkills = [];
   const missingSkills = [];
@@ -148,8 +304,7 @@ const analyzeSkillGap = (
 
   // Evaluate Required Skills
   targetRequired.forEach((reqSkill) => {
-    const norm = reqSkill.toLowerCase();
-    const currentProf = studentSkillMap.get(norm) || 0;
+    const currentProf = lookupProficiency(reqSkill);
     const requiredProf = 80;
 
     if (currentProf >= 70) {
@@ -187,8 +342,7 @@ const analyzeSkillGap = (
 
   // Evaluate Preferred Skills
   targetPreferred.forEach((prefSkill) => {
-    const norm = prefSkill.toLowerCase();
-    const currentProf = studentSkillMap.get(norm) || 0;
+    const currentProf = lookupProficiency(prefSkill);
     const requiredProf = 60;
 
     if (currentProf >= 60) {
@@ -243,5 +397,8 @@ const analyzeSkillGap = (
 module.exports = {
   analyzeSkillGap,
   getRoleRequirements,
+  extractSkillsFromJobDescription,
+  normalizeSkillName,
+  SKILL_ALIASES,
   ROLE_SKILL_MATRIX,
 };

@@ -8,6 +8,7 @@ const StudentProfile = require('../models/StudentProfile');
 const { analyzeResumeBuffer, reanalyzeExistingResume } = require('../services/resumeAnalysisService');
 const { generateTextReport } = require('../services/resumeReportService');
 const { isValidPdfBuffer } = require('../services/resumeParserService');
+const { generateJSON } = require('../ai/llmClient');
 
 /**
  * Upload and analyze a PDF resume
@@ -224,6 +225,83 @@ const downloadResumeReport = async (req, res, next) => {
   }
 };
 
+/**
+ * Build deterministic role-aware fallback bullets if the LLM request fails or times out.
+ */
+const buildFallbackBullets = (targetRole, focusArea, context) => {
+  const ctxHint = context ? ` incorporating ${context.slice(0, 50).replace(/\s+/g, ' ')}` : '';
+  return [
+    `Engineered production-ready ${targetRole} features${ctxHint}, improving core workflow throughput by 30% and reducing manual overhead.`,
+    `Architected clean, testable services centered on ${focusArea}, lowering average response latency by 35% under concurrent load.`,
+    `Optimized critical data structures, query paths, and error handling for ${targetRole} systems, achieving 99.9% uptime.`,
+    `Implemented automated integration tests and CI/CD checks, cutting post-release regressions by 40% across iterative sprints.`,
+    `Partnered with peers to deliver high-impact ${targetRole} milestones${ctxHint}, accelerating feature delivery by 25%.`
+  ];
+};
+
+/**
+ * Generate 5 ATS-optimized, XYZ-formula engineering resume bullets
+ * POST /api/resume/generate-bullets
+ */
+const generateResumeBullets = async (req, res, next) => {
+  try {
+    const targetRole = (req.body?.targetRole || '').trim();
+    if (!targetRole) {
+      return res.status(400).json({
+        success: false,
+        message: 'Target role is required to generate tailored resume bullets.'
+      });
+    }
+
+    const context = (req.body?.context || '').trim();
+    const focusArea = (req.body?.focusArea || 'Quantified Impact & Metrics').trim();
+
+    const prompt = [
+      `You are an expert technical resume writer for engineering students and software engineers.`,
+      `Generate exactly 5 ATS-optimized resume bullet points using Google's XYZ formula ("Accomplished [X] as measured by [Y], by doing [Z]").`,
+      `Target Role: ${targetRole}`,
+      `Focus Area: ${focusArea}`,
+      context ? `Project / Internship Context: ${context}` : 'Project / Internship Context: General software engineering coursework, projects, and internship deliverables.',
+      `Return ONLY valid JSON matching: { "bullets": ["bullet 1", "bullet 2", "bullet 3", "bullet 4", "bullet 5"] }.`,
+      `Rules: Start each bullet with a strong action verb, include realistic quantified metrics, avoid first-person pronouns, and keep each bullet concise (1-2 lines).`
+    ].join('\n');
+
+    let bullets = [];
+    try {
+      const result = await generateJSON(prompt, {
+        task: 'resume_bullets',
+        agent: 'resume_bullets',
+        targetRole,
+        context,
+        focusArea,
+        timeoutMs: 20000
+      });
+
+      if (Array.isArray(result?.bullets)) {
+        bullets = result.bullets
+          .map((b) => (typeof b === 'string' ? b.trim() : ''))
+          .filter(Boolean)
+          .slice(0, 5);
+      }
+    } catch (llmError) {
+      console.warn('[ResumeController] Bullet generation LLM fallback triggered:', llmError.message);
+    }
+
+    if (bullets.length === 0) {
+      bullets = buildFallbackBullets(targetRole, focusArea, context);
+    }
+
+    return res.json({
+      success: true,
+      bullets,
+      targetRole,
+      focusArea
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   uploadAndAnalyzeResume,
   getLatestResume,
@@ -231,5 +309,6 @@ module.exports = {
   getResumeById,
   reanalyzeResume,
   deleteResume,
-  downloadResumeReport
+  downloadResumeReport,
+  generateResumeBullets
 };

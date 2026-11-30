@@ -7,7 +7,8 @@ const {
   getResumeById,
   reanalyzeResume,
   deleteResume,
-  downloadResumeReport
+  downloadResumeReport,
+  generateResumeBullets
 } = require('../controllers/resumeController');
 const authMiddleware = require('../middleware/authMiddleware');
 const { uploadSinglePdf } = require('../middleware/uploadMiddleware');
@@ -21,6 +22,9 @@ router.post('/upload', uploadSinglePdf('resume'), uploadAndAnalyzeResume); // Ba
 
 // Get latest analysis
 router.get('/', getLatestResume);
+
+// Generate AI resume bullets
+router.post('/generate-bullets', generateResumeBullets);
 
 // Get paginated analysis history
 router.get('/history', getResumeHistory);

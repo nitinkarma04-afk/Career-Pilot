@@ -715,6 +715,22 @@ const generateMockResponse = (prompt, options) => {
     return `Based on the provided documentation ${cited}, the material covers key technical principles, architecture requirements, and operational workflows described in your uploaded files.`;
   }
 
+  if (task === 'resume_bullets') {
+    const role = options.targetRole || 'Software Development Engineer';
+    const focus = options.focusArea || 'Quantified Impact & Metrics';
+    const ctx = (options.context || '').trim();
+    const ctxPhrase = ctx ? ` leveraging ${ctx.slice(0, 60).replace(/\s+/g, ' ')}` : '';
+    return JSON.stringify({
+      bullets: [
+        `Engineered scalable ${role} modules${ctxPhrase}, improving end-to-end throughput by 32% while maintaining 99.9% service reliability.`,
+        `Architected modular APIs and data pipelines focused on ${focus}, reducing p95 latency from 420ms to 165ms across core workflows.`,
+        `Automated validation, CI checks, and regression suites for ${role} deliverables, cutting deployment defects by 40% across sprint releases.`,
+        `Optimized database queries, caching layers, and state management${ctxPhrase}, lowering memory footprint by 28% under peak load.`,
+        `Collaborated with cross-functional teams to ship production features aligned with ${focus}, accelerating release velocity by 25%.`
+      ]
+    });
+  }
+
   return "Mock response generated successfully.";
 };
 
