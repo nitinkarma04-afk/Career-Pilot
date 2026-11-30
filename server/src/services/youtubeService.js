@@ -51,6 +51,49 @@ const extractPlaylistId = (input) => {
 };
 
 /**
+ * Safely extracts and validates a YouTube Video ID from watch, youtu.be, embed, or shorts URLs.
+ * @param {string} input
+ * @returns {string|null}
+ */
+const extractVideoId = (input) => {
+  if (!input || typeof input !== 'string') return null;
+  const trimmed = input.trim();
+
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+    return trimmed;
+  }
+
+  try {
+    const url = new URL(trimmed);
+    const hostname = url.hostname.toLowerCase().replace(/^www\./, '');
+    const isYouTube = ALLOWED_YOUTUBE_HOSTS.has(hostname) || hostname.endsWith('.youtube.com');
+    if (!isYouTube) return null;
+
+    if (hostname === 'youtu.be') {
+      const id = url.pathname.replace(/^\/+/, '').split('/')[0];
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    }
+
+    const vParam = url.searchParams.get('v');
+    if (vParam) {
+      const cleanV = vParam.trim().slice(0, 11);
+      if (/^[a-zA-Z0-9_-]{11}$/.test(cleanV)) {
+        return cleanV;
+      }
+    }
+
+    const pathMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+    if (pathMatch) {
+      return pathMatch[1];
+    }
+
+    return null;
+  } catch (_) {
+    return null;
+  }
+};
+
+/**
  * Parses an ISO 8601 duration string (e.g. 'PT1H15M33S') into total seconds and a formatted string.
  * @param {string} isoDuration
  * @returns {{ seconds: number, formatted: string }}
@@ -318,9 +361,103 @@ const fetchPlaylistData = async (playlistId) => {
   };
 };
 
+/**
+ * Fetches metadata for a single YouTube video via YouTube Data API v3 or public oEmbed fallback.
+ * @param {string} videoId
+ * @returns {Promise<Object>}
+ */
+const fetchSingleVideoData = async (videoId) => {
+  const apiKey = process.env.YOUTUBE_API_KEY;
+  const isMockAi = process.env.MOCK_AI === 'true';
+  const defaultThumb = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+
+  if (apiKey && apiKey !== 'mock_key' && apiKey !== 'your_youtube_data_api_key' && !isMockAi) {
+    const endpoint = `https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&id=${encodeURIComponent(videoId)}&key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(endpoint, { signal: AbortSignal.timeout(12000) });
+    if (res.ok) {
+      const data = await res.json();
+      const item = data.items?.[0];
+      if (item) {
+        const snippet = item.snippet || {};
+        const thumb =
+          snippet.thumbnails?.maxres?.url ||
+          snippet.thumbnails?.standard?.url ||
+          snippet.thumbnails?.high?.url ||
+          snippet.thumbnails?.medium?.url ||
+          defaultThumb;
+        const { seconds: durationSeconds, formatted: durationFormatted } = parseDuration(
+          item.contentDetails?.duration
+        );
+        const title = snippet.title || `YouTube Tutorial (${videoId})`;
+        return {
+          playlistId: `video_${videoId}`,
+          title,
+          description: snippet.description || '',
+          thumbnailUrl: thumb,
+          channelTitle: snippet.channelTitle || 'YouTube Creator',
+          channelId: snippet.channelId || '',
+          lessons: [
+            {
+              videoId,
+              title,
+              description: snippet.description || '',
+              thumbnailUrl: thumb,
+              position: 1,
+              durationSeconds,
+              durationFormatted
+            }
+          ]
+        };
+      }
+    }
+  }
+
+  // Public oEmbed fallback (no API key required)
+  let title = `YouTube Tutorial (${videoId})`;
+  let channelTitle = 'YouTube';
+  let thumbnailUrl = defaultThumb;
+
+  if (process.env.NODE_ENV !== 'test') {
+    try {
+      const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`;
+      const oRes = await fetch(oembedUrl, { signal: AbortSignal.timeout(5000) });
+      if (oRes.ok) {
+        const oData = await oRes.json();
+        if (oData.title) title = oData.title;
+        if (oData.author_name) channelTitle = oData.author_name;
+        if (oData.thumbnail_url) thumbnailUrl = oData.thumbnail_url;
+      }
+    } catch (_) {
+      // Offline / network fallback
+    }
+  }
+
+  return {
+    playlistId: `video_${videoId}`,
+    title,
+    description: 'Imported single YouTube tutorial video.',
+    thumbnailUrl,
+    channelTitle,
+    channelId: '',
+    lessons: [
+      {
+        videoId,
+        title,
+        description: `Watch and track progress for ${title}.`,
+        thumbnailUrl,
+        position: 1,
+        durationSeconds: 1800,
+        durationFormatted: '30:00'
+      }
+    ]
+  };
+};
+
 module.exports = {
   extractPlaylistId,
+  extractVideoId,
   parseDuration,
   fetchPlaylistData,
+  fetchSingleVideoData,
   generateMockPlaylist
 };

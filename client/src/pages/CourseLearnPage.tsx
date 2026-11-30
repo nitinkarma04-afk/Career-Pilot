@@ -149,7 +149,7 @@ export const CourseLearnPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#070b14] flex flex-col items-center justify-center text-zinc-300">
+      <div className="min-h-screen bg-[#09090B] flex flex-col items-center justify-center text-zinc-300">
         <RefreshCw className="w-8 h-8 text-emerald-500 animate-spin mb-3" />
         <p className="text-xs font-semibold">Entering Distraction-Free Learning Mode...</p>
       </div>
@@ -158,7 +158,7 @@ export const CourseLearnPage: React.FC = () => {
 
   if (!course || !currentLesson) {
     return (
-      <div className="min-h-screen bg-[#070b14] flex flex-col items-center justify-center text-zinc-300 p-6 text-center">
+      <div className="min-h-screen bg-[#09090B] flex flex-col items-center justify-center text-zinc-300 p-6 text-center">
         <h2 className="text-lg font-bold text-white mb-2">Lesson Not Found</h2>
         <p className="text-xs text-zinc-400 mb-4 max-w-sm">
           The requested video could not be found in this course.
@@ -174,7 +174,7 @@ export const CourseLearnPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-zinc-100 flex flex-col select-none overflow-x-hidden">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col select-none overflow-x-hidden">
       {/* Distraction-Free Focused Header */}
       <header className="h-14 bg-[#0b0f19]/90 border-b border-white/10 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40 backdrop-blur-md">
         {/* Left: Navigation back links */}

@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const Course = require('../models/Course');
+const Roadmap = require('../models/Roadmap');
 const youtubeService = require('../services/youtubeService');
 const courseProgressService = require('../services/courseProgressService');
 
@@ -19,29 +20,35 @@ const importCourse = async (req, res, next) => {
     }
 
     const playlistId = youtubeService.extractPlaylistId(playlistUrl);
-    if (!playlistId) {
+    const videoId = playlistId ? null : youtubeService.extractVideoId(playlistUrl);
+
+    if (!playlistId && !videoId) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid YouTube playlist URL. Supported formats: https://www.youtube.com/playlist?list=ID or https://www.youtube.com/watch?v=VIDEO_ID&list=ID'
+        message: 'Please provide a valid YouTube playlist or single video URL.'
       });
     }
+
+    const resolvedId = playlistId || `video_${videoId}`;
 
     // Check duplicate import for this user
     const existingCourse = await Course.findOne({
       userId: req.user.userId,
-      youtubePlaylistId: playlistId
+      youtubePlaylistId: resolvedId
     });
 
     if (existingCourse) {
       return res.status(409).json({
         success: false,
-        message: 'You have already imported this playlist into your Learning Hub.',
+        message: 'You have already imported this course into your Learning Hub.',
         courseId: existingCourse._id
       });
     }
 
-    // Fetch playlist metadata from YouTube
-    const playlistData = await youtubeService.fetchPlaylistData(playlistId);
+    // Fetch playlist or single-video metadata from YouTube
+    const playlistData = playlistId
+      ? await youtubeService.fetchPlaylistData(playlistId)
+      : await youtubeService.fetchSingleVideoData(videoId);
 
     if (!playlistData.lessons || playlistData.lessons.length === 0) {
       return res.status(400).json({
@@ -68,7 +75,7 @@ const importCourse = async (req, res, next) => {
     // Create course record
     const newCourse = await Course.create({
       userId: req.user.userId,
-      youtubePlaylistId: playlistId,
+      youtubePlaylistId: resolvedId,
       playlistUrl: playlistUrl.trim(),
       title: playlistData.title,
       description: playlistData.description,
@@ -83,7 +90,7 @@ const importCourse = async (req, res, next) => {
 
     res.status(201).json({
       success: true,
-      message: 'Playlist imported successfully!',
+      message: playlistId ? 'Playlist imported successfully!' : 'Video tutorial imported successfully!',
       course: newCourse
     });
   } catch (error) {
@@ -271,8 +278,10 @@ const refreshCourse = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Course not found or unauthorized' });
     }
 
-    // Refetch latest playlist data
-    const freshData = await youtubeService.fetchPlaylistData(course.youtubePlaylistId);
+    // Refetch latest playlist or single-video data
+    const freshData = course.youtubePlaylistId.startsWith('video_')
+      ? await youtubeService.fetchSingleVideoData(course.youtubePlaylistId.replace(/^video_/, ''))
+      : await youtubeService.fetchPlaylistData(course.youtubePlaylistId);
 
     // Merge fresh lessons with existing lessons, preserving student progress
     const mergedLessons = courseProgressService.mergeRefreshedLessons(course.lessons, freshData.lessons);
@@ -357,6 +366,72 @@ const updateLessonProgress = async (req, res, next) => {
     course.status = metrics.status;
 
     await course.save();
+
+    // Sync completed course with active Roadmap task if applicable
+    if (course.status === 'completed') {
+      try {
+        const roadmap = await Roadmap.findOne({ userId: req.user.userId });
+        if (roadmap && Array.isArray(roadmap.weeks) && roadmap.weeks.length > 0) {
+          const CATEGORY_ROADMAP_MAP = {
+            'Data Structures & Algorithms': 'DSA',
+            'System Design': 'System Design',
+            'Career & Interview Prep': 'Interview',
+            'Web Development': 'Core Tech',
+            'Machine Learning & AI': 'Core Tech',
+            'DevOps & Cloud': 'Core Tech',
+            'Mobile Development': 'Projects',
+            'Computer Science Fundamentals': 'Core Tech',
+          };
+
+          const mappedRoadmapCat = CATEGORY_ROADMAP_MAP[course.category] || 'Core Tech';
+          const titleKeywords = (course.title || '')
+            .toLowerCase()
+            .split(/[^a-z0-9.+#]+/)
+            .filter((w) => w.length >= 3);
+
+          const activeWeek =
+            roadmap.weeks.find((w) => w.status === 'in_progress') ||
+            roadmap.weeks.find((w) => w.tasks.some((t) => t.status !== 'completed'));
+
+          if (activeWeek) {
+            const matchingTask = activeWeek.tasks.find((t) => {
+              if (t.status === 'completed') return false;
+              const haystack = `${t.title} ${t.description}`.toLowerCase();
+              const keywordMatch = titleKeywords.some((kw) => haystack.includes(kw));
+              return keywordMatch || t.category === mappedRoadmapCat;
+            });
+
+            if (matchingTask) {
+              matchingTask.status = 'completed';
+              matchingTask.completionPercentage = 100;
+
+              let totalTasks = 0;
+              let completedTasks = 0;
+              for (let i = 0; i < roadmap.weeks.length; i += 1) {
+                const wk = roadmap.weeks[i];
+                wk.tasks.forEach((t) => {
+                  totalTasks += 1;
+                  if (t.status === 'completed') completedTasks += 1;
+                });
+                const allDone = wk.tasks.length > 0 && wk.tasks.every((t) => t.status === 'completed');
+                if (allDone) {
+                  wk.status = 'completed';
+                  const nextWk = roadmap.weeks[i + 1];
+                  if (nextWk && nextWk.status === 'locked') {
+                    nextWk.status = 'in_progress';
+                  }
+                }
+              }
+
+              roadmap.overallProgress = Math.round((completedTasks / Math.max(1, totalTasks)) * 100);
+              await roadmap.save();
+            }
+          }
+        }
+      } catch (syncErr) {
+        console.warn('[CourseController] Roadmap sync skipped:', syncErr.message);
+      }
+    }
 
     res.json({
       success: true,

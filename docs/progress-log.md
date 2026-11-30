@@ -48,3 +48,45 @@
   - `SkillGapPage.tsx` previously sent hardcoded `InnovateTech` + static `requiredSkills`/`preferredSkills` arrays to `/jobs` and ignored `profile?.targetRole` and uploaded resume skills.
   - `skillsController.js` previously ignored `latestResume.parsedData.skills`, causing resume-verified skills not yet in `StudentProfile` to be marked `0%` missing.
 - **Next Step:** Proceed to Module 2 — Day 5 (Roadmap Generation Logic).
+
+---
+
+## Day 5 & Day 6 — Personalized 3-Week Roadmap Generation & Progress Persistence
+
+- **Date:** `2026-11-30`
+- **Module & Day:** Module 2 — Days 5 & 6 (`Dynamic Roadmap Generation & Persistence`)
+- **Tasks Completed:**
+  - [x] Enriched `getStudentRoadmapContext` in `server/src/controllers/roadmapController.js` to merge `StudentProfile` skills with latest completed `Resume` skills and combine `highPriorityGaps` + `mediumPriorityGaps` (high priority first)
+  - [x] Verified new and regenerated roadmaps initialize at `overallProgress: 0`, `Week 1` as `in_progress`, and `Weeks 2 & 3` as `locked` (`roadmapService.js` + `roadmapController.js`)
+  - [x] Upgraded `client/src/pages/RoadmapPage.tsx` with skeleton loader, animated SVG Circular Progress Ring, connected 3-Week Visual Stepper, category filter chips, optimistic 1-click task toggling (`PUT /api/roadmap/task`), and zero legacy `sky-*`/`slate-*` classes
+- **Files Inspected / Modified:**
+  - `server/src/controllers/roadmapController.js`
+  - `server/src/services/roadmapService.js` (verified)
+  - `client/src/pages/RoadmapPage.tsx`
+- **Findings / Bugs:**
+  - `RoadmapPage.tsx` previously had `via-sky-400` and `hover:bg-slate-700`, no skeleton state, and `getStudentRoadmapContext` did not include resume-parsed skills or medium-priority gaps.
+- **Next Step:** Proceed to Module 2 — Day 7 & Day 8 (YouTube Courses Import & Lecture Progress Sync).
+
+---
+
+## Day 7 & Day 8 — YouTube Video/Playlist Import, Roadmap Sync & Free Study Hub
+
+- **Date:** `2026-11-30`
+- **Module & Day:** Module 2 — Days 7 & 8 (`YouTube Courses Import & Lecture Progress Sync`)
+- **Tasks Completed:**
+  - [x] Added `extractVideoId` and `fetchSingleVideoData` (YouTube Data API v3 + public oEmbed fallback) to `server/src/services/youtubeService.js`
+  - [x] Updated `importCourse`, `refreshCourse`, and `updateLessonProgress` in `server/src/controllers/courseController.js` to support both playlists and single videos (`video_{videoId}`) and auto-complete matching active `Roadmap` tasks when a course reaches `100%`
+  - [x] Upgraded `ImportPlaylistModal.tsx` (playlist + single-video URL support, role-based default category, Obsidian + Emerald theme)
+  - [x] Upgraded `CoursesPage.tsx` with 3D glass KPI cards, highlighted **Free Study & AI Library** tab (4 Trusted Docs + 3 AI Study Companions: Google Gemini, ChatGPT, Claude AI), **Your Skill-Gap Study Launcher** (`Ask Gemini ↗`, `Read on GFG ↗`, `W3Schools ↗`, `YouTube Tutorials ↗`), and `?topic=` deep-linking
+  - [x] Built `RoadmapQuizModal.tsx` (7-domain 10-question verification quiz with `>= 7/10` pass rule) and upgraded `RoadmapPage.tsx` into a Day-by-Day schedule (`Days 1–2`, `Days 3–4`, `Days 5–7`) with `Learn in Courses →` (`/courses?topic=...`) and `✓ Verified (Score: X/10)` completion badges
+- **Files Inspected / Modified:**
+  - `server/src/services/youtubeService.js`
+  - `server/src/controllers/courseController.js`
+  - `client/src/components/courses/ImportPlaylistModal.tsx`
+  - `client/src/pages/CoursesPage.tsx`
+  - `client/src/pages/CourseDetailsPage.tsx`
+  - `client/src/pages/CourseLearnPage.tsx`
+- **Findings / Bugs:**
+  - Single YouTube video links (`youtu.be/...`, `watch?v=...` without `&list=`) were previously rejected by `importCourse`.
+  - `ImportPlaylistModal.tsx`, `CourseDetailsPage.tsx`, and `CourseLearnPage.tsx` contained legacy `#0e1424`, `#070b14`, `sky-*`, `slate-*`, and `brand-*` classes.
+- **Next Step:** Proceed to Module 3 — Day 9 & Day 10 (DSA Practice & Diagnostic Assessments).

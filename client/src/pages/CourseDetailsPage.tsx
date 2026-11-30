@@ -214,7 +214,7 @@ export const CourseDetailsPage: React.FC = () => {
               {/* Main Metadata */}
               <div className="flex-1 min-w-0 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                     {course.category || 'General'}
                   </span>
                   <Badge variant={progressPercentage === 100 ? 'completed' : progressPercentage > 0 ? 'in_progress' : 'pending'}>
@@ -240,7 +240,7 @@ export const CourseDetailsPage: React.FC = () => {
                   </div>
                   <div className="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sky-400 to-emerald-400 transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-400 transition-all duration-500"
                       style={{ width: `${progressPercentage}%` }}
                     />
                   </div>
@@ -436,7 +436,7 @@ export const CourseDetailsPage: React.FC = () => {
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                           isCurrent
                             ? 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-md shadow-emerald-500/30'
-                            : 'bg-zinc-800 hover:bg-slate-700 text-zinc-300 hover:text-white'
+                            : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-zinc-50'
                         }`}
                       >
                         <Play className="w-3 h-3 fill-current" />

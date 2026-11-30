@@ -15,10 +15,10 @@
 
 ## Module 2: Dynamic Roadmap & Courses Engine (Days 5 – 8)
 
-- [ ] **Day 5 — Roadmap Generation Logic:** Verify role-specific and gap-driven 3-week roadmap generation.
-- [ ] **Day 6 — Roadmap Progress Persistence:** Ensure new users start at `0%` / `Week 1` and task completion persists accurately in MongoDB.
-- [ ] **Day 7 — YouTube Courses Import:** Audit and fix playlist/course import and lecture structure generation.
-- [ ] **Day 8 — Lecture Progress & Completion Sync:** Verify lecture-by-lecture completion tracking and percentage persistence in MongoDB.
+- [x] **Day 5 — Roadmap Generation Logic:** Verify role-specific and gap-driven 3-week roadmap generation.
+- [x] **Day 6 — Roadmap Progress Persistence:** Ensure new users start at `0%` / `Week 1` and task completion persists accurately in MongoDB.
+- [x] **Day 7 — YouTube Courses Import:** Audit and fix playlist/course import and lecture structure generation.
+- [x] **Day 8 — Lecture Progress & Completion Sync:** Verify lecture-by-lecture completion tracking and percentage persistence in MongoDB.
 
 ---
 

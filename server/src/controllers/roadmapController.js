@@ -2,6 +2,7 @@ const Roadmap = require('../models/Roadmap');
 const SkillGap = require('../models/SkillGap');
 const StudentProfile = require('../models/StudentProfile');
 const DSAAssessment = require('../models/DSAAssessment');
+const Resume = require('../models/Resume');
 const { generatePersonalizedRoadmap } = require('../services/roadmapService');
 
 const ALLOWED_TASK_STATUSES = ['pending', 'in_progress', 'completed'];
@@ -13,16 +14,51 @@ const ALLOWED_TASK_STATUSES = ['pending', 'in_progress', 'completed'];
  * @returns {Promise<{ targetRole: string, studentSkills: Array, highPriorityGaps: Array<string>, dsaWeakTopics: Array<string> }>}
  */
 const getStudentRoadmapContext = async (userId) => {
-  const [profile, skillGap, latestDsa] = await Promise.all([
+  const [profile, skillGap, latestDsa, latestResume] = await Promise.all([
     StudentProfile.findOne({ userId }),
     SkillGap.findOne({ userId }),
     DSAAssessment.findOne({ userId }).sort({ createdAt: -1 }),
+    Resume.findOne({ userId, status: 'completed' }).sort({ createdAt: -1 }),
   ]);
 
+  // Merge profile skills + latest resume parsed skills (deduplicated)
+  const mergedSkills = [];
+  const seenSkills = new Set();
+
+  (profile?.skills || []).forEach((s) => {
+    const name = typeof s === 'string' ? s.trim() : s?.name?.trim();
+    if (name && !seenSkills.has(name.toLowerCase())) {
+      seenSkills.add(name.toLowerCase());
+      mergedSkills.push(typeof s === 'string' ? { name, proficiencyLevel: 60 } : s);
+    }
+  });
+
+  (latestResume?.parsedData?.skills || []).forEach((raw) => {
+    const name = typeof raw === 'string' ? raw.trim() : '';
+    if (name && !seenSkills.has(name.toLowerCase())) {
+      seenSkills.add(name.toLowerCase());
+      mergedSkills.push({ name, proficiencyLevel: 70 });
+    }
+  });
+
+  // Combine highPriorityGaps + mediumPriorityGaps (deduplicated, high priority first)
+  const combinedGaps = [];
+  const seenGaps = new Set();
+  [
+    ...(skillGap?.highPriorityGaps || []),
+    ...(skillGap?.mediumPriorityGaps || []),
+  ].forEach((gap) => {
+    const label = typeof gap === 'string' ? gap.trim() : '';
+    if (label && !seenGaps.has(label.toLowerCase())) {
+      seenGaps.add(label.toLowerCase());
+      combinedGaps.push(label);
+    }
+  });
+
   return {
-    targetRole: profile?.targetRole || 'Software Development Engineer',
-    studentSkills: profile?.skills || [],
-    highPriorityGaps: skillGap?.highPriorityGaps || [],
+    targetRole: profile?.targetRole || skillGap?.targetRole || 'Software Development Engineer',
+    studentSkills: mergedSkills,
+    highPriorityGaps: combinedGaps,
     dsaWeakTopics: latestDsa?.weakTopics || [],
   };
 };
