@@ -7,6 +7,7 @@ import {
   User,
   Settings,
   LogOut,
+  PanelLeftClose,
 } from 'lucide-react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -49,7 +50,25 @@ export const Navbar: React.FC<NavbarProps> = ({ title, subtitle }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cp_sidebar_open') !== 'false';
+    } catch {
+      return true;
+    }
+  });
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onSidebarState = (e: Event) => {
+      const detail = (e as CustomEvent<{ open: boolean }>).detail;
+      if (detail && typeof detail.open === 'boolean') {
+        setIsSidebarOpen(detail.open);
+      }
+    };
+    window.addEventListener('cp-sidebar-state', onSidebarState);
+    return () => window.removeEventListener('cp-sidebar-state', onSidebarState);
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -90,20 +109,26 @@ export const Navbar: React.FC<NavbarProps> = ({ title, subtitle }) => {
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 shrink-0 h-16 bg-[#09090B]/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-6 flex items-center justify-between gap-4 shadow-[0_8px_30px_rgba(0,0,0,0.55)] after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-emerald-500/25 after:to-transparent">
+    <header className="sticky top-0 z-30 shrink-0 w-full max-w-full h-16 bg-[#09090B]/85 backdrop-blur-xl border-b border-white/[0.08] px-4 lg:px-6 flex items-center justify-between gap-3 shadow-[0_8px_30px_rgba(0,0,0,0.55)] after:content-[''] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-emerald-500/25 after:to-transparent">
       {/* Left: Mobile Drawer Toggle + Quick-Jump Category Pills */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={handleToggleSidebar}
-          className="lg:hidden text-zinc-400 hover:text-zinc-100 p-2 rounded-lg border border-white/10 bg-white/[0.03] transition-colors"
-          aria-label="Toggle navigation menu"
+          className="text-zinc-400 hover:text-emerald-300 p-2 rounded-lg border border-white/10 bg-white/[0.03] hover:border-emerald-500/40 transition-colors shrink-0"
+          title={isSidebarOpen ? 'Collapse Sidebar (Full Width)' : 'Expand Sidebar'}
+          aria-label={isSidebarOpen ? 'Collapse Sidebar' : 'Expand Sidebar'}
         >
-          <Menu className="w-4 h-4" />
+          {isSidebarOpen ? (
+            <PanelLeftClose className="w-4 h-4 hidden lg:block" />
+          ) : (
+            <Menu className="w-4 h-4 hidden lg:block" />
+          )}
+          <Menu className="w-4 h-4 lg:hidden" />
         </button>
 
         {/* Desktop Quick-Jump Pills */}
-        <div className="hidden xl:flex items-center gap-1 bg-white/[0.03] border border-white/[0.08] rounded-full p-1">
+        <div className="hidden xl:flex items-center gap-1 bg-white/[0.03] border border-white/[0.08] rounded-full p-1 min-w-0">
           {QUICK_JUMP_PILLS.map((pill) => {
             const isActive = pill.matches.some((m) =>
               location.pathname.startsWith(m)
@@ -112,7 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({ title, subtitle }) => {
               <NavLink
                 key={pill.path}
                 to={pill.path}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
+                className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
                   isActive
                     ? 'bg-emerald-500/15 border border-emerald-500/35 text-emerald-300'
                     : 'border border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
@@ -140,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({ title, subtitle }) => {
       </div>
 
       {/* Right: Notification + Ask AI Mentor CTA + User Profile Dropdown */}
-      <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <Link
           to="/progress"
           className="p-2 rounded-xl bg-white/[0.03] border border-white/10 text-zinc-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-colors"

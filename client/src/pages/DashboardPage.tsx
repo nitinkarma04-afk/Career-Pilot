@@ -180,7 +180,7 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div
-      className="landing-page min-h-screen bg-[#09090B] flex text-zinc-100 font-sans selection:bg-emerald-500 selection:text-zinc-950 relative overflow-x-clip"
+      className="landing-page h-screen w-full overflow-hidden bg-[#09090B] flex text-zinc-100 font-sans selection:bg-emerald-500 selection:text-zinc-950 relative"
       style={{
         backgroundImage:
           'radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px)',
@@ -195,10 +195,10 @@ export const DashboardPage: React.FC = () => {
 
       <Sidebar />
 
-      <div className="flex-1 flex flex-col min-w-0 relative z-10">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden relative z-10">
         <Navbar />
 
-        <main className="relative p-4 sm:p-6 lg:p-8 space-y-5 max-w-[1400px] w-full mx-auto">
+        <main className="relative flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 lg:px-8 py-6 space-y-5 max-w-[1400px] w-full mx-auto">
           {/* Atmospheric Emerald Ambient Spotlight Glow */}
           <div
             aria-hidden="true"

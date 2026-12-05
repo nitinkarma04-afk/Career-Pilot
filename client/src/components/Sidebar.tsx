@@ -72,6 +72,13 @@ export const Sidebar: React.FC = () => {
   const { user, profile, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopOpen, setDesktopOpen] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cp_sidebar_open') !== 'false';
+    } catch {
+      return true;
+    }
+  });
   const navRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -81,7 +88,22 @@ export const Sidebar: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const handleToggle = () => setMobileOpen((prev) => !prev);
+    const handleToggle = () => {
+      if (window.innerWidth >= 1024) {
+        setDesktopOpen((prev) => {
+          const next = !prev;
+          try {
+            localStorage.setItem('cp_sidebar_open', String(next));
+          } catch {
+            // ignore
+          }
+          window.dispatchEvent(new CustomEvent('cp-sidebar-state', { detail: { open: next } }));
+          return next;
+        });
+      } else {
+        setMobileOpen((prev) => !prev);
+      }
+    };
     window.addEventListener('cp-toggle-sidebar', handleToggle);
     return () => window.removeEventListener('cp-toggle-sidebar', handleToggle);
   }, []);
@@ -222,9 +244,15 @@ export const Sidebar: React.FC = () => {
 
   return (
     <>
-      {/* Desktop Sticky Sidebar */}
-      <aside className="hidden lg:flex w-64 flex-shrink-0 h-screen sticky top-0 z-30 select-none flex-col">
-        {sidebarContent}
+      {/* Desktop Sticky Sidebar (Collapsible via Navbar Hamburger) */}
+      <aside
+        className={`sidebar-obsidian hidden lg:flex h-screen sticky top-0 z-30 select-none flex-col flex-shrink-0 transition-all duration-300 ease-in-out overflow-hidden ${
+          desktopOpen
+            ? 'w-64 opacity-100'
+            : 'w-0 opacity-0 pointer-events-none border-none'
+        }`}
+      >
+        <div className="w-64 h-full flex flex-col">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Slide-Over Drawer */}
@@ -234,7 +262,7 @@ export const Sidebar: React.FC = () => {
             className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative w-72 max-w-[84vw] h-full z-10 flex flex-col">
+          <aside className="sidebar-obsidian relative w-72 max-w-[84vw] h-full z-10 flex flex-col">
             {sidebarContent}
           </aside>
         </div>

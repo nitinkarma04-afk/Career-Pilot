@@ -281,7 +281,7 @@ export const LandingPage: React.FC = () => {
       {/* ========================================================= */}
       {/* A. INDUSTRY-GRADE RESPONSIVE NAVBAR */}
       {/* ========================================================= */}
-      <nav className="sticky top-0 w-full z-50 backdrop-blur-md bg-[#09090B]/80 border-b border-white/10">
+      <nav className="keep-dark sticky top-0 w-full z-50 backdrop-blur-md bg-[#09090B]/95 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Left: Custom Logo */}
           <Link to="/" className="flex-shrink-0" onClick={() => setMobileMenuOpen(false)}>

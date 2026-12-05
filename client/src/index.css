@@ -3,8 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  html, body, #root {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
   html {
     scroll-behavior: smooth;
+    background-color: #09090B;
+    color-scheme: dark;
   }
   body {
     @apply bg-[#09090B] text-zinc-100 antialiased font-sans selection:bg-emerald-500 selection:text-zinc-950;
@@ -52,11 +58,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #09090B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #27272A;
   border-radius: 9999px;
 }
 
@@ -330,5 +336,29 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-card-enter {
     animation: none;
+  }
+}
+
+/* Clean Print Stylesheet for Placement Sheet PDF Export */
+@media print {
+  aside,
+  header,
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  .dsa-pdf-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  a {
+    text-decoration: underline !important;
   }
 }

@@ -1,6 +1,7 @@
 const { config, getSanitizedConfig } = require('./config/env');
 const { connectDB, disconnectDB } = require('./config/db');
 const app = require('./app');
+const { ensureProblemsSeeded } = require('./controllers/dsaController');
 
 let server = null;
 
@@ -63,6 +64,8 @@ const startServer = async () => {
 
     console.log('\n[Database] Connecting to MongoDB...');
     await connectDB();
+    await ensureProblemsSeeded();
+    console.log('[Startup] DSA problem bank verified.');
 
     server = app.listen(config.PORT, () => {
       console.log(`\n======================================================`);

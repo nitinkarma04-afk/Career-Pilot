@@ -90,3 +90,28 @@
   - Single YouTube video links (`youtu.be/...`, `watch?v=...` without `&list=`) were previously rejected by `importCourse`.
   - `ImportPlaylistModal.tsx`, `CourseDetailsPage.tsx`, and `CourseLearnPage.tsx` contained legacy `#0e1424`, `#070b14`, `sky-*`, `slate-*`, and `brand-*` classes.
 - **Next Step:** Proceed to Module 3 — Day 9 & Day 10 (DSA Practice & Diagnostic Assessments).
+
+---
+
+## Day 9 & Day 10 — DSA Practice Hub, 4-Language Execution Engine & Timed Assessments
+
+- **Date:** `2026-12-02`
+- **Module & Day:** Module 3 — Days 9 & 10 (`DSA Practice & Timed Assessments`)
+- **Tasks Completed:**
+  - [x] Created 16-problem curated bank (`server/src/data/dsaProblemBank.js`) across 8 DSA topics with 4-language starter code, 3 structured test cases each, company tags, GFG/Striver links, and assessment questions
+  - [x] Built 4-language hybrid code execution engine (`server/src/services/codeExecutionService.js`) with Node.js `vm` sandbox for JavaScript, Piston API + AI fallback for Python, and AI/static test-case evaluator for Java & C++
+  - [x] Updated `DSAProblem.js`, `DSAAssessment.js`, created `DSAUserProgress.js`, and upgraded `dsaController.js` & `dsaRoutes.js` (`/problems`, `/run`, `/submit`, `/bookmark/:problemId`, `/assessment`, `/assess`, `/assessment/history`, `/history`) with auto-seeding and Roadmap sync
+  - [x] Built `client/src/components/dsa/CodeWorkbenchModal.tsx` (split-pane 4-language IDE with Tab indentation and test console)
+  - [x] Upgraded `client/src/pages/DsaPage.tsx` (live stats, progress ring, 8 topic cards, search/filter/bookmark/sort/pagination, random practice) and `client/src/pages/DsaAssessmentPage.tsx` (Mixed & Topic-Focused timed assessments, live `MM:SS` countdown with auto-submit, solution review, history, and weak-topic Roadmap sync)
+- **Files Inspected / Modified:**
+  - `server/src/data/dsaProblemBank.js`
+  - `server/src/services/codeExecutionService.js`
+  - `server/src/models/DSAProblem.js`
+  - `server/src/models/DSAAssessment.js`
+  - `server/src/models/DSAUserProgress.js`
+  - `server/src/controllers/dsaController.js`
+  - `server/src/routes/dsaRoutes.js`
+  - `client/src/components/dsa/CodeWorkbenchModal.tsx`
+  - `client/src/pages/DsaPage.tsx`
+  - `client/src/pages/DsaAssessmentPage.tsx`
+- **Next Step:** Proceed to Day 11 — AI Mock Interview Flow.

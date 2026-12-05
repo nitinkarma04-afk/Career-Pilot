@@ -20,16 +20,16 @@
 - [x] **Day 7 — YouTube Courses Import:** Audit and fix playlist/course import and lecture structure generation.
 - [x] **Day 8 — Lecture Progress & Completion Sync:** Verify lecture-by-lecture completion tracking and percentage persistence in MongoDB.
 
----
+
 
 ## Module 3: DSA Practice, Assessments & Mock Interview (Days 9 – 12)
 
-- [ ] **Day 9 — DSA Practice & Solved Persistence:** Audit problem listing, topic/difficulty filters, and persistent solved status in MongoDB.
-- [ ] **Day 10 — DSA Diagnostic Assessment:** Verify assessment submission, topic mastery scoring, and AI feedback generation.
+- [x] **Day 9 — DSA Practice & Solved Persistence:** Audit problem listing, topic/difficulty filters, and persistent solved status in MongoDB.
+- [x] **Day 10 — DSA Diagnostic Assessment:** Verify assessment submission, topic mastery scoring, and AI feedback generation.
 - [ ] **Day 11 — AI Mock Interview Flow:** Audit role-based question generation, answer evaluation, and score/feedback persistence.
 - [ ] **Day 12 — Module 3 End-to-End QA:** Resolve edge cases and error states across DSA Practice, Assessments, and Mock Interview.
 
----
+
 
 ## Module 4: AI Mentor, Knowledge Base & Document RAG (Days 13 – 16)
 
