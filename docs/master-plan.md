@@ -38,7 +38,7 @@
 - [ ] **Day 15 — Document Assistant (RAG Setup & Ingestion):** Verify document upload, chunking, embeddings, and vector DB ingestion.
 - [ ] **Day 16 — Live RAG Q&A & Citations:** Test document-grounded Q&A accuracy and source citations.
 
----
+
 
 ## Module 5: Dashboard Real-Time Sync, Stability & Deployment (Days 17 – 20)
 

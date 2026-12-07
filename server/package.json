@@ -22,6 +22,7 @@
     "jsonwebtoken": "^9.0.2",
     "mammoth": "^1.13.0",
     "mongoose": "^8.3.1",
+    "msedge-tts": "^2.1.1",
     "multer": "^1.4.5-lts.1",
     "pdf-parse": "^2.4.5"
   }
